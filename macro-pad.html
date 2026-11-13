@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A macro pad, wired by hand, dev log by Tareq Fanari</title>
+<meta name="description" content="My first hand wired macro pad: nine switches, nine diodes and a Pro Micro, and what a mistake in the wiring plan taught me.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html#projects">Projects</a> / Side project</p>
+    <h1 style="max-width:12ch">A macro pad, wired by hand</h1>
+    <p class="lede">Nine keys, nine diodes and one small controller board. My first time building a dumbpad style macro pad, soldered wire by wire with no circuit board underneath.</p>
+    <dl class="facts">
+      <dt>What it is</dt><dd>A 3 by 3 pad of extra keys that plugs in over USB</dd>
+      <dt>Parts</dt><dd>9 key switches, 9 diodes, a Pro Micro board, copper wire, a 3D printed plate</dd>
+      <dt>Guide I followed</dt><dd><a href="https://www.makerluis.com/making-a-macro-pad-from-scratch/">Making a macro pad from scratch, by Maker Luis</a></dd>
+      <dt>Code</dt><dd>An Arduino sketch that makes the board act as a USB keyboard</dd>
+      <dt>Skills shown</dt><dd>Soldering, reading a wiring plan, Arduino, finding a fault</dd>
+    </dl>
+    <figure class="shotwide">
+      <button type="button" data-zoom="The back of the pad: copper rows and columns, a diode on every switch, and six wires to the Pro Micro."><img src="img/macropad.jpg" alt="The back of a 3 by 3 key pad on a grey printed plate. Copper wires run in rows and columns between white switches, with small diodes and black sleeves, and white wires lead to a blue Pro Micro board with a red light on." width="1600" height="1233"></button>
+      <figcaption>The back of the pad. Rows and columns in copper, a diode on every switch.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap">
+    <div class="band-head"><h2>The idea</h2></div>
+    <div class="two">
+      <div>
+        <p>A macro pad is a tiny keyboard where every key does one job you pick yourself, like a shortcut or a whole line of text. The dumbpad is a well known open source design for one.</p>
+        <p>I wanted to build one without a ready made circuit board, so that I would have to understand every connection myself.</p>
+      </div>
+      <div>
+        <p>It also fits what I am doing in Studio Dark Tech. Getting hardware to work inside a teddy bear takes the same skills: read a plan, solder cleanly, and test before you trust it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>How I built it</h2></div>
+    <ol class="log">
+      <li>
+        <div class="when">Plate</div>
+        <div class="what">
+          <h4>Nine switches in a printed plate</h4>
+          <p>The switches click into a 3D printed plate, three rows of three. The plate holds them still so the wiring on the back has something solid to hang on.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Matrix</div>
+        <div class="what">
+          <h4>Rows and columns instead of nine separate wires</h4>
+          <p>Every switch has two legs. One leg joins a row wire, the other joins a column wire. That way nine keys need only six wires to the controller: three rows and three columns.</p>
+          <p>Each switch also gets a diode, a part that lets current through in one direction only. Without diodes, pressing several keys at once can make the controller see a key that nobody pressed.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Solder</div>
+        <div class="what">
+          <h4>Copper wire and heat shrink</h4>
+          <p>I used bare copper wire for the rows and columns. Where a column crosses a row I covered it with black heat shrink so the two cannot touch.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Controller</div>
+        <div class="what">
+          <h4>Six wires to a Pro Micro</h4>
+          <p>The rows and columns go to the pins of a Pro Micro, a small board that a computer sees as a USB keyboard. It scans the rows and columns many times a second to find out which key is down.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Code</div>
+        <div class="what">
+          <h4>Compiled in Arduino, as a keyboard</h4>
+          <p>I wrote the code as an Arduino sketch, compiled it in the Arduino program and uploaded it over USB. From then on the computer treats the pad like any other keyboard. How the code works is explained in the next section.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Fault</div>
+        <div class="what">
+          <h4>My wiring plan was wrong</h4>
+          <p>The first version did not work. I had made a mistake in my wiring plan, so what I soldered did not match how the pad was supposed to be read. I could not find it alone, and a friend helped me track it down.</p>
+          <p class="result">After I corrected it, every key registered.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap">
+    <div class="band-head"><h2>The code</h2></div>
+    <div class="part" style="border-top:0; padding-top:0">
+      <h3>Where I started</h3>
+      <div class="part-body">
+        <p>Arduino has a built in library called Keyboard. With it, a board like the Pro Micro can type on the computer it is plugged into. I started from the example in the Arduino documentation: one button on one pin that types "Hello!".</p>
+        <p>That example taught me the four building blocks:</p>
+        <dl class="pairs">
+          <dt><code>#include &lt;Keyboard.h&gt;</code></dt>
+          <dd>Loads the Keyboard library, so the sketch can use the keyboard commands.</dd>
+          <dt><code>Keyboard.begin()</code></dt>
+          <dd>Tells the computer: this board is a keyboard. It runs once, in <code>setup()</code>.</dd>
+          <dt><code>pinMode(pin, INPUT_PULLUP)</code></dt>
+          <dd>Makes a pin an input that reads HIGH by itself. When a switch connects it to ground, it reads LOW. So LOW means pressed, which felt backwards at first.</dd>
+          <dt><code>Keyboard.print("...")</code></dt>
+          <dd>Types text on the computer. For a single key there are also <code>Keyboard.press()</code> and <code>Keyboard.release()</code>.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="part">
+      <h3>From one button to nine keys</h3>
+      <div class="part-body">
+        <p>One button needs one pin. Nine keys in a matrix need a scan. The sketch pulls one row LOW, reads the three columns, then moves on to the next row. A column that reads LOW means the key on that row and column is pressed.</p>
+<pre style="max-width:none"><code>// Simplified, to show the idea. Pin numbers are examples.
+#include &lt;Keyboard.h&gt;
+
+int rows[3] = {2, 3, 4};
+int cols[3] = {5, 6, 7};
+char keys[3][3] = { {'1','2','3'}, {'4','5','6'}, {'7','8','9'} };
+bool down[3][3];                       // which keys were already pressed
+
+void setup() {
+  for (int c = 0; c &lt; 3; c++) pinMode(cols[c], INPUT_PULLUP);
+  for (int r = 0; r &lt; 3; r++) { pinMode(rows[r], OUTPUT);
+    digitalWrite(rows[r], HIGH); }
+  Keyboard.begin();
+}
+
+void loop() {
+  for (int r = 0; r &lt; 3; r++) {
+    digitalWrite(rows[r], LOW);        // switch this row on
+    for (int c = 0; c &lt; 3; c++) {
+      bool pressed = digitalRead(cols[c]) == LOW;
+      if (pressed &amp;&amp; !down[r][c]) Keyboard.press(keys[r][c]);
+      if (!pressed &amp;&amp; down[r][c]) Keyboard.release(keys[r][c]);
+      down[r][c] = pressed;
+    }
+    digitalWrite(rows[r], HIGH);       // and off again
+  }
+  delay(5);                            // a short pause so one press counts once
+}</code></pre>
+        <p>The <code>down</code> table is the part I did not expect to need. Without it, the loop runs so fast that holding a key for a moment sends the same key hundreds of times. The sketch has to remember what was already pressed and only react to a change.</p>
+        <p>This is also where the diodes and the code meet. The scan only works if current can flow from a column to the row that is switched on, and not the other way round.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>What I learned</h2></div>
+    <p class="sprint-lede">This was my first time building a dumbpad style macro pad, and my first time wiring anything by hand. Almost every step was new.</p>
+    <dl class="pairs" style="margin-top:2rem">
+      <dt>How a key matrix works</dt>
+      <dd>Nine keys do not need nine wires. With rows and columns, six wires are enough, and the controller finds a key by checking which row and which column are connected. I had read about this, but soldering it made it stick.</dd>
+      <dt>Why every switch needs a diode</dt>
+      <dd>A diode lets current flow one way only. Without it, pressing several keys together can trick the controller into seeing a key nobody pressed. The direction of the diode matters too: all nine have to point the same way.</dd>
+      <dt>How a small board becomes a keyboard</dt>
+      <dd>The Pro Micro can tell the computer "I am a keyboard". I learned to use the Arduino Keyboard library, to scan a matrix row by row in code, and to make the sketch remember which keys are already down so one press counts once. Seeing a key I soldered type a letter on screen was the moment it all connected.</dd>
+      <dt>The plan matters more than the soldering</dt>
+      <dd>My joints were fine. The mistake was in my wiring plan, and neat soldering copied it perfectly. Hardware does what you built, not what you meant.</dd>
+      <dt>Check before the iron is hot</dt>
+      <dd>Next time I trace every row and column on the drawing first, and test with a multimeter as I go, so a fault shows up after one joint and not after thirty.</dd>
+      <dt>Asking for help is part of the work</dt>
+      <dd>I could not find the mistake alone. A friend looked at it with fresh eyes and helped me track it down. I learned more from that fault than from the parts that worked the first time.</dd>
+    </dl>
+    <p style="margin-top:2rem">It is a small build, but it is the same kind of work the bear needs next: wiring real parts to a small controller, loading code onto it, and proving that it works.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

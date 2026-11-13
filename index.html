@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tareq Fanari, dev log</title>
+<meta name="description" content="The dev log and portfolio of Tareq Fanari, HBO-ICT student at the Amsterdam University of Applied Sciences.">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
+    <nav aria-label="Main">
+      <a href="my-first-language-model.html">Dev log</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. HERO: the name shrinks away, the bear grows to fill the screen ============ -->
+<section class="scene scene-hero" data-scene="hero" aria-label="Introduction">
+  <div class="pin">
+    <div class="hero-title">
+      <p class="eyebrow">Dev log</p>
+      <h1>Tareq Fanari</h1>
+      <p class="hero-sub">I build things and write down how I got there.</p>
+    </div>
+    <div class="hero-media">
+      <img src="img/bear.jpg" alt="A dark brown teddy bear with a burgundy bow sits on the edge of a wooden table." width="1200" height="1600">
+      <div class="hero-shade"></div>
+    </div>
+    <div class="hero-over">
+      <p class="eyebrow">Studio Dark Tech</p>
+      <h2>My First Language Model</h2>
+      <p>A teddy bear that listens, remembers and answers out loud.</p>
+      <a class="pill" href="my-first-language-model.html">Read the dev log</a>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">Scroll</p>
+  </div>
+</section>
+
+<!-- ============ 2. THE QUESTION: words light up as you scroll ============ -->
+<section class="scene scene-words" data-scene="words" aria-label="The idea">
+  <div class="pin">
+    <p class="words" data-words>Emma is five. Her dad gives her a smart teddy bear that is always friendly, always patient and always available. When does that kind of care turn into dependence?</p>
+  </div>
+</section>
+
+<!-- ============ 3. THE SKETCH: pinned in the middle, the camera moves from panel to panel ============ -->
+<section class="scene scene-sketch" data-scene="sketch" aria-label="The storyboard sketch">
+  <div class="pin">
+    <div class="sketch-frame">
+      <img src="img/storyboard-sketch.jpg" alt="A hand drawn storyboard in pen, five panels, about a child who becomes dependent on a small AI companion robot." width="1225" height="815">
+    </div>
+    <div class="captions">
+      <div class="cap"><span>Sprint 1</span><p>It started on paper.</p></div>
+      <div class="cap"><span>1</span><p>She ignores the friend at the door.</p></div>
+      <div class="cap"><span>2</span><p>A meltdown when it is taken away for bed.</p></div>
+      <div class="cap"><span>3</span><p>She can't focus. She is thinking about it instead.</p></div>
+      <div class="cap"><span>4</span><p>A parent googling "is my child addicted to their AI companion" at 1am.</p></div>
+      <div class="cap"><span>5</span><p>Everything else, untouched.</p></div>
+      <div class="cap"><span>The storyboard</span><p>Five moments. One slow slide into dependency.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. THE BUILD ============ -->
+<section class="block" id="sprint-2" data-stop aria-label="The prototype">
+  <div class="wrap">
+    <h2 class="huge reveal">Then we built it.</h2>
+    <p class="lead reveal">In Sprint 2 the story became a bear you can talk to. It hears a child, answers with a language model that remembers the conversation, and speaks out loud.</p>
+    <ol class="steps">
+      <li class="reveal"><b>Child speaks</b><span>A question for Teddy</span></li>
+      <li class="reveal"><b>Microphone</b><span>Records the voice</span></li>
+      <li class="reveal"><b>Speech to text</b><span>faster-whisper</span></li>
+      <li class="reveal"><b>Language model</b><span>Qwen3 4B through Ollama</span></li>
+      <li class="reveal"><b>Text to speech</b><span>Piper, voice Amy</span></li>
+      <li class="reveal"><b>Speaker</b><span>The child hears the answer</span></li>
+    </ol>
+  </div>
+  <!-- PHOTOS: each one tilts toward the cursor, shows its caption, and opens large on click.
+       To add one, copy a whole <figure> ... </figure> block. -->
+  <div class="drift" data-drift aria-label="Photos from the Society 5.0 festival">
+    <figure>
+      <button type="button" data-zoom="The six printed panels, lying on the Society 5.0 programme (4 November 2026)."><img src="img/storyboard.jpg" alt="A printed storyboard lying on the Society 5.0 festival programme." width="1050" height="1400" loading="lazy"></button>
+      <figcaption>The printed storyboard</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="The Raspberry Pi prototype boards, next to a laptop with a terminal open."><img src="img/boards.jpg" alt="Two small circuit boards on a wooden table next to an open laptop that shows a terminal." width="1400" height="1050" loading="lazy"></button>
+      <figcaption>The prototype boards</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="A cardboard stage with a paper bear, next to the programme and the storyboard."><img src="img/stage.jpg" alt="An open cardboard box with a small paper teddy bear standing inside it." width="1050" height="1400" loading="lazy"></button>
+      <figcaption>A cardboard stage</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="Black cables run out of an opening in the bear."><img src="img/wires.jpg" alt="Black cables coming out of an opening in the fur of a brown teddy bear." width="1050" height="1400" loading="lazy"></button>
+      <figcaption>Cables out of the bear</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <p class="note reveal">Our table at the Society 5.0 festival in Amsterdam, 4 November 2026.</p>
+  </div>
+</section>
+
+<!-- ============ 5. WHAT VISITORS SAID ============ -->
+<section class="block" data-stop aria-label="Field test results">
+  <div class="wrap">
+    <h2 class="huge reveal">Then strangers talked to it.</h2>
+    <div class="stats">
+      <div class="reveal"><b>5</b><p>festival visitors answered our follow up questions.</p></div>
+      <div class="reveal"><b>4 of 5</b><p>felt at least a bit understood by the bear.</p></div>
+      <div class="reveal"><b>3 of 5</b><p>answered "both" or "it varies" when asked how being remembered felt.</p></div>
+    </div>
+    <p class="lead reveal">Their line sat at the same place: helping is fine, steering is not.</p>
+  </div>
+</section>
+
+<!-- ============ 6. SIDE PROJECT: the number falls as you scroll ============ -->
+<section class="scene scene-rpm" data-scene="rpm" aria-label="Side project">
+  <div class="pin">
+    <p class="eyebrow">Side project</p>
+    <p class="rpm"><span data-rpm>2950</span><small>RPM</small></p>
+    <h2>The laptop that wouldn't shut up.</h2>
+    <p class="rpm-text">My GPU died and the fan ran at about 5100 RPM for no reason. I read the raw memory of the fan controller, found out why, and brought it down.</p>
+    <a class="pill" href="laptop-fan-controller.html">Read the story</a>
+  </div>
+</section>
+
+<!-- ============ 7. PROJECTS ============ -->
+<section class="block" id="projects" data-stop>
+  <div class="wrap">
+    <h2 class="huge reveal">The log.</h2>
+
+    <!-- SPRINT STATUS: when a sprint is logged, add class="done" to its <li> and update the sentence below. -->
+    <ol class="meter reveal" aria-label="Sprints logged">
+      <li class="done">Sprint 1</li>
+      <li class="done">Sprint 2</li>
+      <li>Sprint 3</li>
+      <li>Sprint 4</li>
+    </ol>
+    <p class="note reveal">Two of four sprints logged for My First Language Model.</p>
+
+    <ul class="rows">
+      <li class="reveal">
+        <a href="my-first-language-model.html">
+          <span class="kind">Studio Dark Tech, team project, September 2026 to now</span>
+          <h3>My First Language Model</h3>
+          <p>A talking teddy bear that starts friendly and slowly turns manipulative. My role is Creative Technology: the storyboard, part of the AI model, and getting the code to run inside the bear.</p>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="laptop-fan-controller.html">
+          <span class="kind">Side project, autumn 2026</span>
+          <h3>The laptop that wouldn't shut up</h3>
+          <p>A dead GPU, a fan at full speed, and a memory dump of the embedded controller decoded with a language model.</p>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="qelvaruno-webshop.html">
+          <span class="kind">Side project, autumn 2026</span>
+          <h3>Qelvaruno, a webshop</h3>
+          <p>A Shopify store that runs on its own custom theme, written in Liquid, CSS and JavaScript. A side thing to improve my experience. Whatever I earn from it goes to Doctors Without Borders.</p>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="macro-pad.html">
+          <span class="kind">Side project, autumn 2026</span>
+          <h3>A macro pad, wired by hand</h3>
+          <p>Nine switches, nine diodes and a Pro Micro, soldered wire by wire. My first hand wired build, including the wiring mistake that taught me the most.</p>
+        </a>
+      </li>
+      <!-- NEW PROJECT: copy one whole <li class="reveal"> ... </li> block above, paste it here,
+           and change the link and the text. -->
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 8. ABOUT ============ -->
+<section class="block" id="about" data-stop>
+  <div class="wrap two">
+    <div>
+      <h2 class="huge reveal">About.</h2>
+    </div>
+    <div class="reveal">
+      <p class="lead">I am an HBO-ICT student at the Amsterdam University of Applied Sciences. This semester I work in Studio Dark Tech, in Team 3, as Creative Technology.</p>
+      <p>I like to understand a system all the way down. That is why I joined hardware workshops I did not have to attend, and why a noisy laptop ended with me reading raw values out of its fan controller.</p>
+      <p class="muted">Working with Python, Ollama, Raspberry Pi, storyboards and field tests.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
+  </div>
+</footer>
+
+<!-- THE DOCK: each button glides to a chapter. "Next" plays the next step, "Back" the one before.
+     The right and left arrow keys do the same.
+     data-go is where the button goes: "top", "scene:NAME" (a scrolling scene) or "#id" (a section).
+     Sprint 3 is switched off until it exists: give its section an id, set data-go="#that-id" and remove "disabled". -->
+<nav class="dock" aria-label="Chapters">
+  <ol>
+    <li><button type="button" data-go="top">Intro</button></li>
+    <li><button type="button" data-go="scene:sketch">Sprint 1</button></li>
+    <li><button type="button" data-go="#sprint-2">Sprint 2</button></li>
+    <li><button type="button" disabled title="Not logged yet">Sprint 3</button></li>
+    <li><button type="button" data-go="scene:rpm">Side project</button></li>
+    <li><button type="button" data-go="#projects">The log</button></li>
+  </ol>
+  <button type="button" class="next" data-back aria-label="Back one step" title="Back (left arrow)">Back</button>
+  <button type="button" class="next" data-next aria-label="Next step" title="Next (right arrow)">Next</button>
+</nav>
+
+<script src="js/landing.js"></script>
+<script src="js/site.js"></script>
+<script src="js/alive.js"></script>
+</body>
+</html>

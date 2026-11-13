@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The laptop that wouldn't shut up, dev log by Tareq Fanari</title>
+<meta name="description" content="How I decoded the embedded controller of a laptop with a dead GPU and brought its fan down from about 5100 to about 2950 RPM.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html#projects">Projects</a> / Side project</p>
+    <h1 style="max-width:13ch">The laptop that wouldn't shut up</h1>
+    <p class="lede">My GPU was dead. My fans were not. This is how I read the raw memory of a laptop's fan controller, found out why it was panicking, and made it quiet without opening the case.</p>
+    <dl class="facts">
+      <dt>Laptop</dt><dd>MSI GF62VR 7RF, running on Intel graphics only</dd>
+      <dt>Tools</dt><dd>YAMDCC, Cinebench, a language model</dd>
+      <dt>Skills shown</dt><dd>Reading an embedded controller, testing one change at a time, weighing risk</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap">
+    <div class="band-head"><h2>The problem</h2></div>
+    <div class="two">
+      <div>
+        <p>4000 RPM, the processor at 36 degrees, me doing nothing, in a silent classroom. I set the GPU fan to zero in MSI's Dragon Center and the laptop shut itself off. I set it to 1% and it kept spinning at 4000 RPM.</p>
+        <p>The sensible advice was to give up and buy a new laptop.</p>
+      </div>
+      <div>
+        <p>I wasn't done. I asked one more question: is there really not a single program that can control these fans?</p>
+        <p>There was one real option. YAMDCC is an open source tool that talks straight to the laptop's embedded controller, the chip that runs the fans. It was untested on my model, flagged by Windows Defender, and came with no guarantees. I took the risk with one rule: change one thing, then measure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>How I decoded it</h2></div>
+    <ol class="log">
+      <li>
+        <div class="when">Dump</div>
+        <div class="what">
+          <h4>A wall of hex with no labels</h4>
+          <p>One command dumps the controller's memory as a grid of hexadecimal numbers. Nothing in it says what any number means.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Match</div>
+        <div class="what">
+          <h4>Finding my own settings in the noise</h4>
+          <p>I sent screenshots of the dump to a language model and we matched the numbers against the fan curve I had set myself. Three things jumped out.</p>
+          <ul>
+            <li>The GPU temperature read <code>FF</code>, which is 255 degrees. A dead GPU, reporting nonsense.</li>
+            <li>Every fan curve had a hidden seventh point at 86%. Dragon Center never shows it.</li>
+            <li>The CPU fan ran at 86% while the CPU sat at 46 degrees.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">Theory</div>
+        <div class="what">
+          <h4>The controller is panicking</h4>
+          <p>It sees a GPU at 255 degrees, plays it safe, and runs the CPU fan at the highest value in the curve. Always.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Test</div>
+        <div class="what">
+          <h4>One number moves</h4>
+          <p>I changed the hidden GPU point. Nothing happened. Then I lowered the sixth CPU value from 86 to 76, waited three minutes and dumped again.</p>
+<pre><code>before   56   (86%)   about 5100 RPM
+after    4C   (76%)   about 4600 RPM</code></pre>
+          <p>Theory confirmed. The controller follows the highest number in the curve.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap">
+    <div class="band-head"><h2>The result</h2></div>
+    <p>From there it was tuning. A Cinebench stress test showed that a 66% fan speed holds the CPU at about 90 degrees, safe but with no room to spare. I built three modes.</p>
+    <div class="figures">
+      <div><b>2950</b><span>RPM in Super Silent, at 58 degrees under 95% CPU load. It was 5100 before.</span></div>
+      <div><b>3950</b><span>RPM in Normal, up to about 90 degrees under full load.</span></div>
+      <div><b>Full</b><span>fan speed in Boost, for heavy work.</span></div>
+    </div>
+    <p>The GPU is still dead and no software changes that. A new laptop is still the real fix. But this one is quieter, and I never opened it.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>What I learned</h2></div>
+    <div class="two">
+      <ul>
+        <li><strong>A first no is a starting point.</strong> One more question turned "buy a new laptop" into a working fix.</li>
+        <li><strong>AI is a partner, not a boss.</strong> It corrected itself when I pushed back, and I tested every claim on my own machine.</li>
+      </ul>
+      <ul>
+        <li><strong>One change at a time.</strong> Measure, then decide.</li>
+        <li><strong>Risk is fine when you know what can break.</strong> I left the keyboard light settings alone because they did not match my laptop.</li>
+      </ul>
+    </div>
+    <p>Reading raw values out of an embedded controller was my first real taste of embedded work, the side of the Dark Tech project I want to grow in.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

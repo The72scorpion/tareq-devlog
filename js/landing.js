@@ -1,0 +1,247 @@
+// Scroll animations for the home page.
+// Everything here only changes transform and opacity, so it stays smooth.
+
+(function () {
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) return; // the page stays a normal, fully visible page
+
+  var root = document.documentElement;
+  root.classList.add("motion");
+
+  // ---------- small helpers ----------
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(t) { return t * t * (3 - 2 * t); }               // soft start and stop
+  function span(p, from, to) { return clamp((p - from) / (to - from), 0, 1); }
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+
+  // ---------- 1. hero ----------
+  var hero = {
+    el: $("[data-scene='hero']"),
+    title: $(".hero-title"), media: $(".hero-media"), shade: $(".hero-shade"),
+    over: $(".hero-over"), hint: $(".scroll-hint"),
+    draw: function (p) {
+      // the name drifts up, shrinks and fades
+      var a = ease(span(p, 0, 0.3));
+      this.title.style.opacity = 1 - a;
+      this.title.style.transform = "translate3d(0," + (-12 * a) + "vh,0) scale(" + lerp(1, 0.82, a) + ")";
+      this.hint.style.opacity = 1 - span(p, 0, 0.08);
+
+      // the photo starts as a small card low on the screen and grows to fill it
+      var g = ease(span(p, 0.02, 0.5));
+      var portrait = window.innerHeight > window.innerWidth;
+      var s = lerp(portrait ? 0.46 : 0.26, 1, g);
+      this.media.style.transform = "translate3d(0," + lerp(portrait ? 24 : 27, 0, g) + "vh,0) scale(" + s + ")";
+      this.media.style.borderRadius = (lerp(28, 0, g) / s) + "px";
+
+      // then it dims and the project title arrives
+      var t = ease(span(p, 0.55, 0.78));
+      this.shade.style.opacity = 0.55 * t;
+      this.over.style.opacity = t;
+      this.over.style.transform = "translate3d(0," + lerp(5, 0, t) + "vh,0)";
+      this.over.style.pointerEvents = t > 0.5 ? "auto" : "none";
+    }
+  };
+
+  // ---------- 2. words that light up ----------
+  var wordsEl = $("[data-words]");
+  // Words that change colour at the moment they light up. Before that they are white like the rest.
+  // To change one, edit this list: the word (lowercase) and a tone.
+  // The tones are styled in css/landing.css (.tone-...).
+  var tones = { friendly: "friendly", patient: "patient", dependence: "dependence" };
+  wordsEl.innerHTML = wordsEl.textContent.trim().split(/\s+/).map(function (w) {
+    var tone = tones[w.toLowerCase().replace(/[^a-z]/g, "")];
+    return "<span" + (tone ? ' class="tone-' + tone + '"' : "") + ">" + w + "</span>";
+  }).join(" ");
+  var words = {
+    el: $("[data-scene='words']"), spans: $$("span", wordsEl), last: -1,
+    draw: function (p) {
+      var n = Math.round(span(p, 0.08, 0.85) * this.spans.length);
+      if (n === this.last) return;
+      this.last = n;
+      this.spans.forEach(function (s, i) { s.classList.toggle("lit", i < n); });
+    }
+  };
+
+  // ---------- 3. the sketch: the camera moves from panel to panel ----------
+  // Each stop is the middle of a panel (x, y from 0 to 1) and how wide and tall it is.
+  var panels = [
+    { x: 0.5,   y: 0.5,   w: 1,     h: 1 },      // the whole page
+    { x: 0.184, y: 0.26,  w: 0.338, h: 0.49 },   // panel 1
+    { x: 0.524, y: 0.26,  w: 0.33,  h: 0.49 },   // panel 2
+    { x: 0.841, y: 0.26,  w: 0.297, h: 0.49 },   // panel 3
+    { x: 0.257, y: 0.758, w: 0.478, h: 0.466 },  // panel 4
+    { x: 0.753, y: 0.758, w: 0.473, h: 0.466 },  // panel 5
+    { x: 0.5,   y: 0.5,   w: 1,     h: 1 }       // back out
+  ];
+  var sketch = {
+    el: $("[data-scene='sketch']"), frame: $(".sketch-frame"), img: $(".sketch-frame img"), caps: $$(".cap"),
+    stops: [],
+    // Work out, for the current frame size, where the picture has to sit for each stop.
+    measure: function () {
+      var fw = this.frame.clientWidth, fh = this.frame.clientHeight;
+      var ih = fw * 815 / 1225;                  // the picture is as wide as the frame
+      this.stops = panels.map(function (s) {
+        var z = Math.min(fw / (s.w * fw), fh / (s.h * ih)) * (s.w === 1 ? 1 : 0.97);
+        function fit(center, pic, box) {         // keep the paper edge out of view when possible
+          var t = box / 2 - center * pic * z;
+          return pic * z <= box ? (box - pic * z) / 2 : clamp(t, box - pic * z, 0);
+        }
+        return { z: z, tx: fit(s.x, fw, fw), ty: fit(s.y, ih, fh) };
+      });
+    },
+    draw: function (p) {
+      var stops = this.stops;
+      var f = span(p, 0.04, 0.96) * (stops.length - 1);
+      var i = Math.min(Math.floor(f), stops.length - 2);
+      var t = ease(span(f - i, 0.3, 0.7));      // hold on each panel, then glide
+      var a = stops[i], b = stops[i + 1];
+      this.img.style.transform =
+        "translate3d(" + lerp(a.tx, b.tx, t) + "px," + lerp(a.ty, b.ty, t) + "px,0) scale(" + lerp(a.z, b.z, t) + ")";
+      var at = i + t;                            // which caption is in front
+      this.caps.forEach(function (c, k) {
+        c.style.opacity = clamp(1 - Math.abs(at - k) * 2.4, 0, 1);
+        c.style.transform = "translate3d(0," + ((at - k) * -18) + "px,0)";
+      });
+    }
+  };
+  sketch.measure();
+
+  // ---------- 4. photos that drift sideways ----------
+  var drift = {
+    el: $("[data-drift]"),
+    draw: function () {
+      var r = this.el.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+      var extra = Math.max(0, this.el.scrollWidth - window.innerWidth);
+      this.el.style.transform = "translate3d(" + (-extra * p) + "px,0,0)";
+    }
+  };
+
+  // ---------- 5. the fan speed falls as you scroll ----------
+  var rpm = {
+    el: $("[data-scene='rpm']"), num: $("[data-rpm]"), last: 0,
+    draw: function (p) {
+      var v = Math.round(lerp(5100, 2950, ease(span(p, 0.1, 0.75))) / 10) * 10;
+      if (v === this.last) return;
+      this.last = v;
+      this.num.textContent = v;
+    }
+  };
+
+  // ---------- the loop ----------
+  var scenes = [hero, words, sketch, rpm];
+  function progress(el) {
+    var r = el.getBoundingClientRect();
+    var room = r.height - window.innerHeight;
+    return room > 0 ? clamp(-r.top / room, 0, 1) : 0;
+  }
+  var queued = false;
+  function frame() {
+    queued = false;
+    scenes.forEach(function (s) { s.draw(progress(s.el)); });
+    drift.draw();
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", function () { sketch.measure(); ask(); });
+  window.addEventListener("load", function () { sketch.measure(); ask(); });
+  frame();
+
+  // ---------- gliding: a smooth, timed scroll that plays the animations like a film ----------
+  var glide = null;
+  function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = null; } }
+  function glideTo(y) {
+    stopGlide();
+    var from = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var to = clamp(Math.round(y), 0, max);
+    var dist = Math.abs(to - from);
+    if (dist < 2) return;
+    var time = clamp(dist * 0.9, 900, 2600);     // longer trips take longer, up to 2.6 seconds
+    var start = performance.now();
+    function inOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    (function step(now) {
+      var t = clamp((now - start) / time, 0, 1);
+      window.scrollTo(0, from + (to - from) * inOut(t));
+      glide = t < 1 ? requestAnimationFrame(step) : null;
+    })(start);
+  }
+  // the reader always wins: any scroll of their own cancels the glide
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, function (e) {
+      if (e.type === "mousedown" && e.target.closest && e.target.closest(".dock")) return;
+      if (e.type === "keydown" && (e.key === "Enter" || e.key === " ") && document.activeElement.closest(".dock")) return;
+      if (e.type === "keydown" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) return;
+      stopGlide();
+    }, { passive: true });
+  });
+
+  function topOf(el) { return el.getBoundingClientRect().top + window.scrollY; }
+  function inScene(s, p) { return topOf(s.el) + (s.el.offsetHeight - window.innerHeight) * p; }
+
+  // every place "Next" can stop, from top to bottom
+  function allStops() {
+    var list = [0, inScene(hero, 0.86), inScene(words, 0.92)];
+    for (var k = 0; k < panels.length; k++) list.push(inScene(sketch, 0.04 + 0.92 * k / (panels.length - 1)));
+    $$("[data-stop]").forEach(function (el) { list.push(topOf(el) - 40); });
+    list.push(inScene(rpm, 0.82));
+    return list.sort(function (a, b) { return a - b; });
+  }
+  var target = null;                             // where the current glide is heading
+  function goNext() {
+    var here = (glide && target !== null ? target : window.scrollY) + 8;
+    var next = allStops().filter(function (y) { return y > here; })[0];
+    target = next === undefined ? document.documentElement.scrollHeight : next;
+    glideTo(target);
+  }
+  function goBack() {
+    var here = (glide && target !== null ? target : window.scrollY) - 8;
+    var before = allStops().filter(function (y) { return y < here; });
+    target = before.length ? before[before.length - 1] : 0;
+    glideTo(target);
+  }
+  $("[data-next]").addEventListener("click", goNext);
+  $("[data-back]").addEventListener("click", goBack);
+  // right arrow = next step, left arrow = one step back
+  window.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); goNext(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goBack(); }
+  });
+
+  // chapter buttons
+  var sceneByName = { hero: hero, words: words, sketch: sketch, rpm: rpm };
+  var chapters = $$(".dock [data-go]").map(function (b) {
+    var go = b.getAttribute("data-go");
+    function where() {
+      if (go === "top") return 0;
+      if (go.indexOf("scene:") === 0) {
+        var name = go.slice(6);
+        return inScene(sceneByName[name], name === "rpm" ? 0.82 : 0.04);
+      }
+      return topOf($(go)) - 40;
+    }
+    b.addEventListener("click", function () { glideTo(where()); });
+    return { b: b, where: where };
+  });
+  function markChapter() {
+    var y = window.scrollY + window.innerHeight * 0.4, on = chapters[0];
+    chapters.forEach(function (c) { if (c.where() <= y && c.where() >= on.where()) on = c; });
+    chapters.forEach(function (c) { c.b.classList.toggle("on", c === on); });
+    var row = on.b.closest("ol");               // keep the lit button in view on small screens
+    if (row.scrollWidth > row.clientWidth) row.scrollLeft = on.b.offsetLeft - row.clientWidth / 2 + on.b.offsetWidth / 2;
+  }
+  window.addEventListener("scroll", markChapter, { passive: true });
+  markChapter();
+
+  // ---------- things that fade in once when they enter the screen ----------
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  $$(".reveal").forEach(function (el) { seen.observe(el); });
+})();

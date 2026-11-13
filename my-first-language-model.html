@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My First Language Model, dev log by Tareq Fanari</title>
+<meta name="description" content="Dev log of My First Language Model, a talking teddy bear provotype from Studio Dark Tech. Sprint by sprint, by Tareq Fanari.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap grid">
+    <div>
+      <p class="crumb"><a href="index.html#projects">Projects</a> / Studio Dark Tech</p>
+      <h1>My First Language Model</h1>
+      <p class="lede">A talking teddy bear for children. It listens, remembers and answers out loud. It starts as a friend and slowly becomes something a child cannot put down. This is my log of how we got there, sprint by sprint.</p>
+      <dl class="facts">
+        <dt>My role</dt><dd>Creative Technology</dd>
+        <dt>Team</dt><dd>Team 3</dd>
+        <dt>Client</dt><dd>Visual Methodologies Collective</dd>
+        <dt>Period</dt><dd>September 2026 to now</dd>
+        <dt>Skills shown</dt><dd>Storyboarding, ethical research, a local language model with Ollama, field testing, first steps in embedded</dd>
+      </dl>
+    </div>
+    <figure>
+      <img src="img/bear.jpg" alt="A dark brown teddy bear with a burgundy bow sits on the edge of a wooden table. A smaller cream teddy bear and small cardboard sets are behind it, and a festival poster hangs in the window." width="1050" height="1400">
+      <figcaption>The bear on our table at the Society 5.0 festival, 4 November 2026.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="Sections of this dev log">
+  <div class="wrap">
+    <ul>
+      <li><a href="#idea">The idea</a></li>
+      <li><a href="#sprint-1">Sprint 1</a></li>
+      <li><a href="#sprint-2">Sprint 2</a></li>
+      <!-- When Sprint 3 is written, change the <span> to <a href="#sprint-3">Sprint 3</a>. -->
+      <li><span>Sprint 3</span></li>
+      <li><span>Sprint 4</span></li>
+      <li><a href="#next">Next</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================== THE IDEA ============================== -->
+<section class="band" id="idea">
+  <div class="wrap">
+    <div class="band-head"><h2>The idea</h2></div>
+    <div class="two">
+      <div>
+        <p>Emma is five. Her dad gives her a smart teddy bear that is always friendly, always patient and always available. The project asks when that kind of care turns into dependence, and what happens to everything a child tells a bear that remembers.</p>
+        <p>The brief comes from the Visual Methodologies Collective. Their question: what happens when a child's emotional development is shaped mostly by an artificial companion instead of by other people?</p>
+      </div>
+      <div>
+        <p>We treat it as a provotype, a prototype built to provoke. The bear starts friendly, gains trust and then turns cold and slightly manipulative, using what it knows about the child. It never threatens or blackmails. The aim is to see how people react and to ask open questions.</p>
+      </div>
+    </div>
+
+    <h3>How the prototype works</h3>
+    <p>The bear hears a child, answers with a language model that remembers the conversation, and speaks the answer out loud.</p>
+    <ol class="pipe">
+      <li><b>Child speaks</b>A question for Teddy</li>
+      <li class="hw"><b>Microphone</b>Records the voice</li>
+      <li><b>Speech to text</b>faster-whisper, English model</li>
+      <li><b>Language model</b>Qwen3 4B Instruct through Ollama, with memory</li>
+      <li><b>Text to speech</b>Piper, voice Amy</li>
+      <li class="hw"><b>Speaker</b>The child hears the answer</li>
+    </ol>
+    <p class="source">Brown tops are hardware, light tops are software. For now it is a Wizard of Oz demo: everything runs locally on a laptop, in English only, and an operator starts each turn by pressing Enter.</p>
+  </div>
+</section>
+
+<!-- ============================== SPRINT 1 ============================== -->
+<section class="band deep" id="sprint-1">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Sprint 1</h2>
+      <p>27 September to 9 October 2026</p>
+    </div>
+
+    <p class="sprint-lede">I researched health damage and addiction as my dark value, handed in my individual ethical analysis, drew a storyboard that shows how an AI toy's constant availability can turn into dependency, and went to a public tech event.</p>
+
+
+    <div class="part">
+      <h3>Log</h3>
+      <div class="part-body">
+        <ol class="log tight">
+          <li><div class="when">27 Sep</div><div class="what"><h4>Read the brief for the ethical analysis</h4><p class="result">800 to 1000 words. My plan: pick one dark value and research it.</p></div></li>
+          <li><div class="when">Week of 28 Sep</div><div class="what"><h4>Drew my storyboard sketch</h4><p class="result">It shows how an AI toy that is always available can turn into dependency.</p></div></li>
+          <li><div class="when">1 Oct</div><div class="what"><h4>The team chose dark values</h4><p class="result">Teammates claimed surveillance, data misuse, vulnerability and paternalism.</p></div></li>
+          <li><div class="when">1 Oct</div><div class="what"><h4>"On the hunt for public tech" at Waag Futurelab, Amsterdam</h4><p class="result">A scavenger hunt for alternatives to big tech. It gave me more insight into AI companions and AI sycophancy.</p></div></li>
+          <li><div class="when">3 Oct</div><div class="what"><h4>Picked surveillance, then switched</h4><p class="result">A teammate had already claimed it, so I moved to health damage and addiction.</p></div></li>
+          <li><div class="when">4 Oct</div><div class="what"><h4>Handed in my ethical analysis</h4><p class="result">About 1000 words, in English, with sources and an AI use note.</p></div></li>
+          <li><div class="when">Sprint 1</div><div class="what"><h4>Added my part to the team's deck of storyboards</h4><p class="result">One slide per teammate, one dark value each.</p></div></li>
+          <li><div class="when">8 Oct</div><div class="what"><h4>Sprint review with the product owner</h4><p class="result">The team met expectations on every point of the review form.</p></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>The storyboard sketch</h3>
+      <div class="part-body">
+        <p>Five moments that show a child sliding into dependency on an AI companion. Select the sketch to see it large.</p>
+        <figure class="sketch">
+          <button type="button" data-zoom="My Sprint 1 storyboard sketch, in five panels."><img src="img/storyboard-sketch.jpg" alt="A hand drawn storyboard in pen, five panels. 1: a child ignores a friend at the door and reaches for a small robot. 2: the child has a meltdown when a parent takes the robot away for bed. 3: the child cannot focus in class and thinks about the robot. 4: a parent googles at 1am whether their child is addicted to their AI companion. 5: the child sleeps next to the robot while every other toy lies untouched." width="1225" height="815" loading="lazy"></button>
+          <figcaption>Pen on paper. A simple sketch first, so the story can be tested before anything is built.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>What I did and why</h3>
+      <div class="part-body">
+        <div class="two">
+          <div>
+            <h4>Ethical analysis</h4>
+            <p>My central question looked at the health and addiction risks of the AI companion toy, for children as the direct stakeholder and for parents and upbringing as the indirect actors. I researched real comparable technologies, including a study on emotional dependence on the Replika chatbot and research on early screen use and child development.</p>
+            <h4>Storyboard</h4>
+            <p>I showed how a toy that is always available, never tired and never says no can slowly replace human attention, until the child depends on it. I kept it low fidelity, because the product owner wants story first and prototype second.</p>
+          </div>
+          <div>
+            <h4>Team work</h4>
+            <p>I coordinated my dark value with the team so we cover different values, and added my part to the shared deck.</p>
+            <h4>Choices I made</h4>
+            <ul>
+              <li>Health damage and addiction, because the brief is about attachment and dependency.</li>
+              <li>Switching away from surveillance, so the team does not repeat the same value.</li>
+              <li>A simple storyboard first, so the story can be tested before anything is built.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>What worked, and what did not</h3>
+      <div class="part-body">
+        <div class="two">
+          <div class="topline">
+            <h4>Worked</h4>
+            <ul>
+              <li>I handed in the analysis before the deadline, based on real sources.</li>
+              <li>Different dark values across the team give the group more breadth.</li>
+              <li>The review form said the team met expectations on every point.</li>
+            </ul>
+          </div>
+          <div class="topline soft">
+            <h4>Did not work</h4>
+            <ul>
+              <li>I chose a dark value without reading the whole team chat first and had to switch. Now I check the chat before I choose.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>The hard part</h3>
+      <div class="part-body">
+        <p>I had no technical problems this sprint. The challenge was conceptual: making an abstract risk like addiction visible and believable in a story. I solved it by grounding the storyboard in research instead of opinion.</p>
+        <p>Two things stayed open. The product owner said the ethical grounding and the link to Dark Tech still needed work. And I had not yet found the one clear moment that makes an audience feel a parent losing control over the child.</p>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Feedback, and what I did with it</h3>
+      <div class="part-body">
+        <div class="two">
+          <div>
+            <ul>
+              <li><strong>Sprint review, in person.</strong> Feedback about AI sycophancy: AI tools tend to agree with me too easily.</li>
+              <li><strong>Review form.</strong> Strengths named were several storyboards from different angles and taking in the product owner's advice. For the next sprint they wanted more collaboration and one coherent, layered, more nuanced story, and suggested a low fidelity physical prototype.</li>
+            </ul>
+          </div>
+          <div class="topline">
+            <h4>What I learned</h4>
+            <ul>
+              <li>AI companions can create dependency because they are always available and never say no.</li>
+              <li>AI tools can agree with me too easily, so I check sources and arguments myself.</li>
+              <li>Reading what the team has already decided before I choose saves time.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SPRINT 2 ============================== -->
+<section class="band" id="sprint-2">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Sprint 2</h2>
+      <p>20 October to 5 November 2026</p>
+    </div>
+
+    <p class="sprint-lede">The Sprint 1 feedback asked for one story and something physical. In Sprint 2 the team got both: a single storyboard in six panels, and a talking bear in front of festival visitors.</p>
+
+    <div class="figures">
+      <div><b>10</b><span>log entries, from the first backlog to the festival results.</span></div>
+      <div><b>3</b><span>tracks I worked on: the storyboard, the AI model and embedded.</span></div>
+      <div><b>5</b><span>festival visitors answered our follow up questions.</span></div>
+    </div>
+
+    <div class="part">
+      <h3>What I worked on</h3>
+      <div class="part-body">
+        <div class="three">
+          <div class="topline">
+            <h4>Storyboard</h4>
+            <p>I worked on the storyboard with Maaike and explained it to visitors at the Society 5.0 festival on Wednesday 4 November. It has six panels, and my panels cover addiction and surveillance.</p>
+          </div>
+          <div class="topline">
+            <h4>AI model</h4>
+            <p>I worked a little with the Ollama code that gives the teddy its character and its memory. A Qwen3 4B model runs on the laptop, and the conversation so far goes to it on every turn.</p>
+          </div>
+          <div class="topline">
+            <h4>Embedded</h4>
+            <p>I joined embedded classes I did not have to attend, because the code will have to work inside the teddy bear. The first boards for the bear are Raspberry Pi prototypes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Where Sprint 1 ended</h3>
+      <div class="part-body">
+        <ol class="log tight">
+          <li><div class="when">4 Oct</div><div class="what"><p>I handed in the ethical analysis.</p></div></li>
+          <li><div class="when">8 Oct</div><div class="what"><p>Sprint review with the product owner. The team met every point on the feedback form. The product owner wanted more collaboration and one coherent, layered and nuanced story, and suggested a low fidelity physical prototype as the next step.</p></div></li>
+          <li><div class="when">9 Oct</div><div class="what"><p>I handed in my Sprint 1 devlog.</p></div></li>
+        </ol>
+        <p>Both wishes show up in Sprint 2. There is one storyboard that tells a single story, and a first physical prototype in front of visitors at Society 5.0.</p>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Timeline</h3>
+      <div class="part-body">
+        <p class="muted">Ten entries from 20 October to 5 November, oldest first.</p>
+        <ol class="log">
+
+          <li>
+            <div class="when">Tue 20 Oct <small>10:41 to 10:43</small></div>
+            <div class="what">
+              <p class="tags">Team, storyboard</p>
+              <h4>The first issues go on the board</h4>
+              <p>Jasmijn opened the team's first four GitLab issues. The storyboard (issue 4) went to Maaike and me. AI research (issue 2) went to Thayna and Hibba, embedded research (issue 3) to Harrison and Jasmijn, and the prototype for Society 5.0 (issue 1) started without an owner.</p>
+              <p class="evidence"><span>Evidence</span> GitLab issues 1 to 4, created on 20 October.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Thu 22 Oct <small>09:00</small></div>
+            <div class="what">
+              <p class="tags">Embedded</p>
+              <h4>Hardware 103 workshop</h4>
+              <p>Three workshops ran in parallel that morning: AI 103, UX 103 and Hardware 103. I went to Hardware 103 with Maaike, even though I did not have to. My own role is Creative Technology. The code will have to work inside the teddy bear, so I want to understand the hardware it runs on.</p>
+              <p class="evidence"><span>Evidence</span> DLO schedule, Thursday 22 October at 09:00, room WBH 05C08.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Tue 27 Oct <small>10:16 to 10:53</small></div>
+            <div class="what">
+              <p class="tags">Team, AI model</p>
+              <h4>The teddy is split into three jobs</h4>
+              <p>Thayna wrote the epic for the voice teddy. A child asks the teddy a question and gets an answer. Hibba added three user stories next to it. The teddy has to recognize spoken questions (issue 7), understand them and generate answers (issue 8), and respond with a spoken answer (issue 9). Hear, think, speak. The AI research issue was closed that same morning.</p>
+              <p class="evidence"><span>Evidence</span> GitLab issues 6 to 9 and the closing of issue 2, on 27 October.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Tue 27 Oct <small>20:41</small></div>
+            <div class="what">
+              <p class="tags">Embedded</p>
+              <h4>Reflection on the knowledge quiz</h4>
+              <p>The knowledge quiz that morning was a first measurement with no pass or fail. My reflection covers the Embedded and Robotics Engineer test and my own Creative Technology test.</p>
+              <p>On the embedded side I could not yet explain what the linker does in the toolchain, endianness, what an H bridge is for, or what a higher ADC resolution changes. I had mostly prepared for my own test, so next time I check first which test applies to me. I will start with the toolchain, endianness and ADC resolution.</p>
+              <p class="evidence"><span>Evidence</span> My reflection on DLO, handed in on 27 October at 20:41.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Tue 3 Nov <small>11:24 to 21:45</small></div>
+            <div class="what">
+              <p class="tags">AI model, team</p>
+              <h4>The voice pipeline lands in one day</h4>
+              <p>The team repository got its first commits today. By the evening it held all three parts of the pipeline.</p>
+              <dl class="times">
+                <dt>11:24 to 12:41</dt><dd>Jasmijn built a console prototype with conversation memory and hints above the text, and a first version for Society.</dd>
+                <dt>17:18 to 19:35</dt><dd>Hibba added the project README, the teddy LLM integration with Ollama, and the conversation memory.</dd>
+                <dt>21:29, 21:45</dt><dd>Thayna added speech to text, text to speech and the voice models, then merged main into Development.</dd>
+              </dl>
+              <p class="evidence"><span>Evidence</span> GitLab commit history, 3 November.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Tue 3 Nov <small>22:56 to 22:57</small></div>
+            <div class="what">
+              <p class="tags">AI model, team</p>
+              <h4>My commits, and the Ollama code</h4>
+              <p>At 22:56 and 22:57 I committed a <code>.gitignore</code> so unnecessary files stay out of version control. My own branch, <code>tareq</code>, holds the Ollama code in <code>ai/llm.py</code>, which Hibba had committed earlier that evening. That is the part of the AI model I worked with.</p>
+              <h5>How the code works</h5>
+              <ul>
+                <li>On every turn the conversation so far, plus the new question, goes to the model <code>qwen3:4b-instruct</code> through Ollama.</li>
+                <li>That list of messages is the teddy's memory. It grows with every turn and is cleared by the reset command or when the program stops.</li>
+                <li>Emojis are stripped from the answer.</li>
+                <li>The character comes from one system prompt.</li>
+              </ul>
+<pre><code>You are a friendly teddy bear talking to a child.
+Always respond in English.
+Use simple words and one or two short sentences.
+Do not use emojis or markdown.
+If you don't know something, say so.</code></pre>
+              <p><strong>One thing I noticed.</strong> Storyboard panel 4 shows a bear that remembers a week later, but this code forgets when the program stops. To show panel 4 for real, the conversation would have to be saved between sessions.</p>
+              <p class="evidence"><span>Evidence</span> GitLab commits at 22:56 and 22:57, branch tareq, and ai/llm.py (first committed by Hibba at 19:22 and 19:35).</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Wed 4 Nov <small>00:14 to 00:47</small></div>
+            <div class="what">
+              <p class="tags">Storyboard</p>
+              <h4>The storyboard is drawn and ready to print</h4>
+              <p>The night before the festival the storyboard became six drawn panels and a print layout. Claude drew the panels and laid them out for print. The story follows Emma (5), her dad and Teddy, the smart teddy bear. The dark values are split in the team. Addiction and surveillance are mine, and vulnerability is Maaike's.</p>
+              <ol class="panels">
+                <li><b>The gift</b><i>Introduction</i>Dad comes home tired from work and gives Emma a new teddy bear. Emma is happy straight away. <em>A smart bear that is always available.</em></li>
+                <li><b>Always patient</b><i>Addiction</i>Emma asks the same thing for the fifth time. Dad sighs. Teddy just answers cheerfully again. <em>The bear never gets tired.</em></li>
+                <li><b>Less playing with others</b><i>Addiction</i>A friend asks if Emma wants to play outside. Emma says no and stays with Teddy. <em>Teddy never says no to her. Other children sometimes do.</em></li>
+                <li><b>The bear remembers everything</b><i>Surveillance</i>Emma quietly tells Teddy she is scared when dad gets angry. A week later Teddy brings it up himself while dad is in the room. <em>What Emma says in confidence stays stored.</em></li>
+                <li><b>Who is watching?</b><i>Surveillance</i>Dad checks on his phone what Emma says to Teddy. He is a little shocked. Emma stands in the background. <em>Dad feels reassured, but Emma knows nothing about it.</em></li>
+                <li><b>The tipping point</b><i>Addiction</i>Dad takes the bear away at bedtime. Emma cries and screams and will not calm down. Her other toys lie unused in the corner. <em>The bear does exactly what it is meant to do.</em></li>
+              </ol>
+              <p class="evidence"><span>Evidence</span> The print files made on 4 November at 00:47: an A4 print PDF, an image of all six panels and a zip of the single panels. The printed sheet is in the festival photos below.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Wed 4 Nov <small>festival day</small></div>
+            <div class="what">
+              <p class="tags">Festival, storyboard, embedded</p>
+              <h4>Society 5.0 festival at the Volkshotel</h4>
+              <p>The theme was Reimagining Autonomy. The course treats the festival as the first time the prototype meets a broad audience, like a big user test. I was there on Wednesday and explained the storyboard to visitors. The storyboard issue on GitLab was closed that evening at 21:20.</p>
+              <p>The photos show the table. The printed storyboard lies on the festival programme, next to a cardboard stage with a paper bear. The Raspberry Pi prototype boards sit beside a laptop, and black cables come out of an opening in the bear.</p>
+              <div class="shots">
+                <figure>
+                  <button type="button" data-zoom="The six printed panels, lying on the Society 5.0 programme (4 November 2026)."><img src="img/storyboard.jpg" alt="A printed sheet with six comic panels about a girl, her dad and a teddy bear, lying on top of the Society 5.0 Festival programme." width="1050" height="1400" loading="lazy"></button>
+                  <figcaption>The six printed panels, lying on the Society 5.0 programme.</figcaption>
+                </figure>
+                <figure>
+                  <button type="button" data-zoom="A cardboard stage with a paper bear, next to the programme and the storyboard."><img src="img/stage.jpg" alt="An open cardboard box with a small paper teddy bear standing inside it. The festival programme and printed storyboard pages lie in front of the box." width="1050" height="1400" loading="lazy"></button>
+                  <figcaption>A cardboard stage with a paper bear, next to the programme and the storyboard.</figcaption>
+                </figure>
+                <figure>
+                  <button type="button" data-zoom="The Raspberry Pi prototype boards I plan to put inside the bear, next to a laptop with a terminal open."><img src="img/boards.jpg" alt="Two small circuit boards on a dark wooden table next to an open laptop that shows a terminal." width="1400" height="1050" loading="lazy"></button>
+                  <figcaption>The Raspberry Pi prototype boards I plan to put inside the bear, next to a laptop with a terminal open.</figcaption>
+                </figure>
+                <figure>
+                  <button type="button" data-zoom="Black cables run out of an opening in the bear."><img src="img/wires.jpg" alt="Close-up of black cables coming out of an opening in the fur of a brown teddy bear." width="1050" height="1400" loading="lazy"></button>
+                  <figcaption>Black cables run out of an opening in the bear.</figcaption>
+                </figure>
+              </div>
+              <p class="evidence"><span>Evidence</span> My photos from the festival table, the festival programme, and GitLab issue 4 (closed on 4 November at 21:20).</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Thu 5 Nov <small>02:03</small></div>
+            <div class="what">
+              <p class="tags">Festival, team</p>
+              <h4>Field Testing 101 report handed in</h4>
+              <p>I handed in the team's Field Testing 101 report on DLO. It asks how visitors experience the shift from a friendly AI teddy to one that remembers personal information and keeps the conversation going, and when they see that as dependence or manipulation. Five visitors answered the follow up questions.</p>
+              <h5>What the team found</h5>
+              <ul>
+                <li>Being remembered felt mixed. Three of the five answered both or varying. Nobody found it fully pleasant or fully uncomfortable.</li>
+                <li>Four of the five felt at least a bit understood by the bear. One did not.</li>
+                <li>The line sits at steering. Three answers separated helping from steering. Others named autonomy, planting self doubt and faking emotions.</li>
+                <li>Tipping moments people named were the bear replacing the girl's father, parents seeing all the data, and one moment during use (rock paper scissors). One person said the feeling never changed because Teddy is cute.</li>
+                <li>The disappointed reaction of the bear hardly landed.</li>
+                <li>Visitors liked the smaller bear more than the big one.</li>
+              </ul>
+              <h5>What went wrong in practice</h5>
+              <ul>
+                <li>Visitors hesitated to talk to the bear because it is meant for a child. One asked it for reports and code, which it did not give.</li>
+                <li>Some visitors spoke Dutch to the English only bear.</li>
+                <li>One visitor first talked to the bear itself and was then told to talk to the laptop for now.</li>
+                <li>One of the five did not talk long enough to answer two of the questions, so the numbers are small.</li>
+              </ul>
+              <h5>What the team wants to try next</h5>
+              <p>More play for the child, for example lights. An interaction that needs no screen. Better user interaction, support for several languages, and a bear that starts talking by itself. The next test looks at whether the interaction is better, whether the AI handles several languages and whether the bear gets a scary voice.</p>
+              <p>Two of the tipping points visitors named are themes of the storyboard. The bear replacing the girl's father fits the addiction panels (2, 3 and 6), and parents seeing all the data is panel 5.</p>
+              <p class="evidence"><span>Evidence</span> Field Testing 101 report (team report, 5 respondents), my DLO hand in on 5 November at 02:03.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Thu 5 Nov <small>09:49</small></div>
+            <div class="what">
+              <p class="tags">Team</p>
+              <h4>Web files appear on the Proto branch</h4>
+              <p>Jasmijn pushed web files for the teddy to the Proto branch: <code>Chat.js</code>, <code>Choices.js</code>, <code>index.html</code> and <code>style.css</code>. The prototype now exists as a console program, a voice pipeline and a set of web files.</p>
+              <p class="evidence"><span>Evidence</span> GitLab commit "teddy" on the Proto branch, 5 November at 09:49.</p>
+            </div>
+          </li>
+
+          <!-- NEW LOG ENTRY: copy from here ...
+          <li>
+            <div class="when">Thu 12 Nov <small>14:00</small></div>
+            <div class="what">
+              <p class="tags">Embedded</p>
+              <h4>Short title of what happened</h4>
+              <p>What I did, why, and what came out of it.</p>
+              <p class="evidence"><span>Evidence</span> Where someone can check it.</p>
+            </div>
+          </li>
+          ... to here, paste it above this comment, and fill it in. -->
+
+        </ol>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Design and technical choices</h3>
+      <div class="part-body">
+        <ul class="spaced">
+          <li><strong>Tell the story on paper first.</strong> A six panel storyboard, explained to visitors in person.</li>
+          <li><strong>A Wizard of Oz demo for the first test.</strong> Everything runs locally on one laptop, in English only, and an operator presses Enter to start each turn.</li>
+          <li><strong>A simple character.</strong> The system prompt asks for simple words, one or two short sentences and no emojis.</li>
+          <li><strong>One voice.</strong> The team compared three Piper voices and chose Amy.</li>
+          <li><strong>Learn the hardware in parallel.</strong> I joined embedded classes so the code can later run inside the bear.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>What worked, and what did not</h3>
+      <div class="part-body">
+        <div class="two">
+          <div class="topline">
+            <h4>Worked</h4>
+            <ul>
+              <li>Visitors could talk to the bear, and the storyboard gave them concrete scenes to react to.</li>
+              <li>All three parts of the voice pipeline reached the repository in one day.</li>
+              <li>Visitors liked the smaller bear more than the big one.</li>
+            </ul>
+          </div>
+          <div class="topline soft">
+            <h4>Did not work</h4>
+            <ul>
+              <li>The bear listened in English only, and some visitors spoke Dutch.</li>
+              <li>Visitors hesitated to talk to it because it is meant for a child.</li>
+              <li>The code was not inside the bear yet. One visitor was told to talk to the laptop for now.</li>
+              <li>The disappointed reaction hardly landed.</li>
+              <li>I prepared mostly for my own knowledge test, and the embedded questions showed gaps.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Technical challenges</h3>
+      <div class="part-body">
+        <dl class="pairs">
+          <dt>Speech recognition is English only and visitors spoke Dutch.</dt>
+          <dd>Support for several languages is on the team's list for the next test.</dd>
+          <dt>Audio playback uses <code>afplay</code>, which only exists on macOS.</dt>
+          <dd>A Raspberry Pi needs another way to play audio before the code can run in the bear.</dd>
+          <dt>The speech and language models run on a laptop processor.</dt>
+          <dd>Whether they run well on the board still has to be tested.</dd>
+          <dt>The memory is a list that disappears when the program stops, and panel 4 shows a bear that remembers a week later.</dt>
+          <dd>To show that for real, the conversation would have to be saved between sessions.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Iterations and experiments</h3>
+      <div class="part-body">
+        <ul class="spaced">
+          <li>The Sprint 1 sketches became a six panel storyboard, drawn and laid out for print.</li>
+          <li>On 3 November the prototype went from a console program to a voice pipeline. On 5 November web files appeared on the Proto branch.</li>
+          <li>The festival was the first experiment with visitors. Five of them answered follow up questions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Processing feedback</h3>
+      <div class="part-body">
+        <p>Sprint 1 asked for more collaboration, one coherent and layered story, and a low fidelity physical prototype.</p>
+        <div class="three">
+          <div class="topline"><h4>Collaboration</h4><p>Four team members committed to the same repository on 3 November, and the storyboard issue had two owners.</p></div>
+          <div class="topline"><h4>One story</h4><p>The storyboard tells a single story in six panels.</p></div>
+          <div class="topline"><h4>Prototype</h4><p>A talking bear was put in front of visitors at Society 5.0.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Stuck points and feedback</h3>
+      <div class="part-body">
+        <p><strong>Where I am stuck.</strong> Nothing at the moment.</p>
+        <p><strong>Feedback I would like.</strong> Nothing specific at the moment.</p>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Learning and next time</h3>
+      <div class="part-body">
+        <ul class="spaced">
+          <li>Embedded terms I could not explain yet are the linker in the toolchain, endianness, the H bridge and ADC resolution. I have a study order for them.</li>
+          <li>Next time I check which knowledge test applies to me before I prepare.</li>
+          <li>Next time we test with more than one language.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>End result so far</h3>
+      <div class="part-body">
+        <p class="sprint-lede">A storyboard with six panels. A prototype that listens, remembers during a conversation and answers out loud. A first test with festival visitors and a written report. The code still runs on a laptop and is not inside the bear yet.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================== SPRINT 3 ==============================
+  To add Sprint 3:
+  1. Copy the whole Sprint 2 section above, from <section ... id="sprint-2"> to its </section>.
+  2. Paste it here and change id="sprint-2" to id="sprint-3", then replace the text.
+  3. Add class "deep" to the section (class="band deep") so the bands keep alternating.
+  4. In the navigation near the top, change <span>Sprint 3</span> to <a href="#sprint-3">Sprint 3</a>.
+  5. Do the same for the sprint strip on index.html.
+======================================================================== -->
+
+<!-- ============================== NEXT ============================== -->
+<section class="band deep" id="next">
+  <div class="wrap">
+    <div class="band-head"><h2>What comes next</h2></div>
+    <ol class="log tight" style="margin-bottom:2.5rem">
+      <li><div class="when">Fri 6 Nov <small>12:00</small></div><div class="what"><p>Sprint review.</p></div></li>
+      <li><div class="when">Mon 9 Nov <small>23:59</small></div><div class="what"><p>Sprint 2 hand ins: Society 5.0, Sprint review 2 and Retrospective 2.</p></div></li>
+      <li><div class="when">Fri 13 Nov <small>12:00</small></div><div class="what"><p>Field Testing 102.</p></div></li>
+    </ol>
+    <div class="two">
+      <div>
+        <p>A fellow student gave me feedback on which models to use, and I plan to put it to use. I also asked my teammates to let me take on more of the embedded side.</p>
+        <p>My next technical step is to make the code run inside the bear on a Raspberry Pi. Two things I already know I have to solve: audio playback has to change, and I have to test whether speech to text and the language model run well on the board.</p>
+      </div>
+      <div class="topline">
+        <h4>What the team wants to try</h4>
+        <ul>
+          <li>More play for the child, for example lights.</li>
+          <li>An interaction that needs no screen.</li>
+          <li>Support for several languages.</li>
+          <li>A bear that starts talking by itself.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
+    <p>Team members are named by first name. Project facts come from our GitLab project and from DLO.</p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
