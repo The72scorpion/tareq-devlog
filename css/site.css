@@ -210,3 +210,37 @@ h5{font-family:var(--display); font-size:1rem; letter-spacing:-.01em; margin:1.6
 }
 @keyframes page-out{to{opacity:0; transform:translateY(-10px)}}
 @keyframes page-in{from{opacity:0; transform:translateY(14px)}}
+
+/* show code exactly as typed: no font ligatures (so != stays !=) */
+code,pre{font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0}
+
+/* ---------- the GeekMagic drawing (used on the home page and the project page) ---------- */
+.gm{display:block; height:15rem; width:auto; margin:0 auto}
+.gm-body{fill:#000; stroke:var(--fg); stroke-width:3; stroke-linejoin:round}
+.gm-line{fill:none; stroke:var(--fg); stroke-width:3; stroke-linejoin:round; stroke-linecap:round}
+.gm text{font-family:var(--body); fill:var(--fg); text-anchor:middle; letter-spacing:-.02em}
+.gm .gm-dim{fill:var(--dim)}
+.gm .gm-green{fill:#5be08a; letter-spacing:0}
+/* before and after, side by side */
+.gm-pair{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin:2.5rem 0 0; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; max-width:46rem}
+.gm-pair figure{margin:0; padding:2rem 1rem 1.25rem; background:var(--bg-2); text-align:center}
+.gm-pair .gm{height:clamp(9rem,26vw,13rem)}
+.gm-pair figcaption{margin-top:1rem; color:var(--dim); font-size:.92rem}
+/* a row of boxes joined by lines: how data moves */
+.flow{list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; padding:0; margin:1.5rem 0; max-width:none}
+.flow li{position:relative; margin:0; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:14px; background:var(--bg-2)}
+.flow li + li::before{content:""; position:absolute; left:-1.25rem; top:50%; width:1.25rem; height:1px; background:var(--mark)}
+.flow b{display:block; letter-spacing:-.02em}
+.flow span{display:block; margin-top:.25rem; color:var(--dim); font-size:.9rem; line-height:1.35}
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr}
+  .flow li + li::before{left:1.5rem; top:-1.25rem; width:1px; height:1.25rem}
+}
+/* plain data tables */
+.table-wrap{overflow-x:auto; margin:1.25rem 0}
+.data{width:100%; border-collapse:collapse; font-size:.95rem}
+.data th,.data td{text-align:left; vertical-align:top; padding:.7rem 1.25rem .7rem 0; border-top:1px solid var(--line)}
+.data th{border-top:0; color:var(--dim); font-weight:600; font-size:.88rem}
+.data td:last-child,.data th:last-child{padding-right:0}
+.data td + td{color:var(--dim)}
+.data code{white-space:nowrap}

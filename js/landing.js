@@ -120,16 +120,38 @@
     }
   };
 
-  // ---------- 5. the fan speed falls as you scroll ----------
+  // ---------- 5. the featured side project: the clock with no lock ----------
+  // Three things happen as you scroll through this scene:
+  //   1. the address types itself out, one character at a time
+  //   2. "no password asked" appears and the cube grows in
+  //   3. the cube's screen flips from the clock to "You've got mail"
   var rpm = {
-    el: $("[data-scene='rpm']"), num: $("[data-rpm]"), last: 0,
+    el: $("[data-scene='rpm']"),
+    gm: $("[data-gm]"), clock: $("[data-gm] .gm-clock"), mail: $("[data-gm] .gm-mail"),
+    note: $("[data-note]"), chars: [],
+    setup: function () {
+      var t = $("[data-type]");
+      if (!t) return;
+      // wrap every character in its own element so each can light up by itself
+      t.innerHTML = t.textContent.split("").map(function (ch) { return "<i>" + ch + "</i>"; }).join("");
+      this.chars = Array.prototype.slice.call(t.children);
+    },
     draw: function (p) {
-      var v = Math.round(lerp(5100, 2950, ease(span(p, 0.1, 0.75))) / 10) * 10;
-      if (v === this.last) return;
-      this.last = v;
-      this.num.textContent = v;
+      if (!this.gm) return;
+      var typed = span(p, 0.04, 0.34) * this.chars.length;
+      this.chars.forEach(function (c, i) { c.style.opacity = i < typed ? 1 : 0.12; });
+      if (this.note) this.note.style.opacity = span(p, 0.34, 0.42);
+      var grow = ease(span(p, 0, 0.3));
+      this.gm.style.transform = "scale(" + lerp(0.86, 1, grow) + ")";
+      this.gm.style.opacity = lerp(0.35, 1, grow);
+      var flip = ease(span(p, 0.46, 0.62));
+      this.clock.style.opacity = 1 - flip;
+      this.clock.style.transform = "translateY(" + (-8 * flip) + "px)";
+      this.mail.style.opacity = flip;
+      this.mail.style.transform = "translateY(" + (8 * (1 - flip)) + "px)";
     }
   };
+  rpm.setup();
 
   // ---------- the loop ----------
   var scenes = [hero, words, sketch, rpm];

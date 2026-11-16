@@ -1,0 +1,2 @@
+# The notifier settings file holds a mailbox password. Never commit it.
+config.ini
