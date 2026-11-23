@@ -4,48 +4,76 @@
 
 @font-face{font-family:"Inter"; src:url("../fonts/inter.woff2") format("woff2"); font-weight:100 900; font-display:swap}
 @font-face{font-family:"JetBrains Mono"; src:url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight:400; font-display:swap}
+@font-face{font-family:"Rethink Sans"; src:url("../fonts/rethink-sans.woff2") format("woff2"); font-weight:400 800; font-display:swap}
 
 :root{
-  --bg:#000000;          /* page ground */
-  --bg-2:#0b0b0c;        /* quieter bands */
-  --fg:#f4f4f2;          /* main text */
-  --dim:#9a9aa1;         /* secondary text */
-  --line:#26262a;        /* thin lines */
-  --mark:#5d5d65;        /* the thread and its markers */
-  --paper:#f4f4f2;       /* light frames behind drawings */
-  --display:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* ground and ink: a warm black and a warm white, tinted toward the bear's brown */
+  --bg:oklch(14.5% 0.006 65);          /* page ground */
+  --bg-2:oklch(17.5% 0.007 65);        /* quieter bands */
+  --raise:oklch(21.5% 0.008 65);       /* raised things: the dock, code */
+  --fg:oklch(96% 0.006 85);            /* main text */
+  --fg-hi:oklch(99% 0.004 85);         /* light buttons on hover */
+  --fg-press:oklch(88% 0.006 85);      /* light buttons while pressed */
+  --fg-soft:oklch(87% 0.006 80);       /* text over the dimmed bear photo */
+  --dim:oklch(73% 0.009 75);           /* secondary text */
+  --faint:oklch(60% 0.009 70);         /* things that are not there yet (Sprint 3) */
+  --line:oklch(29% 0.008 65);          /* thin lines */
+  --mark:oklch(49% 0.009 65);          /* the thread and its markers */
+  --on-fg:var(--bg);                   /* text on a light button */
+  --paper:var(--fg);                   /* light frames behind drawings */
+  --scan:#c5c0bc;                      /* the paper of the scanned storyboard */
+  --shade:var(--bg);                   /* the dark layer over the bear photo */
+  --veil:oklch(14.5% 0.006 65 / .82);  /* caption chips on photos */
+  --scrim:oklch(11% 0.005 65 / .94);   /* behind an enlarged photo */
+  /* the three colored words, and the two signals that reuse them */
+  --tone-friendly:#5be08a;
+  --tone-patient:#6cb6ff;
+  --tone-dependence:#ff5a4f;
+  --ok:var(--tone-friendly);
+  --alert:var(--tone-dependence);
+
+  --display:"Rethink Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono:"JetBrains Mono", Consolas, "Courier New", monospace;
+
+  --r-media:16px;                      /* photos and screenshots */
+  --r-code:6px;
+  --r-pill:99px;
+  --bar-h:calc(3.5rem + 1px);          /* the top bar, border included */
   --wrap:72rem;
   --gutter:clamp(1.25rem, 4vw, 3rem);
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth; scroll-padding-top:7.5rem; -webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth; scroll-padding-top:7.5rem; -webkit-text-size-adjust:100%; scrollbar-color:var(--mark) var(--bg)}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none !important} }
 body{
   margin:0; background:var(--bg); color:var(--fg);
   font-family:var(--body); font-size:1.0625rem; line-height:1.6;
-  -webkit-font-smoothing:antialiased;
+  -webkit-font-smoothing:antialiased; caret-color:var(--fg);
 }
+::selection{background:var(--fg); color:var(--on-fg)}
 img{max-width:100%; height:auto; display:block}
 a{color:var(--fg); text-decoration-color:var(--mark); text-decoration-thickness:1px; text-underline-offset:.22em}
 a:hover{text-decoration-color:var(--fg)}
+a:active{color:var(--dim)}
 :focus-visible{outline:2px solid var(--fg); outline-offset:3px}
-h1,h2,h3,h4{font-family:var(--display); line-height:1.04; margin:0; letter-spacing:-.035em; font-weight:700}
-p{margin:0 0 1em; max-width:68ch}
+button:disabled{cursor:default}
+h1,h2,h3,h4{font-family:var(--display); line-height:1.04; margin:0; letter-spacing:-.02em; font-weight:700; font-synthesis:none; text-wrap:balance; overflow-wrap:break-word; min-width:0}
+p{margin:0 0 1em; max-width:68ch; text-wrap:pretty}
 ul,ol{margin:0 0 1em; padding-left:1.15em; max-width:68ch}
 li{margin-bottom:.4em}
 li::marker{color:var(--mark)}
-code{font-family:var(--mono); font-size:.88em; background:#1a1a1d; padding:.1em .35em; border-radius:4px}
+code{font-family:var(--mono); font-size:.88em; background:var(--raise); padding:.1em .35em; border-radius:4px}
 .wrap{max-width:var(--wrap); margin:0 auto; padding:0 var(--gutter)}
-.skip{position:absolute; left:-999px; top:0; background:var(--fg); color:var(--bg-2); padding:.6rem 1rem; z-index:50}
-.skip:focus{left:0}
+.skip{position:absolute; left:0; top:0; transform:translateY(-110%); background:var(--fg); color:var(--on-fg); padding:.6rem 1rem; z-index:50}
+.skip:focus{transform:none}
 
-/* ---------- top bar ---------- */
-.bar{background:rgba(0,0,0,.72); -webkit-backdrop-filter:saturate(160%) blur(18px); backdrop-filter:saturate(160%) blur(18px); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20}
+/* Top bar */
+.bar{background:var(--bg); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20}
 .bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:3.5rem}
-.mark{font-family:var(--display); font-weight:700; font-size:1.05rem; letter-spacing:-.02em; color:var(--fg); text-decoration:none; white-space:nowrap}
+.mark{font-family:var(--display); font-weight:700; font-size:1.1rem; letter-spacing:-.005em; color:var(--fg); text-decoration:none; white-space:nowrap}
 .mark span{color:var(--dim); font-weight:500}
 .bar nav{display:flex; gap:1.5rem}
 .bar nav a{color:var(--dim); text-decoration:none; font-size:.95rem; padding:.9rem 0; white-space:nowrap}
@@ -53,50 +81,52 @@ code{font-family:var(--mono); font-size:.88em; background:#1a1a1d; padding:.1em 
 .bar nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--fg)}
 @media (max-width:480px){ .bar nav{gap:1.1rem} .bar nav a[href="index.html"]{display:none} .mark span{display:none} }
 
-/* ---------- sections ---------- */
+/* Sections */
 .band{padding:clamp(2.5rem,6vw,4.5rem) 0; border-top:1px solid var(--line)}
-.band.deep{background:var(--bg-2)}
+.band.deep{background:var(--bg-2); color:var(--fg)}
 .band-head{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:clamp(1.5rem,3vw,2.5rem)}
-.band-head h2{font-size:clamp(2.2rem,5.5vw,4rem); font-weight:700; letter-spacing:-.045em}
+.band-head h2{font-size:clamp(2.2rem,5.5vw,4rem); font-weight:700; letter-spacing:-.03em}
 .band-head p{margin:0; color:var(--dim)}
 h3{font-size:clamp(1.35rem,2.4vw,1.75rem); margin:2.2rem 0 .8rem}
 h3:first-child{margin-top:0}
-h4{font-size:1.1rem; letter-spacing:-.01em; margin:0 0 .5rem}
+h4{font-size:1.15rem; letter-spacing:-.015em; margin:0 0 .5rem}
 .muted{color:var(--dim)}
 .source{font-size:.9rem; color:var(--dim); margin-top:.8rem}
 
-/* ---------- facts ---------- */
-.facts{display:grid; grid-template-columns:max-content 1fr; gap:.45rem 1.5rem; margin:0}
+/* Facts */
+.facts{display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.45rem 1.5rem; margin:0}
 .facts dt{color:var(--dim)}
 .facts dd{margin:0}
+@media (max-width:480px){ .facts{grid-template-columns:minmax(0,1fr); gap:0} .facts dd{margin-bottom:.6rem} }
 .two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,5vw,4rem)}
 .three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.25rem,3vw,2.5rem)}
-@media (max-width:760px){ .two,.three{grid-template-columns:1fr} }
+@media (max-width:760px){ .two,.three{grid-template-columns:minmax(0,1fr)} }
 .topline{border-top:1px solid var(--fg); padding-top:.9rem}
 .topline.soft{border-top-color:var(--line)}
 
-/* ---------- project page header ---------- */
+/* Project page header */
 .page-head{padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem)}
 .crumb{font-size:.95rem; margin:0 0 1.5rem}
-.page-head h1{font-size:clamp(2.9rem,9vw,7rem); font-weight:700; line-height:.94; letter-spacing:-.055em; max-width:11ch}
+.page-head h1{font-size:clamp(2.9rem,9vw,7rem); font-weight:700; line-height:.98; letter-spacing:-.03em; max-width:11ch}
 .page-head .grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(1.5rem,5vw,4rem); align-items:end}
 .page-head .lede{font-size:clamp(1.1rem,1.8vw,1.3rem); line-height:1.5; margin:1.75rem 0 1.75rem; max-width:48ch}
 .page-head figure{margin:0}
-.page-head figure img{width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:20px}
-@media (max-width:760px){ .page-head .grid{grid-template-columns:1fr} .page-head figure img{aspect-ratio:4/3} }
+.page-head figure img{width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r-media)}
+@media (max-width:760px){ .page-head .grid{grid-template-columns:minmax(0,1fr)} .page-head figure img{aspect-ratio:4/3} }
 figcaption{font-size:.88rem; color:var(--dim); margin-top:.5rem; max-width:60ch}
 
-/* sticky sprint navigation on the devlog page */
-.subnav{position:sticky; top:calc(3.5rem + 1px); z-index:15; background:rgba(0,0,0,.72); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+/* sticky sprint navigation on the devlog page: it sits right under the top bar */
+.subnav{position:sticky; top:var(--bar-h); z-index:15; background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
 .subnav ul{display:flex; gap:0; list-style:none; margin:0; padding:0; max-width:none; overflow-x:auto; scrollbar-width:none}
 .subnav ul::-webkit-scrollbar{display:none}
 .subnav li{margin:0; flex:none}
 .subnav a,.subnav span{display:block; padding:.8rem 1.1rem .8rem 0; margin-right:1.1rem; font-family:var(--display); font-weight:700; white-space:nowrap; text-decoration:none; color:var(--dim)}
 .subnav a:hover{color:var(--fg)}
+.subnav a:active{color:var(--fg-press)}
 .subnav a.on{color:var(--fg); box-shadow:inset 0 -2px 0 var(--fg)}
-.subnav span{color:#45454b}
+.subnav span{color:var(--faint)}
 
-/* ---------- the log (ledger with a thread) ---------- */
+/* The log (ledger with a thread) */
 .log{list-style:none; margin:0; padding:0; max-width:none}
 .log > li{display:grid; grid-template-columns:8.5rem minmax(0,1fr); margin:0}
 .log .when{padding:.05rem 1.25rem 0 0; color:var(--fg); font-weight:600; letter-spacing:-.01em; font-variant-numeric:tabular-nums; line-height:1.35}
@@ -105,18 +135,18 @@ figcaption{font-size:.88rem; color:var(--dim); margin-top:.5rem; max-width:60ch}
 .log .what::before{content:""; position:absolute; left:-5px; top:.5rem; width:9px; height:9px; border-radius:50%; background:var(--fg)}
 .log > li:last-child .what{padding-bottom:.4rem}
 .log h4{font-size:clamp(1.2rem,2vw,1.45rem); margin-bottom:.45rem}
-.log .tags{font-size:.85rem; color:var(--dim); margin:0 0 .5rem}
+.log .tags{font-size:.85rem; color:var(--dim); margin:-.15rem 0 .6rem}
 .log p:last-child,.log ul:last-child{margin-bottom:0}
 .log.tight .what{padding-bottom:1.3rem}
 .log .result{color:var(--dim)}
 @media (max-width:640px){
-  .log > li{grid-template-columns:1fr}
+  .log > li{grid-template-columns:minmax(0,1fr)}
   .log .when{padding:0 0 .35rem 1.6rem; border-left:1px solid var(--mark)}
   .log .when small{display:inline; margin-left:.5rem}
   .log .what::before{top:-1.45rem}
 }
 
-/* ---------- pipeline ---------- */
+/* Pipeline */
 .pipe{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; list-style:none; padding:0; margin:1.75rem 0 .75rem; max-width:none; counter-reset:step}
 .pipe li{margin:0; padding:.8rem .8rem .9rem; border:1px solid var(--line); border-left-width:0; border-top:2px solid var(--mark); font-size:.9rem; color:var(--dim); line-height:1.35}
 .pipe li:first-child{border-left-width:1px}
@@ -124,80 +154,84 @@ figcaption{font-size:.88rem; color:var(--dim); margin-top:.5rem; max-width:60ch}
 .pipe b{display:block; font-family:var(--display); font-size:1.05rem; color:var(--fg); margin-bottom:.25rem; line-height:1.1}
 @media (max-width:860px){ .pipe{grid-template-columns:repeat(2,minmax(0,1fr))} .pipe li{border-left-width:1px; margin:-1px 0 0 -1px} }
 
-/* ---------- the storyboard sketch ---------- */
-.sketch{margin:1.5rem 0 0}
-.sketch button,.shots button{all:unset; display:block; width:100%; cursor:zoom-in}
-.sketch button:focus-visible,.shots button:focus-visible{outline:2px solid var(--fg); outline-offset:3px}
-.sketch img{width:100%; border-radius:16px; background:var(--paper)}
+/* Buttons that open a photo large (js/site.js) */
+.sketch button,.shots button,.shotwide button,.shotpair button{all:unset; display:block; width:100%; cursor:zoom-in}
+.sketch button:focus-visible,.shots button:focus-visible,.shotwide button:focus-visible,.shotpair button:focus-visible{outline:2px solid var(--fg); outline-offset:3px}
+.sketch button:active img,.shots button:active img,.shotwide button:active img,.shotpair button:active img{opacity:.85}
 
-/* ---------- photos ---------- */
+/* The storyboard sketch */
+.sketch{margin:1.5rem 0 0}
+.sketch img{width:100%; border-radius:var(--r-media); background:var(--paper)}
+
+/* Photos */
 .shots{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.75rem,2vw,1.25rem); margin:1.5rem 0 0}
 .shots figure{margin:0}
-.shots img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:14px}
+.shots img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--r-media)}
 @media (max-width:860px){ .shots{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
-/* ---------- code ---------- */
-pre{background:#111113; border-radius:10px; color:var(--fg); font-family:var(--mono); font-size:.88rem; line-height:1.65; padding:1.1rem 1.25rem; margin:1rem 0; overflow-x:auto; max-width:68ch}
+/* Code */
+pre{background:var(--raise); border-radius:var(--r-code); color:var(--fg); font-family:var(--mono); font-size:.88rem; line-height:1.65; padding:1.1rem 1.25rem; margin:1rem 0; overflow-x:auto; max-width:68ch}
 pre code{background:none; padding:0; font-size:inherit}
 
-/* ---------- numbers ---------- */
+/* Numbers */
 .figures{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:1.5rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
 .figures div{padding:1.1rem 1.25rem 1.2rem 0}
 .figures div + div{border-left:1px solid var(--line); padding-left:1.25rem}
-.figures b{display:block; font-family:var(--display); font-size:clamp(2rem,5vw,3.4rem); font-weight:700; letter-spacing:-.05em; line-height:1.05}
-.figures span{color:var(--dim); font-size:.92rem}
-@media (max-width:560px){ .figures{grid-template-columns:1fr} .figures div + div{border-left:0; border-top:1px solid var(--line); padding-left:0} }
+.figures b{display:block; font-family:var(--display); font-size:clamp(2rem,5vw,3.4rem); font-weight:700; letter-spacing:-.03em; line-height:1.05; font-variant-numeric:tabular-nums}
+.figures span{color:var(--dim); font-size:.92rem; font-variant-numeric:tabular-nums}
+@media (max-width:560px){ .figures{grid-template-columns:minmax(0,1fr)} .figures div + div{border-left:0; border-top:1px solid var(--line); padding-left:0} }
 
-/* ---------- footer ---------- */
+/* Footer */
 .foot{background:var(--bg); border-top:1px solid var(--line); padding:2.5rem 0 3rem; color:var(--dim); font-size:.95rem}
 .foot p{max-width:75ch}
 .foot .mark{display:inline-block; margin-bottom:1rem}
 
-/* ---------- lightbox ---------- */
+/* Lightbox */
 dialog.lb{border:0; padding:0; background:transparent; max-width:96vw; max-height:96vh; color:var(--fg)}
-dialog.lb::backdrop{background:rgba(8,12,10,.92)}
+dialog.lb::backdrop{background:var(--scrim)}
 dialog.lb img{max-width:96vw; max-height:82vh; width:auto; margin:0 auto; background:var(--paper)}
 dialog.lb p{margin:.75rem auto 0; text-align:center; font-size:.95rem; max-width:70ch}
-dialog.lb button{display:block; margin:0 0 .6rem auto; border-radius:99px; background:var(--fg); color:#000; border:0; font:600 .95rem var(--body); padding:.5rem .9rem; cursor:pointer}
+dialog.lb button{display:block; margin:0 0 .6rem auto; border-radius:var(--r-pill); background:var(--fg); color:var(--on-fg); border:0; font:600 .95rem var(--body); padding:.5rem .9rem; cursor:pointer}
+dialog.lb button:hover{background:var(--fg-hi)}
+dialog.lb button:active{background:var(--fg-press)}
 
-/* ---------- a sprint, laid out in parts: label on the left, content on the right ---------- */
+/* A sprint, laid out in parts: label on the left, content on the right */
 .sprint-lede{font-size:clamp(1.2rem,2.1vw,1.55rem); line-height:1.4; letter-spacing:-.02em; max-width:40ch; margin-bottom:0}
 .part{display:grid; grid-template-columns:14rem minmax(0,1fr); gap:1.25rem clamp(1.5rem,4vw,3.5rem); padding:clamp(2.25rem,4.5vw,3.5rem) 0; border-top:1px solid var(--line)}
 .sprint-lede + .part, .figures + .part{margin-top:clamp(2rem,4vw,3rem)}
-.part > h3{margin:0; font-size:1.3rem; letter-spacing:-.03em; line-height:1.15; position:sticky; top:8.5rem; align-self:start}
+.part > h3{margin:0; font-size:1.35rem; letter-spacing:-.025em; line-height:1.15; position:sticky; top:8.5rem; align-self:start}
 .part-body{min-width:0}
 .part-body > :last-child{margin-bottom:0}
 .part-body > .three:first-child,.part-body > .two:first-child{margin-top:0}
-@media (max-width:900px){ .part{grid-template-columns:1fr} .part > h3{position:static; font-size:1.5rem} }
-h5{font-family:var(--display); font-size:1rem; letter-spacing:-.01em; margin:1.6rem 0 .5rem}
+@media (max-width:900px){ .part{grid-template-columns:minmax(0,1fr)} .part > h3{position:static; font-size:1.5rem} }
+h5{font-family:var(--display); font-size:1.05rem; letter-spacing:-.01em; margin:1.6rem 0 .5rem}
 .spaced li{margin-bottom:.8em}
 .log .what{padding-bottom:3rem}
 .evidence{font-size:.88rem; color:var(--dim); margin-top:1.1rem; padding-top:.8rem; border-top:1px dashed var(--line)}
 .evidence span{color:var(--fg); font-weight:600; margin-right:.5rem}
-.times{display:grid; grid-template-columns:max-content 1fr; gap:.6rem 1.25rem; margin:1rem 0}
+.times{display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.6rem 1.25rem; margin:1rem 0}
 .times dt{color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap}
 .times dd{margin:0}
-@media (max-width:520px){ .times{grid-template-columns:1fr; gap:.1rem} .times dd{margin-bottom:.6rem} }
+@media (max-width:520px){ .times{grid-template-columns:minmax(0,1fr); gap:.1rem} .times dd{margin-bottom:.6rem} }
 .panels{list-style:none; counter-reset:panel; padding:0; margin:1.25rem 0 0; max-width:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem 2rem}
 .panels li{counter-increment:panel; margin:0; padding-top:.8rem; border-top:1px solid var(--line); font-size:.95rem; line-height:1.5}
 .panels b{display:block; font-size:1.02rem}
 .panels b::before{content:counter(panel) ". "}
 .panels i{display:block; font-style:normal; color:var(--dim); font-size:.85rem; margin-bottom:.35rem}
 .panels em{display:block; font-style:normal; color:var(--dim); margin-top:.3rem}
-@media (max-width:640px){ .panels{grid-template-columns:1fr} }
+@media (max-width:640px){ .panels{grid-template-columns:minmax(0,1fr)} }
 .pairs{margin:0; max-width:none}
 .pairs dt{font-weight:600; padding-top:1rem; border-top:1px solid var(--line); max-width:68ch}
 .pairs dt:first-child{border-top:0; padding-top:0}
 .pairs dd{margin:.3rem 0 1rem; color:var(--dim); max-width:68ch}
 .log .shots{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:36rem}
 .shotwide{margin:1.5rem 0 0}
-.shotwide img{width:100%; border-radius:16px; border:1px solid var(--line)}
+.shotwide img{width:100%; border-radius:var(--r-media); border:1px solid var(--line)}
 .part-body > .log + p{margin-top:1.5rem}
-.shotwide button{all:unset; display:block; width:100%; cursor:zoom-in}
 .page-head .shotwide{margin-top:2.5rem}
-.page-head .shotwide img{aspect-ratio:auto; object-fit:fill; border-radius:16px}
+.page-head .shotwide img{aspect-ratio:auto; object-fit:fill; border-radius:var(--r-media)}
 
-/* ---------- motion shared by every page (js/site.js) ---------- */
+/* Motion shared by every page (js/site.js) */
 /* the thin reading line at the top: it grows as you scroll down the page */
 .progress{position:fixed; left:0; top:0; z-index:40; width:100%; height:2px; background:var(--fg); transform:scaleX(0); transform-origin:0 50%; pointer-events:none}
 /* photos that lean toward the cursor */
@@ -214,26 +248,26 @@ h5{font-family:var(--display); font-size:1rem; letter-spacing:-.01em; margin:1.6
 /* show code exactly as typed: no font ligatures (so != stays !=) */
 code,pre{font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0}
 
-/* ---------- the GeekMagic drawing (used on the home page and the project page) ---------- */
+/* The GeekMagic drawing (used on the home page and the project page) */
 .gm{display:block; height:15rem; width:auto; margin:0 auto}
-.gm-body{fill:#000; stroke:var(--fg); stroke-width:3; stroke-linejoin:round}
+.gm-body{fill:var(--bg); stroke:var(--fg); stroke-width:3; stroke-linejoin:round}
 .gm-line{fill:none; stroke:var(--fg); stroke-width:3; stroke-linejoin:round; stroke-linecap:round}
 .gm text{font-family:var(--body); fill:var(--fg); text-anchor:middle; letter-spacing:-.02em}
 .gm .gm-dim{fill:var(--dim)}
-.gm .gm-green{fill:#5be08a; letter-spacing:0}
+.gm .gm-green{fill:var(--ok); letter-spacing:0}
 /* before and after, side by side */
-.gm-pair{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin:2.5rem 0 0; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; max-width:46rem}
+.gm-pair{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin:2.5rem 0 0; background:var(--line); border:1px solid var(--line); border-radius:var(--r-media); overflow:hidden; max-width:46rem}
 .gm-pair figure{margin:0; padding:2rem 1rem 1.25rem; background:var(--bg-2); text-align:center}
 .gm-pair .gm{height:clamp(9rem,26vw,13rem)}
 .gm-pair figcaption{margin-top:1rem; color:var(--dim); font-size:.92rem}
 /* a row of boxes joined by lines: how data moves */
 .flow{list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; padding:0; margin:1.5rem 0; max-width:none}
-.flow li{position:relative; margin:0; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:14px; background:var(--bg-2)}
+.flow li{position:relative; margin:0; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; background:var(--bg-2)}
 .flow li + li::before{content:""; position:absolute; left:-1.25rem; top:50%; width:1.25rem; height:1px; background:var(--mark)}
 .flow b{display:block; letter-spacing:-.02em}
 .flow span{display:block; margin-top:.25rem; color:var(--dim); font-size:.9rem; line-height:1.35}
 @media (max-width:760px){
-  .flow{grid-template-columns:1fr}
+  .flow{grid-template-columns:minmax(0,1fr)}
   .flow li + li::before{left:1.5rem; top:-1.25rem; width:1px; height:1.25rem}
 }
 /* plain data tables */
@@ -244,3 +278,10 @@ code,pre{font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0}
 .data td:last-child,.data th:last-child{padding-right:0}
 .data td + td{color:var(--dim)}
 .data code{white-space:nowrap}
+
+/* a wide screenshot next to a phone screenshot */
+.shotpair{display:grid; grid-template-columns:minmax(0,3.2fr) minmax(0,1fr); gap:clamp(1rem,3vw,2rem); align-items:start; margin:1.25rem 0 0}
+.shotpair figure{margin:0}
+.shotpair img{width:100%; height:auto; border-radius:var(--r-media); border:1px solid var(--line)}
+.shotpair figcaption{margin-top:.6rem; color:var(--dim); font-size:.9rem}
+@media (max-width:700px){ .shotpair{grid-template-columns:minmax(0,1fr)} .shotpair .phone{max-width:15rem} }

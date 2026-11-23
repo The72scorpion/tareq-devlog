@@ -43,7 +43,7 @@ HTTP_TIMEOUT = 8          # seconds to wait on the device before giving up
 UPLOAD_NAME = "mail.jpg"  # the file name the picture gets on the device
 
 
-# ---------------------------------------------------------------- picture
+# The mail picture
 # The "You've got mail" picture (240 x 240 JPEG), stored inside the script so
 # the program is one self contained file. If mail.jpg is missing next to the
 # script, it is written out from here on the first run.
@@ -229,7 +229,7 @@ def ensure_image():
     return path
 
 
-# ---------------------------------------------------------------- config
+# Settings
 
 def load_config():
     cfg = configparser.ConfigParser()
@@ -270,7 +270,7 @@ def load_config():
     return s
 
 
-# ---------------------------------------------------------------- device HTTP
+# Talking to the device
 
 def device_get(ip, path):
     """GET a path on the device. Returns (status_code, body_bytes)."""
@@ -332,7 +332,7 @@ def upload_image(ip, local_file, name):
             return field
     raise RuntimeError(
         "upload did not take. The device accepted the request but the file "
-        "never showed up in its list. Run 'probe' and send me the output.")
+        "never showed up in its list. Run 'probe' to see what the device reports.")
 
 
 def _multipart(field, filename, data):
@@ -372,7 +372,7 @@ def show_normal(s, theme):
     device_get(s["ip"], "/set?theme=%s" % urllib.parse.quote(str(theme)))
 
 
-# ---------------------------------------------------------------- gmail
+# The mailbox
 
 def unread_count(s):
     """Number of unread messages in the inbox, over IMAP with encryption."""
@@ -393,7 +393,7 @@ def unread_count(s):
             pass
 
 
-# ---------------------------------------------------------------- commands
+# Commands
 
 def cmd_probe(s):
     print("Device at %s" % s["ip"])

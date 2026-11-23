@@ -1,89 +1,94 @@
 /* The scrolling home page. Loaded after site.css.
 
    How it works: a "scene" is a tall section. Inside it, ".pin" sticks to the
-   screen while you scroll through the scene. js/landing.js measures how far
-   you are through each scene (0 to 1) and moves things with that number.
+   screen (just under the top bar) while you scroll through the scene. js/landing.js
+   measures how far you are through each scene (0 to 1) and moves things with that number.
 
    Without JavaScript, or when someone asked their device for less motion,
-   every scene is a normal section and nothing is hidden. */
+   every scene is a normal section and nothing is hidden. Anything that starts
+   hidden is scoped under a class a script adds (html.motion, html.js-reveal,
+   html.js-tilt, html.js-teddy), so a failed script never leaves the page blank. */
 
 .landing .bar{position:fixed; left:0; right:0}
 .landing main{overflow:clip}
 
-.eyebrow{font-size:clamp(.95rem,1.4vw,1.15rem); font-weight:600; color:var(--dim); margin:0 0 .6rem; letter-spacing:-.01em; max-width:none}
-.pill{display:inline-block; margin-top:1.4rem; padding:.75rem 1.4rem; border-radius:99px; background:var(--fg); color:#000; font-weight:600; text-decoration:none; letter-spacing:-.01em}
-.pill:hover{background:#fff}
-.huge{font-size:clamp(2.6rem,8.5vw,7rem); font-weight:700; letter-spacing:-.055em; line-height:.98}
+/* a short label under a heading: "Dev log", "Studio Dark Tech" */
+.byline{font-family:var(--display); font-size:clamp(1.2rem,2.2vw,1.75rem); font-weight:700; color:var(--fg); margin:1.4rem auto 0; letter-spacing:-.015em; line-height:1.1; max-width:none}
+.scene-label{font-size:clamp(.95rem,1.4vw,1.15rem); font-weight:600; color:var(--dim); margin:0 0 .6rem; letter-spacing:-.01em; max-width:none}
+.pill{display:inline-block; margin-top:1.4rem; padding:.75rem 1.4rem; border-radius:var(--r-pill); background:var(--fg); color:var(--on-fg); font-weight:600; text-decoration:none; letter-spacing:-.01em}
+.pill:hover{background:var(--fg-hi)}
+.pill:active{background:var(--fg-press)}
+.huge{font-family:var(--display); font-size:clamp(2.6rem,8.5vw,7rem); font-weight:700; letter-spacing:-.035em; line-height:1}
 .lead{font-size:clamp(1.2rem,2.2vw,1.7rem); line-height:1.35; letter-spacing:-.02em; color:var(--fg); max-width:34ch; margin:1.75rem 0 0}
 .note{color:var(--dim); font-size:.95rem; margin:1.25rem 0 0}
 
-/* ---------- static layout (also the fallback) ---------- */
+/* Static layout (also the fallback) */
 .scene .pin{padding:clamp(5rem,12vw,9rem) var(--gutter); text-align:center}
 .block{padding:clamp(6rem,16vw,13rem) 0}
 
 /* hero */
-.hero-title h1{font-size:clamp(2.8rem,12.4vw,13.5rem); font-weight:800; letter-spacing:-.065em; line-height:.9; white-space:nowrap}
-.hero-sub{font-size:clamp(1.1rem,2vw,1.5rem); color:var(--dim); margin:1.4rem auto 0; letter-spacing:-.02em}
-.hero-media{position:relative; margin:3rem auto 0; max-width:30rem; border-radius:28px; overflow:hidden}
+.hero-title h1{font-size:clamp(2.8rem,12.4vw,13.5rem); font-weight:800; letter-spacing:-.035em; line-height:.92; white-space:nowrap}
+.hero-sub{font-size:clamp(1.1rem,2vw,1.5rem); color:var(--dim); margin:.6rem auto 0; letter-spacing:-.02em}
+.hero-media{position:relative; margin:3rem auto 0; max-width:30rem; border-radius:28px; overflow:clip}
 .hero-media img{width:100%; aspect-ratio:3/4; object-fit:cover; object-position:50% 38%}
 .hero-shade{display:none}
 .hero-over{margin-top:3rem}
-.hero-over h2{font-size:clamp(2.4rem,7.5vw,6.5rem); font-weight:700; letter-spacing:-.055em; line-height:.98}
+.hero-over h2{font-size:clamp(2.4rem,7.5vw,6.5rem); font-weight:700; letter-spacing:-.035em; line-height:1}
 .hero-over p{margin-left:auto; margin-right:auto}
-.hero-over p:not(.eyebrow){font-size:clamp(1.1rem,2vw,1.5rem); margin-top:1rem; letter-spacing:-.02em}
+.hero-over p:not(.byline){font-size:clamp(1.1rem,2vw,1.5rem); margin-top:1rem; letter-spacing:-.02em}
 .scroll-hint{display:none}
 
 /* words */
-.words{font-size:clamp(1.9rem,5.2vw,4.4rem); font-weight:700; letter-spacing:-.045em; line-height:1.08; max-width:20ch; margin:0 auto; text-align:left}
+.words{font-family:var(--display); font-size:clamp(1.9rem,5.2vw,4.4rem); font-weight:700; letter-spacing:-.025em; line-height:1.08; max-width:20ch; margin:0 auto; text-align:left}
 
 /* sketch */
-.sketch-frame{width:min(100%, 68rem); margin:0 auto; aspect-ratio:1225/815; overflow:hidden; border-radius:22px; background:#c5c0bc}
+.sketch-frame{width:min(100%, 68rem); margin:0 auto; aspect-ratio:1225/815; overflow:hidden; border-radius:22px; background:var(--scan)}
 .sketch-frame img{width:100%; height:auto; transform-origin:0 0; will-change:transform}
 .captions{margin:1.5rem auto 0; max-width:40rem}
 .cap{margin-bottom:1rem}
 .cap span{display:block; color:var(--dim); font-weight:600; font-size:.95rem}
-.cap p{font-size:clamp(1.25rem,2.6vw,2rem); font-weight:600; letter-spacing:-.035em; line-height:1.15; margin:.2rem auto 0; max-width:26ch}
+.cap p{font-family:var(--display); font-size:clamp(1.25rem,2.6vw,2rem); font-weight:600; letter-spacing:-.025em; line-height:1.15; margin:.2rem auto 0; max-width:28ch; text-wrap:balance}
 
 /* build */
 .steps{list-style:none; padding:0; margin:clamp(3rem,7vw,5rem) 0 0; max-width:none; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.25rem}
 .steps li{margin:0; border-top:1px solid var(--mark); padding-top:.9rem}
-.steps b{display:block; font-size:1.05rem; letter-spacing:-.02em}
+.steps b{display:block; font-family:var(--display); font-size:1.1rem; letter-spacing:-.015em}
 .steps span{color:var(--dim); font-size:.92rem; line-height:1.35; display:block; margin-top:.2rem}
 @media (max-width:900px){ .steps{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .drift{display:flex; gap:clamp(.75rem,2vw,1.5rem); margin:clamp(4rem,9vw,7rem) 0 0; padding:0 var(--gutter); will-change:transform}
 .drift figure{flex:none; margin:0; position:relative}
-.drift button{all:unset; display:block; cursor:zoom-in; border-radius:22px}
+.drift button{all:unset; display:block; cursor:zoom-in; border-radius:var(--r-media)}
 .drift button:focus-visible{outline:2px solid var(--fg); outline-offset:3px}
-.drift img{width:auto; max-width:none; height:clamp(15rem,42vw,32rem); border-radius:22px; object-fit:cover}
-.drift figcaption{position:absolute; left:.75rem; bottom:.75rem; margin:0; padding:.35rem .75rem; border-radius:99px; background:rgba(0,0,0,.78); color:var(--fg); font-size:.85rem; font-weight:600; pointer-events:none}
+.drift button:active img{opacity:.85}
+.drift img{width:auto; max-width:none; height:clamp(15rem,42vw,32rem); border-radius:var(--r-media); object-fit:cover}
+.drift figcaption{position:absolute; left:.75rem; bottom:.75rem; margin:0; padding:.35rem .75rem; border-radius:var(--r-pill); background:var(--veil); color:var(--fg); font-size:.85rem; font-weight:600; pointer-events:none}
 
 /* stats */
 .stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.5rem,4vw,3rem); margin-top:clamp(3rem,7vw,5rem)}
-.stats b{display:block; font-size:clamp(3rem,8vw,6.5rem); font-weight:700; letter-spacing:-.06em; line-height:1}
-.stats p{color:var(--dim); margin:.8rem 0 0; max-width:24ch}
-@media (max-width:760px){ .stats{grid-template-columns:1fr} }
+.stats b{display:block; font-family:var(--display); font-size:clamp(3rem,8vw,6.5rem); font-weight:700; letter-spacing:-.035em; line-height:1; font-variant-numeric:tabular-nums}
+.stats p{color:var(--dim); margin:.8rem 0 0; max-width:28ch}
+@media (max-width:760px){ .stats{grid-template-columns:minmax(0,1fr)} }
 .findings{margin-top:clamp(3rem,7vw,5rem); gap:clamp(1.5rem,4vw,3rem) clamp(1.5rem,5vw,4rem)}
-.findings h4{font-size:1.25rem; letter-spacing:-.02em}
+.findings h4{font-size:1.3rem; letter-spacing:-.02em}
 .findings p{color:var(--dim); margin:0}
 .findings + .note{margin-top:2.5rem}
 
 /* rpm */
-.rpm{font-size:clamp(5rem,24vw,21rem); font-weight:800; letter-spacing:-.07em; line-height:.85; margin:0 auto; max-width:none; font-variant-numeric:tabular-nums}
+.rpm{font-family:var(--display); font-size:clamp(5rem,24vw,21rem); font-weight:800; letter-spacing:-.045em; line-height:.85; margin:0 auto; max-width:none; font-variant-numeric:tabular-nums}
 .rpm small{font-size:.16em; letter-spacing:-.02em; color:var(--dim); margin-left:.35em; font-weight:600}
 /* featured side project: an address bar that types itself, and the cube whose screen flips */
-.addr{display:inline-flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:0 .1rem; margin:.4rem auto 1.5rem; padding:.55rem 1.1rem; max-width:none; border:1px solid var(--mark); border-radius:99px; font-family:var(--mono, ui-monospace, monospace); font-size:clamp(.95rem,2.2vw,1.25rem); font-variant-ligatures:none}
+.addr{display:inline-flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:0 .1rem; margin:.4rem auto 1.5rem; padding:.55rem 1.1rem; max-width:none; border:1px solid var(--mark); border-radius:var(--r-pill); font-family:var(--mono); font-size:clamp(.95rem,2.2vw,1.25rem); font-variant-ligatures:none}
 .addr-pre{color:var(--dim)}
-.addr-note{margin-left:.9rem; padding-left:.9rem; border-left:1px solid var(--mark); color:#ff5a4f; font-family:var(--body); font-weight:600; font-size:.85em}
+.addr-note{margin-left:.9rem; padding-left:.9rem; border-left:1px solid var(--mark); color:var(--alert); font-family:var(--body); font-weight:600; font-size:.85em}
 .scene-rpm .gm{height:min(28svh,15rem)}
-html.motion .scene-rpm .pin{padding-top:4rem; padding-bottom:5rem}
+html.motion .scene-rpm .pin{padding-top:1rem; padding-bottom:5rem}
 .scene-rpm .addr{margin:.2rem auto 1rem}
-.scene-rpm h2{margin-top:1rem}
 .scene-rpm .rpm-text{margin-top:.6rem}
 .scene-rpm .pill{margin-top:1rem}
 @media (max-height:700px), (max-width:520px){
   .scene-rpm .gm{height:min(21svh,12rem)}
   .scene-rpm .rpm-text{font-size:.95rem; line-height:1.45}
-  .scene-rpm .eyebrow{margin-bottom:.3rem}
+  .scene-rpm .scene-label{margin-bottom:.3rem}
 }
 .gm-live .gm-clock{opacity:0}                 /* without motion: show the mail screen */
 html.motion .gm-live{will-change:transform, opacity}
@@ -91,50 +96,51 @@ html.motion .gm-live .gm-clock,html.motion .gm-live .gm-mail{will-change:opacity
 html.motion .addr [data-type] i{font-style:normal; opacity:.12}
 html.motion .addr-note{opacity:0}
 @media (max-width:520px){ .addr-note{margin-left:.6rem; padding-left:.6rem} }
-.scene-rpm h2{font-size:clamp(1.6rem,4vw,3rem); letter-spacing:-.045em; margin-top:1.5rem}
+.scene-rpm h2{font-size:clamp(1.6rem,4vw,3rem); letter-spacing:-.025em; margin-top:1.5rem}
 .rpm-text{color:var(--dim); margin:1rem auto 0; max-width:46ch}
 
 /* the log */
-.meter{list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:0; margin:clamp(2.5rem,6vw,4rem) 0 0; max-width:36rem}
-.meter li{margin:0; padding-top:.7rem; border-top:3px solid var(--line); color:#5d5d65; font-weight:600; font-size:.95rem; letter-spacing:-.01em}
+.meter{list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:0; margin:clamp(2.5rem,6vw,4rem) 0 0; max-width:36rem}
+.meter li{margin:0; padding-top:.7rem; border-top:3px solid var(--line); color:var(--faint); font-weight:600; font-size:.95rem; letter-spacing:-.01em}
 .meter li.done{border-top-color:var(--fg); color:var(--fg)}
 .rows{list-style:none; padding:0; margin:clamp(3rem,7vw,5rem) 0 0; max-width:none; border-bottom:1px solid var(--line)}
 .rows li{margin:0; border-top:1px solid var(--line)}
 .rows a{display:block; padding:clamp(1.5rem,4vw,2.75rem) 0; text-decoration:none}
 .rows .kind{color:var(--dim); font-size:.95rem}
-.rows h3{font-size:clamp(1.9rem,5.4vw,4.2rem); font-weight:700; letter-spacing:-.05em; line-height:1; margin:.5rem 0 .9rem; transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.rows h3{font-size:clamp(1.9rem,5.4vw,4.2rem); font-weight:700; letter-spacing:-.03em; line-height:1.02; margin:.5rem 0 .9rem; transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .rows p{color:var(--dim); margin:0; max-width:56ch}
 .rows a:hover h3{transform:translateX(.6rem)}
+.rows a:active h3{color:var(--fg-press)}
 
-/* ---------- motion ---------- */
+/* Motion */
 html.motion .scene{position:relative}
-html.motion .scene .pin{position:sticky; top:0; height:100vh; height:100svh; padding:0 var(--gutter); overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center}
+html.motion .scene .pin{position:sticky; top:var(--bar-h); height:calc(100svh - var(--bar-h)); padding:0 var(--gutter); overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center}
 html.motion{scroll-behavior:auto}
-html.motion .scene-hero{height:230vh}
-html.motion .scene-words{height:180vh}
-html.motion .scene-sketch{height:480vh}
-html.motion .scene-rpm{height:180vh}
+html.motion .scene-hero{height:230svh}
+html.motion .scene-words{height:180svh}
+html.motion .scene-sketch{height:480svh}
+html.motion .scene-rpm{height:180svh}
 
 html.motion .hero-title,
 html.motion .hero-media,
 html.motion .hero-over{position:absolute; inset:0; margin:0; will-change:transform, opacity}
-html.motion .hero-title{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 var(--gutter) 22vh}
+html.motion .hero-title{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 var(--gutter) 22svh}
 html.motion .hero-media{max-width:none; border-radius:0; transform-origin:50% 50%}
 html.motion .hero-media img{width:100%; height:100%; aspect-ratio:auto}
-html.motion .hero-shade{display:block; position:absolute; inset:0; background:#000; opacity:0}
+html.motion .hero-shade{display:block; position:absolute; inset:0; background:var(--shade); opacity:0}
 html.motion .hero-over{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 var(--gutter); opacity:0}
-html.motion .hero-over .eyebrow{color:#d0d0d4}
+html.motion .hero-over .byline{color:var(--fg-soft)}
 html.motion .scroll-hint{display:block; position:absolute; bottom:1.75rem; left:0; right:0; margin:0 auto; color:var(--dim); font-size:.85rem; font-weight:600}
 
 html.motion .words span{opacity:.16; transition:opacity .25s linear, color .6s ease}
 html.motion .words span.lit{opacity:1}
 
 /* Colour words: white like the rest, and they take their colour at the moment they light up. */
-html.motion .words span.lit.tone-friendly{color:#5be08a}
-html.motion .words span.lit.tone-patient{color:#6cb6ff}
-html.motion .words span.lit.tone-dependence{color:#ff5a4f}
+html.motion .words span.lit.tone-friendly{color:var(--tone-friendly)}
+html.motion .words span.lit.tone-patient{color:var(--tone-patient)}
+html.motion .words span.lit.tone-dependence{color:var(--tone-dependence)}
 
-html.motion .scene-sketch .pin{padding-top:4rem; padding-bottom:4.5rem}
+html.motion .scene-sketch .pin{padding-top:1.5rem; padding-bottom:4.5rem}
 html.motion .sketch-frame{flex:none; width:min(100%, 68rem, calc((100svh - 22rem) * 1.503))}
 @media (orientation:portrait) and (max-width:900px){
   html.motion .sketch-frame{width:100%; aspect-ratio:1/1}
@@ -142,8 +148,10 @@ html.motion .sketch-frame{flex:none; width:min(100%, 68rem, calc((100svh - 22rem
 html.motion .captions{position:relative; width:100%; height:7.5rem; margin-top:1.75rem}
 html.motion .cap{position:absolute; inset:0; margin:0; opacity:0; will-change:opacity, transform}
 
-html.motion .reveal{opacity:0; transform:translateY(2.2rem); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
-html.motion .reveal.in{opacity:1; transform:none}
+/* Things that fade in once. Hidden only after js/landing.js has set up the observer
+   that shows them again (it adds html.js-reveal as its last step). */
+html.js-reveal .reveal{opacity:0; transform:translateY(2.2rem); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js-reveal .reveal.in{opacity:1; transform:none}
 html.motion .steps .reveal:nth-child(2){transition-delay:.07s}
 html.motion .steps .reveal:nth-child(3){transition-delay:.14s}
 html.motion .steps .reveal:nth-child(4){transition-delay:.21s}
@@ -154,35 +162,38 @@ html.motion .stats .reveal:nth-child(3){transition-delay:.24s}
 
 @media (max-width:640px){
   html.motion .captions{height:9rem}
-  html.motion .hero-title{padding-bottom:30vh}
+  html.motion .hero-title{padding-bottom:30svh}
 }
 @media (orientation:portrait){ html.motion .scroll-hint{display:none} }
 
-/* ---------- the dock: jump to a chapter, or play the next step ---------- */
+/* The dock: jump to a chapter, or play the next step */
 .dock{display:none}
 html.motion .dock{
   display:flex; align-items:center; gap:.25rem; position:fixed; z-index:30; left:50%; bottom:1.1rem; transform:translateX(-50%);
-  max-width:calc(100vw - 1.5rem); padding:.35rem; border-radius:99px; border:1px solid var(--line);
-  background:rgba(22,22,24,.78); -webkit-backdrop-filter:saturate(160%) blur(18px); backdrop-filter:saturate(160%) blur(18px);
+  max-width:calc(100% - 1.5rem); padding:.35rem; border-radius:var(--r-pill); border:1px solid var(--line);
+  background:var(--raise);
 }
 .dock ol{display:flex; gap:.1rem; list-style:none; margin:0; padding:0; max-width:none; overflow-x:auto; scrollbar-width:none}
 .dock ol::-webkit-scrollbar{display:none}
 .dock li{margin:0; flex:none}
-.dock button{font:600 .88rem var(--body); letter-spacing:-.01em; color:var(--dim); background:none; border:0; border-radius:99px; padding:.55rem .9rem; cursor:pointer; white-space:nowrap}
+.dock button{font:600 .88rem var(--body); letter-spacing:-.01em; color:var(--dim); background:none; border:0; border-radius:var(--r-pill); padding:.55rem .9rem; cursor:pointer; white-space:nowrap}
 .dock button:hover{color:var(--fg)}
-.dock button.on{color:#000; background:var(--fg)}
-.dock button:disabled{color:#4a4a50; cursor:default}
+.dock button:active{color:var(--fg-press)}
+.dock button.on{color:var(--on-fg); background:var(--fg)}
+.dock button:disabled{color:var(--faint); cursor:default}
 .dock .next{flex:none; color:var(--fg); border:1px solid var(--mark); margin-left:.25rem}
-.dock .next:hover{background:var(--fg); color:#000; border-color:var(--fg)}
+.dock .next:hover{background:var(--fg); color:var(--on-fg); border-color:var(--fg)}
+.dock .next:active{background:var(--fg-press); color:var(--on-fg); border-color:var(--fg-press)}
 .landing .foot{padding-bottom:6rem}
 @media (max-width:520px){ .dock button{font-size:.82rem; padding:.5rem .65rem} html.motion .scene-rpm .pin{padding-bottom:4rem} }
 
-/* ---------- the alive layer (js/alive.js and js/site.js) ---------- */
+/* The alive layer (js/alive.js and js/site.js) */
 
-/* photo captions: hidden until the cursor comes near. On touch screens they stay visible. */
+/* photo captions: hidden until the cursor comes near. On touch screens they stay visible.
+   js/site.js adds html.js-tilt once the photos follow the cursor. */
 @media (hover:hover){
-  html.motion .drift figcaption{opacity:0; transform:translateY(6px); transition:opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)}
-  html.motion .drift figure.near figcaption{opacity:1; transform:none}
+  html.js-tilt .drift figcaption{opacity:0; transform:translateY(6px); transition:opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)}
+  html.js-tilt .drift figure.near figcaption{opacity:1; transform:none}
 }
 
 /* pipeline: a white line draws over the grey one, and a dot travels along it like a voice signal */
@@ -204,24 +215,26 @@ html.motion .meter.in li.done::before{transform:scaleX(1)}
 /* pill buttons lean toward the cursor */
 html.motion .pill{transition:transform .25s cubic-bezier(.2,.7,.2,1), background .2s}
 
-/* ---------- Teddy: a line drawing that peeks over the dock and over the photos ---------- */
+/* Teddy: a line drawing that peeks over the dock and over the photos */
 .bear,.bear-peek,.bear-say{display:none}
 html.motion .dock .bear{display:block; position:absolute; right:.9rem; bottom:100%; width:58px; height:43px; padding:0; border:0; border-radius:0; background:none; overflow:hidden; cursor:pointer}
 .bear svg,.bear-peek svg{display:block; width:100%; height:auto; transform:translateY(105%); transition:transform .6s cubic-bezier(.2,.9,.3,1.15)}
 .bear.up svg,.bear-peek.up svg{transform:none}
 .bear.boop svg{transition-duration:.15s; transform:translateY(14%)}
-html.motion .bear-peek{display:block; position:fixed; left:0; top:0; z-index:12; width:76px; height:52px; overflow:hidden; pointer-events:none}
-.bear-art{stroke:var(--fg); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; fill:#000}
+html.motion .bear-peek{display:block; position:fixed; left:0; top:0; z-index:12; width:76px; height:52px; overflow:clip; pointer-events:none}
+.bear-art{stroke:var(--fg); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; fill:var(--bg)}
 .bear-art .head{transform-origin:60px 100px; transition:transform .5s ease}
 .bear-art .eye{animation:bear-blink 5.2s infinite}
 .bear-art .eye.r{animation-delay:.04s}
 .bear-art .eye,.bear-art .pupil{transform-box:fill-box; transform-origin:center}
 .bear-art .pupil{fill:var(--fg); stroke:none; transition:transform .5s ease}
-.bear-art .pupil.red{fill:#ff5a4f; opacity:0}
+.bear-art .pupil.red{fill:var(--alert); opacity:0}
 .bear-art .nose{fill:var(--fg); stroke:none}
 .bear-art .mouth{fill:none}
 .bear-art .grin{opacity:0}
 .stare .bear-art .eye{animation:none}
 @keyframes bear-blink{0%,93%,100%{transform:scaleY(1)} 96%{transform:scaleY(.1)}}
-html.motion .bear-say{display:block; position:absolute; right:.6rem; bottom:calc(100% + 50px); width:max-content; max-width:min(17rem, calc(100vw - 2.5rem)); margin:0; padding:.45rem .8rem; border-radius:14px; background:var(--fg); color:#000; font-size:.85rem; font-weight:600; line-height:1.3; opacity:0; transform:translateY(6px); transition:opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); pointer-events:none}
-html.motion .bear-say.show{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){ .bear-art .eye{animation:none} }
+html.motion .bear-say{display:block; position:absolute; right:.6rem; bottom:calc(100% + 50px); width:max-content; max-width:min(17rem, calc(100vw - 2.5rem)); margin:0; padding:.45rem .8rem; border-radius:14px; background:var(--fg); color:var(--on-fg); font-size:.85rem; font-weight:600; line-height:1.3}
+html.js-teddy .bear-say{opacity:0; transform:translateY(6px); transition:opacity .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); pointer-events:none}
+html.js-teddy .bear-say.show{opacity:1; transform:none}

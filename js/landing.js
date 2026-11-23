@@ -8,7 +8,7 @@
   var root = document.documentElement;
   root.classList.add("motion");
 
-  // ---------- small helpers ----------
+  // Small helpers
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function ease(t) { return t * t * (3 - 2 * t); }               // soft start and stop
@@ -16,7 +16,7 @@
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
 
-  // ---------- 1. hero ----------
+  // 1. Hero
   var hero = {
     el: $("[data-scene='hero']"),
     title: $(".hero-title"), media: $(".hero-media"), shade: $(".hero-shade"),
@@ -44,7 +44,7 @@
     }
   };
 
-  // ---------- 2. words that light up ----------
+  // 2. Words that light up
   var wordsEl = $("[data-words]");
   // Words that change colour at the moment they light up. Before that they are white like the rest.
   // To change one, edit this list: the word (lowercase) and a tone.
@@ -64,7 +64,7 @@
     }
   };
 
-  // ---------- 3. the sketch: the camera moves from panel to panel ----------
+  // 3. The sketch: the camera moves from panel to panel
   // Each stop is the middle of a panel (x, y from 0 to 1) and how wide and tall it is.
   var panels = [
     { x: 0.5,   y: 0.5,   w: 1,     h: 1 },      // the whole page
@@ -108,7 +108,7 @@
   };
   sketch.measure();
 
-  // ---------- 4. photos that drift sideways ----------
+  // 4. Photos that drift sideways
   var drift = {
     el: $("[data-drift]"),
     draw: function () {
@@ -120,7 +120,7 @@
     }
   };
 
-  // ---------- 5. the featured side project: the clock with no lock ----------
+  // 5. The featured side project: the clock with no lock
   // Three things happen as you scroll through this scene:
   //   1. the address types itself out, one character at a time
   //   2. "no password asked" appears and the cube grows in
@@ -153,7 +153,7 @@
   };
   rpm.setup();
 
-  // ---------- the loop ----------
+  // The loop
   var scenes = [hero, words, sketch, rpm];
   function progress(el) {
     var r = el.getBoundingClientRect();
@@ -172,7 +172,7 @@
   window.addEventListener("load", function () { sketch.measure(); ask(); });
   frame();
 
-  // ---------- gliding: a smooth, timed scroll that plays the animations like a film ----------
+  // Gliding: a smooth, timed scroll that plays the animations like a film
   var glide = null;
   function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = null; } }
   function glideTo(y) {
@@ -259,11 +259,13 @@
   window.addEventListener("scroll", markChapter, { passive: true });
   markChapter();
 
-  // ---------- things that fade in once when they enter the screen ----------
+  // Things that fade in once when they enter the screen
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
     });
   }, { rootMargin: "0px 0px -12% 0px" });
   $$(".reveal").forEach(function (el) { seen.observe(el); });
+  // Only now may .reveal start hidden (css/landing.css): the observer that shows it again is running.
+  root.classList.add("js-reveal");
 })();

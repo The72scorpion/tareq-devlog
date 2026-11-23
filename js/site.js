@@ -75,6 +75,7 @@
   var photos = Array.prototype.slice.call(document.querySelectorAll(".drift figure, .shots figure"));
   if (!photos.length || !window.matchMedia("(hover: hover)").matches) return;
   photos.forEach(function (f) { f.classList.add("tilt"); });
+  document.documentElement.classList.add("js-tilt");   // lets the drift captions hide until the cursor is near
   var REACH = 140;                       // how many pixels away a photo starts to react
   var mx = -9999, my = -9999, waiting = false;
   function lean() {

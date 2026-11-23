@@ -8,16 +8,14 @@
   var dock = document.querySelector(".dock");
   if (!dock) return;
 
-  // ---------- small helpers ----------
+  // Small helpers
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function span(p, from, to) { return clamp((p - from) / (to - from), 0, 1); }
   function ease(t) { return t * t * (3 - 2 * t); }
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   var canHover = window.matchMedia("(hover: hover)").matches;   // false on phones and tablets
 
-  // =====================================================================
-  // 1. TEDDY
-  // =====================================================================
+  // 1. Teddy
   // The drawing. Everything is plain SVG shapes: two ears, a head, a snout,
   // two eyes and two mouths (a small smile and a wide grin that fade into each other).
   function bearSVG() {
@@ -47,6 +45,7 @@
   say.className = "bear-say";
   say.setAttribute("aria-live", "polite");
   dock.appendChild(say);
+  document.documentElement.classList.add("js-teddy");   // the speech bubble may now start hidden
 
   // Teddy number two is the same drawing. He appears over the top edge of a photo.
   var peek = document.createElement("div");
@@ -65,7 +64,7 @@
 
   setTimeout(function () { bear.classList.add("up"); }, 900);   // he comes up a moment after the page opens
 
-  // ---------- his mood follows the story ----------
+  // His mood follows the story
   // 0 = friendly, 1 = unsettling. It rises while the Emma sentence lights up,
   // peaks at the word "dependence", stays during the sketch, and relaxes at Sprint 2.
   var wordsScene = document.querySelector("[data-scene='words']");
@@ -90,7 +89,7 @@
     });
   }
 
-  // ---------- where he looks ----------
+  // Where he looks
   var mouse = null;                       // last cursor or tap position
   var mouseAt = 0, scrollDir = 0, scrollAt = 0, lastY = window.scrollY;
   window.addEventListener("pointermove", function (e) {
@@ -121,7 +120,7 @@
     return { x: 0, y: 0 };
   }
 
-  // ---------- peeking over a photo ----------
+  // Peeking over a photo
   var photos = $$(".drift figure");
   var peekAt = null;
   function choosePhoto() {
@@ -158,7 +157,7 @@
     }
   }
 
-  // ---------- the hidden surprise: click him five times and he starts talking ----------
+  // The hidden surprise: click him five times and he starts talking
   var lines = ["Hi. I'm Teddy.", "You found me.", "Stay a little longer?", "You don't need the others.",
                "I remember everything you tell me.", "Just kidding. Mostly."];
   var clicks = 0, sayTimer = null;
@@ -176,9 +175,7 @@
     wake();
   });
 
-  // =====================================================================
-  // 2. THE PIPELINE: a line draws itself step by step, a dot runs along it
-  // =====================================================================
+  // 2. The pipeline: a line draws itself step by step, a dot runs along it
   var steps = $$(".steps li").map(function (li) {
     var wire = document.createElement("i"); wire.className = "wire";
     var sig = document.createElement("i"); sig.className = "sig";
@@ -204,9 +201,7 @@
     });
   }
 
-  // =====================================================================
-  // 3. NUMBERS THAT COUNT UP ("5", "4 of 5", "3 of 5")
-  // =====================================================================
+  // 3. Numbers that count up ("5", "4 of 5", "3 of 5")
   var counter = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -224,9 +219,7 @@
   }, { rootMargin: "0px 0px -15% 0px" });
   $$(".stats b").forEach(function (b) { counter.observe(b); });
 
-  // =====================================================================
-  // 4. PILL BUTTONS LEAN TOWARD THE CURSOR
-  // =====================================================================
+  // 4. Pill buttons lean toward the cursor
   var pills = canHover ? $$(".pill") : [];
   function pullPills() {
     pills.forEach(function (a) {
@@ -241,9 +234,7 @@
     });
   }
 
-  // =====================================================================
-  // THE LOOP: runs only while something is moving, then goes back to sleep
-  // =====================================================================
+  // The loop: runs only while something is moving, then goes back to sleep
   var awakeUntil = 0, running = false;
   function wake() {
     awakeUntil = performance.now() + 1600;
