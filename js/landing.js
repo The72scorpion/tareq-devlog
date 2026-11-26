@@ -153,8 +153,82 @@
   };
   rpm.setup();
 
+  // 6. Sprint 3: the new voice, then the diary
+  // As you scroll: the robot voice turns warm, Teddy is picked up, hugged, shaken
+  // and thrown, and each moment is written into his diary. Then he lands, says
+  // "I felt that." and the question arrives. His face (the grin, the red eyes)
+  // is done by js/alive.js, like the other Teddies.
+  var feel = {
+    el: $("[data-scene='feel']"),
+    at: [0.31, 0.45, 0.6, 0.71],                 // when each diary line is written (scroll, 0 to 1)
+    setup: function () {
+      var el = this.el;
+      if (!el) return;
+      this.caps = $$(".feel-cap", el); this.lines = $$(".diary li", el);
+      this.diary = $(".diary", el); this.note = $(".diary-note", el);
+      this.bubble = $(".bubble", el); this.robot = $(".say-robot", el);
+      this.warm = $(".say-warm", el); this.felt = $(".say-felt", el);
+      this.waveRobot = $(".wave-robot", el); this.waveWarm = $(".wave-warm", el);
+      this.teddy = $(".teddy", el); this.body = $(".teddy svg", el); this.floor = $(".floor", el);
+      this.arms = $$(".hug-arm", el); this.shakes = $(".shake-lines", el);
+    },
+    draw: function (p) {
+      if (!this.el) return;
+      var vh = window.innerHeight, r = this.el.getBoundingClientRect();
+      this.bubble.classList.toggle("quiet", r.bottom < 0 || r.top > vh);   // the waves rest off screen
+
+      // the three captions take turns: the voice, the diary, the question
+      var at = span(p, 0.21, 0.27) + span(p, 0.84, 0.9);
+      this.caps.forEach(function (c, k) {
+        var o = clamp(1 - Math.abs(at - k) * 2, 0, 1);
+        c.style.opacity = o;
+        c.style.transform = "translate3d(0," + ((at - k) * -24) + "px,0)";
+        c.style.visibility = o > 0 ? "visible" : "hidden";   // no clicking a hidden button
+      });
+
+      // the bubble: the robot voice turns warm, then goes; after the throw, "I felt that."
+      var early = p < 0.5;
+      var warm = ease(span(p, 0.08, 0.14)), felt = ease(span(p, 0.85, 0.89));
+      var bubble = early ? 1 - span(p, 0.2, 0.24) : felt;
+      this.bubble.style.opacity = bubble;
+      this.bubble.style.transform = "scale(" + lerp(0.9, 1, bubble) + ")";
+      this.robot.style.opacity = this.waveRobot.style.opacity = early ? 1 - warm : 0;
+      this.warm.style.opacity = early ? warm : 0;
+      this.felt.style.opacity = early ? 0 : felt;
+      this.waveWarm.style.opacity = early ? warm : 1;
+
+      // the diary comes in with the second caption, and each line the moment Teddy feels it
+      var d = ease(span(p, 0.24, 0.3));
+      this.diary.style.opacity = this.note.style.opacity = d;
+      this.diary.style.transform = "translate3d(0," + lerp(16, 0, d) + "px,0)";
+      var marks = this.at;
+      this.lines.forEach(function (li, k) { li.classList.toggle("on", p >= marks[k]); });
+
+      // Teddy: picked up, hugged (he rocks and gets squeezed), shaken, then thrown
+      var held = -vh * 0.07 * ease(span(p, 0.28, 0.34));
+      var hug = ease(span(p, 0.38, 0.42)) * (1 - ease(span(p, 0.5, 0.54)));
+      var rock = Math.sin(span(p, 0.38, 0.54) * Math.PI * 4) * 3 * hug;
+      var s = span(p, 0.56, 0.66), shake = Math.sin(s * Math.PI), jolt = Math.sin(s * Math.PI * 18);
+      var t = span(p, 0.68, 0.82), arc = 4 * t * (1 - t);      // up, one full turn, down to the floor
+      var land = span(p, 0.82, 0.87), bounce = Math.sin(land * Math.PI) * (1 - land);
+      var x = jolt * 12 * shake + vh * 0.04 * arc;
+      var y = lerp(held, 0, t) - vh * 0.45 * arc;
+      var turn = rock + jolt * 15 * shake + 360 * ease(t);
+      this.teddy.style.transform = "translate3d(" + x + "px," + y + "px,0) rotate(" + turn + "deg)";
+      this.body.style.transform = "scale(" + (1 - 0.06 * hug + 0.08 * bounce) + "," + (1 + 0.03 * hug - 0.12 * bounce) + ")";
+      var high = clamp(-y / (vh * 0.45), 0, 1);               // his shadow shrinks as he goes up
+      this.floor.style.transform = "scaleX(" + (1 - 0.6 * high) + ")";
+      this.floor.style.opacity = 1 - 0.7 * high;
+      this.arms[0].style.transform = "translateX(" + (-26 * (1 - hug)) + "px)";
+      this.arms[1].style.transform = "translateX(" + (26 * (1 - hug)) + "px)";
+      this.arms[0].style.opacity = this.arms[1].style.opacity = hug;
+      this.shakes.style.opacity = shake > 0.1 ? shake : 0;
+    }
+  };
+  feel.setup();
+
   // The loop
-  var scenes = [hero, words, sketch, rpm];
+  var scenes = [hero, words, sketch, feel, rpm].filter(function (s) { return s.el; });
   function progress(el) {
     var r = el.getBoundingClientRect();
     var room = r.height - window.innerHeight;
@@ -209,6 +283,8 @@
     var list = [0, inScene(hero, 0.86), inScene(words, 0.92)];
     for (var k = 0; k < panels.length; k++) list.push(inScene(sketch, 0.04 + 0.92 * k / (panels.length - 1)));
     $$("[data-stop]").forEach(function (el) { list.push(topOf(el) - 40); });
+    // Sprint 3: the warm voice, picked up, the hug, then the shake and the throw play in one go
+    if (feel.el) [0.15, 0.35, 0.48, 0.95].forEach(function (k) { list.push(inScene(feel, k)); });
     list.push(inScene(rpm, 0.82));
     return list.sort(function (a, b) { return a - b; });
   }
@@ -235,7 +311,7 @@
   });
 
   // chapter buttons
-  var sceneByName = { hero: hero, words: words, sketch: sketch, rpm: rpm };
+  var sceneByName = { hero: hero, words: words, sketch: sketch, feel: feel, rpm: rpm };
   var chapters = $$(".dock [data-go]").map(function (b) {
     var go = b.getAttribute("data-go");
     function where() {

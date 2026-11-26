@@ -18,6 +18,7 @@ My portfolio and dev log. Plain HTML and CSS, no build step.
 | `js/alive.js` | Teddy (the drawn bear), the pipeline signal, the counting numbers and the leaning buttons |
 | `img/` | Photos and storyboard panels |
 | `fonts/` | The two fonts, hosted with the site |
+| `favicon.svg` | The little "T" icon in the browser tab |
 
 ## Add a log entry
 

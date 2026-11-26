@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My First Language Model, dev log by Tareq Fanari</title>
 <meta name="description" content="Dev log of My First Language Model, a talking teddy bear provotype from Studio Dark Tech. Sprint by sprint, by Tareq Fanari.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -33,7 +34,7 @@
         <dt>Team</dt><dd>Team 3</dd>
         <dt>Client</dt><dd>Visual Methodologies Collective</dd>
         <dt>Period</dt><dd>September 2026 to now</dd>
-        <dt>Skills shown</dt><dd>Storyboarding, ethical research, a local language model with Ollama, field testing, first steps in embedded</dd>
+        <dt>Skills shown</dt><dd>Storyboarding, ethical research, a local language model with Ollama, offline text to speech, field testing, motion sensing on an ESP32-S3, a data dashboard</dd>
       </dl>
     </div>
     <figure>
@@ -49,8 +50,7 @@
       <li><a href="#idea">The idea</a></li>
       <li><a href="#sprint-1">Sprint 1</a></li>
       <li><a href="#sprint-2">Sprint 2</a></li>
-      <!-- When Sprint 3 is written, change the <span> to <a href="#sprint-3">Sprint 3</a>. -->
-      <li><span>Sprint 3</span></li>
+      <li><a href="#sprint-3">Sprint 3</a></li>
       <li><span>Sprint 4</span></li>
       <li><a href="#next">Next</a></li>
     </ul>
@@ -78,7 +78,7 @@
       <li class="hw"><b>Microphone</b>Records the voice</li>
       <li><b>Speech to text</b>faster-whisper, English model</li>
       <li><b>Language model</b>Qwen3 4B Instruct through Ollama, with memory</li>
-      <li><b>Text to speech</b>Piper, voice Amy</li>
+      <li><b>Text to speech</b>Kokoro, voice af_heart (Piper until Sprint 3)</li>
       <li class="hw"><b>Speaker</b>The child hears the answer</li>
     </ol>
     <p class="source">Brown tops are hardware, light tops are software. For now it is a Wizard of Oz demo: everything runs locally on a laptop, in English only, and an operator starts each turn by pressing Enter.</p>
@@ -543,36 +543,320 @@ If you don't know something, say so.</code></pre>
   </div>
 </section>
 
-<!-- Sprint 3
-  To add Sprint 3:
-  1. Copy the whole Sprint 2 section above, from <section ... id="sprint-2"> to its </section>.
-  2. Paste it here and change id="sprint-2" to id="sprint-3", then replace the text.
-  3. Add class "deep" to the section (class="band deep") so the bands keep alternating.
-  4. In the navigation near the top, change <span>Sprint 3</span> to <a href="#sprint-3">Sprint 3</a>.
-  5. Do the same for the sprint strip on index.html.
--->
+<!-- Sprint 3 -->
+<section class="band deep" id="sprint-3">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Sprint 3</h2>
+      <p>November 2026</p>
+    </div>
+
+    <p class="sprint-lede">This sprint I gave the bear a new voice and took on a part of my own. I replaced the robotic voice with a model that sounds human and runs offline. My own part is a motion sensor inside the bear that notices how it is handled and writes each moment down with the time. I worked from home for part of the sprint, so almost everything I did had to work without being at school.</p>
+
+    <div class="figures" data-count-group>
+      <div><b data-count="5">5</b><span>text to speech models I compared before picking one.</span></div>
+      <div><b data-count="4">4</b><span>moments the bear notices: picked up, hugged, shaken and thrown.</span></div>
+      <div><b data-count="42">42</b><span>detection checks that pass on made up motion signals. The real board is next.</span></div>
+    </div>
+
+    <div class="part">
+      <h3>What I worked on</h3>
+      <div class="part-body">
+        <div class="three">
+          <div class="topline">
+            <h4>Embedded</h4>
+            <p>In embedded class I tested hardware with a multimeter, and we discussed using the Waveshare ESP32-S3 board instead of an Arduino in the bear. It already has a microphone, a speaker, a motion sensor, a clock and a card slot on board.</p>
+          </div>
+          <div class="topline">
+            <h4>The voice</h4>
+            <p>The team said the bear's voice sounded flat. I compared five text to speech models and replaced Piper with Kokoro. It sounds calmer and more human, and it still runs fully offline, so nothing a child says leaves the laptop.</p>
+          </div>
+          <div class="topline">
+            <h4>My own part: motion</h4>
+            <p>The bear now keeps a diary of the child's body: when it is picked up, hugged, shaken or thrown, with the exact time. A page on the laptop shows it, and that diary is the provocation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Timeline</h3>
+      <div class="part-body">
+        <p class="muted">From 12 to 26 November, oldest first.</p>
+        <ol class="log">
+
+          <li>
+            <div class="when">Thu 12 Nov</div>
+            <div class="what">
+              <h4>Hardware in embedded class</h4>
+              <p class="tags">Embedded</p>
+              <p>I did physical hardware testing with a multimeter and we discussed using an ESP board for the teddy. The Waveshare ESP32-S3-Touch-LCD-1.83 can take the place of an Arduino, and it has a microphone, a speaker, a QMI8658 motion sensor, a real time clock and a microSD slot built in. That is everything the bear needs in one small board.</p>
+              <p class="evidence"><span>Evidence</span> Embedded class, Thursday 12 November.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Fri 13 Nov <small>12:00</small></div>
+            <div class="what">
+              <h4>Field Testing form, and a visit to FLOOR</h4>
+              <p class="tags">Team, expo</p>
+              <p>With my team I filled in the Field Testing form. Then we went to FLOOR, where the final expo will be, and discussed what the project needs for the expo.</p>
+              <p class="evidence"><span>Evidence</span> Field Testing 102 form (team), Friday 13 November.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Tue 24 Nov <small>13:36</small></div>
+            <div class="what">
+              <h4>My branch catches up with the team</h4>
+              <p class="tags">Team, AI model</p>
+              <p>My branch <code>tareq</code> was still where Sprint 2 left it. I merged Hibba's branch, with the new teddy prompt and its safety rules, the Mia diary and Windows audio, and the Dashboard branch into it. There were no conflicts, and nobody else's branch changed.</p>
+              <p class="evidence"><span>Evidence</span> GitLab commit d503a85 on branch tareq, 24 November at 13:36.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Tue 24 Nov <small>15:47</small></div>
+            <div class="what">
+              <h4>The whole pipeline runs without the ESP</h4>
+              <p class="tags">AI model</p>
+              <p>Before changing anything I checked what already worked on my laptop. Typed text went to the language model and came back out of the speakers, with memory between turns. The model answered in about 0.3 seconds here, against 4.6 seconds measured earlier on Hibba's MacBook, so almost all the waiting was the voice. Only the microphone and the ESP were left untested, and both are hardware.</p>
+              <p class="evidence"><span>Evidence</span> Test run on my laptop, 24 November at 15:47.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Tue 24 Nov <small>15:55 to 17:28</small></div>
+            <div class="what">
+              <h4>A new voice for Teddy</h4>
+              <p class="tags">AI model, voice</p>
+              <p>The evening before, Harrison had the ESP speaking through a speaker, but the voice sounded bad. He suggested looking at lightweight text to speech models that sound human. I compared Kokoro, Chatterbox, MeloTTS, XTTS v2 and Piper on sound, speed, size and licence, then listened to several Kokoro voices next to Piper.</p>
+              <ul>
+                <li>I picked Kokoro (the 82M model) with the voice <code>af_heart</code>, and slowed it to speed 0.8 so a five year old can follow it.</li>
+                <li>The model downloads once, about 330 MB, and after that it runs fully offline. I checked this with the internet blocked.</li>
+                <li>Kokoro only installs on Python 3.10 to 3.12, and my laptop runs 3.14. The project now runs in its own Python 3.12 environment.</li>
+                <li>I removed the old Piper voices (about 63 MB each), pinned the package versions and added <code>start_teddy.bat</code> to start everything with one click.</li>
+              </ul>
+              <p>A fresh copy of my branch installed cleanly in a new environment, and the full chain worked: speech to text, the language model and Kokoro. The next evening Jasmijn gave it the go ahead.</p>
+              <p class="evidence"><span>Evidence</span> GitLab commits 177be35 and 91397c8 on branch tareq, 24 November at 17:27 and 17:28.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Thu 26 Nov <small>morning</small></div>
+            <div class="what">
+              <h4>Choosing a part of my own: a sensor</h4>
+              <p class="tags">Embedded, my part</p>
+              <p>I wanted one element of the bear that is clearly mine, and a sensor whose data the team can use. I looked at three options first:</p>
+              <ul>
+                <li>A light sensor, so the bear notices when the lights go out at bedtime.</li>
+                <li>A touch wire with foil in the belly, using the touch pins of the ESP.</li>
+                <li>A pressure sensor that counts hugs.</li>
+              </ul>
+              <p>Then I checked the label on our board and found I had been reading the documentation of the wrong model, a 1.28 inch round board instead of our 1.83 inch one. On the real board almost every pin is already in use, which ruled out the touch wire. The board does have a motion sensor built in, though. It needs no wiring and nothing extra to buy, and it can't come loose inside the stuffing, so I chose that one.</p>
+              <p class="evidence"><span>Evidence</span> The board label: ESP32-S3-Touch-LCD-1.83, 6-axis IMU QMI8658.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Thu 26 Nov <small>afternoon</small></div>
+            <div class="what">
+              <h4>The bear starts keeping a diary</h4>
+              <p class="tags">Embedded, dashboard, my part</p>
+              <p>I wrote down what the sensor should do. The most important rule: the board sits inside a stuffed bear that visitors bump and squeeze, so it must not be too sensitive. A real moment should give exactly one event. From those requirements Claude Code wrote the firmware, the server and the page, and I made the design decisions along the way (see below).</p>
+              <div class="signal" data-signal>
+                <div class="sig-chips" aria-hidden="true">
+                  <span class="sig-chip up" data-at=".15" style="left:15%">Picked up</span>
+                  <span class="sig-chip hug low" data-at=".33" style="left:30.5%">Hug, estimated</span>
+                  <span class="sig-chip" data-at=".47" style="left:47%">Put down</span>
+                  <span class="sig-chip bad low" data-at=".64" style="left:61%">Shaken</span>
+                  <span class="sig-chip bad" data-at=".76" style="left:74%">Thrown</span>
+                </div>
+                <div class="sig-plot">
+                  <svg viewBox="0 44 640 162" role="img" aria-label="A drawing of the acceleration the bear feels over time. Flat while it lies still, a bump when it is picked up, gentle waves during a hug, large swings when it is shaken, and a dip towards zero while it flies through the air.">
+                  <line class="sig-grid" x1="0" y1="140" x2="640" y2="140"/>
+                  <line class="sig-grid" x1="0" y1="179.2" x2="640" y2="179.2"/>
+                  <path class="sig-trace" d="M0 140.2 L2 140.5 L4 139.8 L6 140.6 L8 140.0 L10 140.2 L12 140.6 L14 140.0 L16 140.6 L18 140.1 L20 140.6 L22 140.6 L24 140.1 L26 139.6 L28 140.5 L30 140.4 L32 139.8 L34 139.4 L36 139.9 L38 140.1 L40 139.4 L42 140.6 L44 139.5 L46 140.3 L48 140.5 L50 140.5 L52 140.3 L54 139.6 L56 140.4 L58 139.9 L60 139.8 L62 140.2 L64 139.9 L66 140.6 L68 140.6 L70 140.4 L72 139.8 L74 140.1 L76 140.2 L78 139.9 L80 143.6 L82 142.0 L84 133.7 L86 127.9 L88 128.7 L90 130.8 L92 130.9 L94 124.6 L96 118.9 L98 119.4 L100 121.4 L102 126.2 L104 122.5 L106 116.6 L108 117.6 L110 121.5 L112 127.7 L114 125.9 L116 122.1 L118 121.9 L120 126.3 L122 134.7 L124 136.0 L126 134.0 L128 132.9 L130 140.1 L132 138.4 L134 137.3 L136 136.9 L138 135.9 L140 136.1 L142 134.8 L144 134.8 L146 134.4 L148 134.9 L150 136.2 L152 136.8 L154 137.3 L156 139.2 L158 139.7 L160 141.2 L162 142.4 L164 143.4 L166 143.3 L168 144.8 L170 145.1 L172 145.2 L174 144.5 L176 145.3 L178 144.3 L180 143.5 L182 142.2 L184 141.3 L186 140.1 L188 139.8 L190 138.5 L192 137.6 L194 136.0 L196 135.2 L198 135.8 L200 135.5 L202 135.3 L204 135.5 L206 135.6 L208 136.1 L210 137.4 L212 138.7 L214 139.2 L216 140.4 L218 141.2 L220 141.7 L222 143.0 L224 144.0 L226 144.4 L228 144.7 L230 145.6 L232 144.4 L234 144.2 L236 143.5 L238 142.8 L240 142.4 L242 141.4 L244 140.7 L246 138.8 L248 138.6 L250 137.6 L252 136.6 L254 136.0 L256 135.4 L258 135.6 L260 135.7 L262 145.9 L264 140.2 L266 135.0 L268 135.6 L270 139.0 L272 143.8 L274 144.8 L276 141.3 L278 137.5 L280 136.7 L282 139.4 L284 141.2 L286 141.8 L288 141.1 L290 139.2 L292 139.1 L294 139.9 L296 140.5 L298 140.7 L300 139.6 L302 140.5 L304 140.6 L306 139.4 L308 140.0 L310 140.5 L312 139.9 L314 140.6 L316 140.0 L318 139.4 L320 139.5 L322 139.7 L324 140.3 L326 140.2 L328 140.4 L330 139.6 L332 140.0 L334 139.6 L336 140.2 L338 140.4 L340 139.6 L342 139.3 L344 139.5 L346 139.6 L348 139.6 L350 139.7 L352 140.4 L354 140.0 L356 140.6 L358 137.1 L360 129.1 L362 129.7 L364 146.5 L366 166.4 L368 173.0 L370 156.8 L372 118.3 L374 88.5 L376 90.4 L378 129.6 L380 179.3 L382 193.2 L384 189.8 L386 138.9 L388 86.1 L390 69.1 L392 100.0 L394 157.2 L396 193.2 L398 193.2 L400 164.3 L402 112.4 L404 84.4 L406 95.6 L408 131.9 L410 166.9 L412 178.1 L414 160.6 L416 139.0 L418 123.7 L420 125.4 L422 137.0 L424 140.1 L426 139.4 L428 139.7 L430 140.4 L432 140.5 L434 140.5 L436 139.5 L438 139.6 L440 140.5 L442 139.6 L444 139.4 L446 139.8 L448 140.2 L450 139.9 L452 140.0 L454 156.8 L456 173.6 L458 191.3 L460 191.5 L462 190.9 L464 191.4 L466 191.0 L468 191.1 L470 191.1 L472 191.2 L474 191.2 L476 191.2 L478 191.5 L480 167.7 L482 143.9 L484 120.1 L486 94.0 L488 105.0 L490 109.0 L492 112.4 L494 123.2 L496 128.5 L498 131.0 L500 140.0 L502 140.0 L504 140.0 L506 140.6 L508 140.1 L510 140.4 L512 140.7 L514 139.6 L516 140.4 L518 140.0 L520 139.7 L522 139.9 L524 140.2 L526 140.0 L528 139.9 L530 139.6 L532 140.5 L534 139.9 L536 140.3 L538 140.3 L540 139.6 L542 140.0 L544 139.9 L546 139.7 L548 139.4 L550 140.1 L552 139.8 L554 140.0 L556 140.0 L558 139.7 L560 140.1 L562 140.0 L564 140.0 L566 139.4 L568 139.7 L570 139.5 L572 139.4 L574 140.3 L576 139.9 L578 139.4 L580 139.5 L582 140.5 L584 140.5 L586 140.1 L588 140.6 L590 140.3 L592 140.6 L594 139.8 L596 139.6 L598 139.5 L600 140.5 L602 139.7 L604 139.8 L606 140.5 L608 139.5 L610 139.4 L612 140.4 L614 139.4 L616 140.1 L618 140.0 L620 139.3 L622 139.6 L624 140.5 L626 140.1 L628 140.0 L630 140.2 L632 140.4 L634 140.2 L636 139.7 L638 140.6 L640 139.9"/>
+                  <rect class="sig-cover" x="0" y="0" width="660" height="210"/>
+                  <line class="sig-head" x1="0" y1="48" x2="0" y2="204"/>
+                </svg>
+                  <span class="sig-axis" aria-hidden="true" style="top:59.3%">1 g<span class="sig-long">, lying still</span></span>
+                  <span class="sig-axis" aria-hidden="true" style="top:83.5%">0.3 g<span class="sig-long">, falling</span></span>
+                </div>
+              </div>
+              <p class="source">A simplified drawing of what the sensor feels, not recorded data. The real rules are in the table below.</p>
+              <p>The sensor is read 200 times a second and averaged to 50 steps a second. Detection only uses how much the bear moves and ignores which way it points, because nobody knows how the board will sit in the stuffing. At start up it waits for two seconds of stillness to measure itself.</p>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead><tr><th>Moment</th><th>Rule (starting values)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Picked up</td><td>More than 0.15 g or 30 degrees per second, for at least half a second</td></tr>
+                    <tr><td>Put down</td><td>Still (under 0.025 g and 1.5 degrees per second) for 10 seconds</td></tr>
+                    <tr><td>Hug, estimated</td><td>While held: calm movement between 1.5 and 60 degrees per second, no bumps over 0.12 g, for at least 4 seconds</td></tr>
+                    <tr><td>Shaken</td><td>Three peaks over 250 degrees per second or 1 g within 1.5 seconds, then a 5 second cooldown</td></tr>
+                    <tr><td>Thrown</td><td>Below 0.3 g for at least 150 milliseconds: the bear is in the air. No hard landing needed, because stuffing and soft floors absorb it</td></tr>
+                    <tr><td>Knock on the table</td><td>Ignored: less than 150 milliseconds of movement</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="flow">
+                <li><b>Sensor</b><span>QMI8658, 200 readings a second</span></li>
+                <li><b>Detector</b><span>Turns movement into moments</span></li>
+                <li><b>SD card</b><span>One line per moment, with the real time</span></li>
+                <li><b>Laptop</b><span>Saved in a database and shown on a page</span></li>
+              </ul>
+              <p>Every moment gets a timestamp from the board's clock chip, in Amsterdam time. The clock keeps running when the board is off, and it is set from internet time or from the laptop. Moments are written to the SD card right away, so a power cut loses nothing, and they are sent to the laptop over the local Wi-Fi when it is reachable. If the Wi-Fi drops, they wait on the card and are sent later in the right order, and none of them are counted twice.</p>
+              <p>On the laptop the page "What Teddy felt" shows hugs per day, shakes and throws, a timeline to the second and when the bear was last touched. Maaike's dashboard page stays as she made it, apart from one link to the teddy page.</p>
+              <p class="evidence"><span>Evidence</span> Branch tareq, folders esp/motion-sensor and Dashboard. Firmware build: 17.4% of RAM and 18.4% of flash. 42 of 42 detection checks and 35 of 35 server checks pass. Nothing has run on the real board yet.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Thu 26 Nov <small>20:00</small></div>
+            <div class="what">
+              <h4>Sprint 3 retrospective</h4>
+              <p class="tags">Team</p>
+              <p>We did it online with the whole team, on a shared board: what gave us energy, what drained us, and what to start, stop and continue. My point for "start doing" was more tests, and more ideas from brainstorming together.</p>
+              <p class="evidence"><span>Evidence</span> The team's Sprint 3 retrospective board, 26 November.</p>
+            </div>
+          </li>
+
+          <li>
+            <div class="when">Thu 26 Nov <small>evening</small></div>
+            <div class="what">
+              <h4>A review finds a privacy hole</h4>
+              <p class="tags">Dashboard, my part</p>
+              <p>Before committing, I had the work checked in a fresh session that had not written it. It found these problems, and I am fixing them now:</p>
+              <ul>
+                <li><strong>Anyone on the same Wi-Fi could read the bear's diary and add fake hugs.</strong> Only deleting was locked to the laptop, which is a bad mistake to make in a project about children's data. Fix: the pages and the data only answer the laptop itself, and only the two addresses the bear uses stay open.</li>
+                <li><strong>Events could vanish after the board is re-flashed,</strong> because a counter restarts and new events reuse old numbers. Fix: start the counter at a random number.</li>
+                <li><strong>One damaged line on the card could block all uploads.</strong> Fix: skip lines that are not complete events.</li>
+                <li><strong>The stillness threshold may sit too close to the sensor's drift,</strong> so a warm bear might never count as put down. Fix: test it after a long hug, and raise the value if needed.</li>
+                <li><strong>Shake detection would stop after 24.8 days</strong> without a restart, because of a timer overflow. Fix: one guard, like the other cooldowns have.</li>
+              </ul>
+              <p class="evidence"><span>Evidence</span> Code review of branch tareq, 26 November. All builds and checks pass, nothing secret is in git.</p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Design and technical choices</h3>
+      <div class="part-body">
+        <ul class="spaced">
+          <li><strong>Offline voice.</strong> A cloud voice would sound great, but a child's words would leave the room. Kokoro runs on the laptop.</li>
+          <li><strong>The licence counts too.</strong> Kokoro is Apache 2.0. Chatterbox adds a hidden audio watermark, and XTTS v2 is non commercial, so both were out.</li>
+          <li><strong>A calmer voice.</strong> Speed 0.8, chosen for a five year old listener.</li>
+          <li><strong>The built in sensor.</strong> It needs no wiring and cannot come loose inside the bear.</li>
+          <li><strong>Movement size only.</strong> Detection ignores direction, because nobody knows the board's position in the stuffing.</li>
+          <li><strong>Hugs are estimated.</strong> A motion sensor cannot feel a squeeze, so the bear counts calm holding as a hug, and the page labels it as estimated.</li>
+          <li><strong>Fewer moments, but reliable ones.</strong> I cut resting, bedtime, position and time held, and kept only the moments the sensor can really tell apart.</li>
+          <li><strong>Real and test data stay apart.</strong> A simulator for testing labels its data as simulated and keeps it hidden by default. The database with real data stays out of git, and only the laptop can delete it.</li>
+          <li><strong>Easy to merge.</strong> The motion code is one module that the team firmware can call later. The sensor runs in its own task, so slow card or Wi-Fi work can't make it miss a reading.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>What worked, and what did not</h3>
+      <div class="part-body">
+        <div class="two">
+          <div class="topline">
+            <h4>Worked</h4>
+            <ul>
+              <li>Kokoro sounds clearly more human, still runs offline, and the team approved it within a day.</li>
+              <li>A clean install of my branch worked first time.</li>
+              <li>I could contribute a lot while working from home.</li>
+              <li>The detection logic passes all its checks, and the server refuses duplicate and bad data.</li>
+              <li>A separate review caught problems before they reached the team.</li>
+            </ul>
+          </div>
+          <div class="topline soft">
+            <h4>Did not work</h4>
+            <ul>
+              <li>I first read the documentation of the wrong board and gave myself wrong pin numbers. Now I check the label and the schematic before anything else.</li>
+              <li>Kokoro would not install on the laptop's Python version.</li>
+              <li>The first dashboard was mixed into Maaike's page and the text overlapped. I split it into a separate page.</li>
+              <li>The motion sensor has not run on the real board yet.</li>
+              <li>The team's ESP code is not on a branch yet, so the new voice cannot reach the bear's speaker.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Technical challenges</h3>
+      <div class="part-body">
+        <dl class="pairs">
+          <dt>Kokoro makes audio at 24000 Hz, and we do not know yet what the ESP plays.</dt>
+          <dd>Either the ESP plays at 24000 Hz or the laptop converts the audio first. This waits for the team's ESP code.</dd>
+          <dt>The voice library checks online for model updates at every start.</dt>
+          <dd>No child data is sent, but it does not match "fully offline". Switching on offline mode in the start script fixes it.</dd>
+          <dt>The board will sit in stuffing, at an angle nobody knows.</dt>
+          <dd>The detector uses only the size of the movement, measures itself at start up, and has a command to record "sitting upright" once the board is in the bear.</dd>
+          <dt>Real movements are hard to repeat exactly while tuning.</dt>
+          <dd>The board can record raw movement to the card and replay it through the detector, so one real throw can be tested again and again.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Processing feedback</h3>
+      <div class="part-body">
+        <p>After the first field test the team wanted an interaction that needs no screen and a bear with a different voice.</p>
+        <div class="two">
+          <div class="topline"><h4>No screen</h4><p>The motion sensor reacts to what a child does with the bear itself: picking it up, hugging it, throwing it.</p></div>
+          <div class="topline"><h4>The voice</h4><p>Kokoro replaces the flat Piper voice. The creepy side now comes from Hibba's darker prompt stages, while the voice stays warm.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>Learning and next time</h3>
+      <div class="part-body">
+        <ul class="spaced">
+          <li>Check the hardware first: the label, the schematic and the maker's example code, before writing a single pin number.</li>
+          <li>Test the logic before the hardware. Made up signals found problems long before the board was even plugged in.</li>
+          <li>The open dashboard taught me that a project about privacy needs privacy in its own tools too.</li>
+          <li>When I choose a model, I also have to check its licence.</li>
+          <li>When I work from home, I have to keep the team updated more often.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="part">
+      <h3>End result so far</h3>
+      <div class="part-body">
+        <p class="sprint-lede">On my branch the bear now speaks with a natural voice that runs offline. The motion sensor turns being picked up, hugged, shaken and thrown into a diary with times, and a page on the laptop shows it. It is built and tested on simulated data, and I am fixing the problems from the review. The next step is testing the real board inside the bear.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 <!-- Next -->
-<section class="band deep" id="next">
+<section class="band" id="next">
   <div class="wrap">
     <div class="band-head"><h2>What comes next</h2></div>
     <ol class="log tight" style="margin-bottom:2.5rem">
-      <li><div class="when">Fri 6 Nov <small>12:00</small></div><div class="what"><p>Sprint review.</p></div></li>
-      <li><div class="when">Mon 9 Nov <small>23:59</small></div><div class="what"><p>Sprint 2 hand ins: Society 5.0, Sprint review 2 and Retrospective 2.</p></div></li>
-      <li><div class="when">Fri 13 Nov <small>12:00</small></div><div class="what"><p>Field Testing 102.</p></div></li>
+      <li><div class="when">Next</div><div class="what"><p>Finish the review fixes and commit the motion sensor to my branch.</p></div></li>
+      <li><div class="when">On the board</div><div class="what"><p>Flash the board, test every moment about ten times by hand and note what was detected, missed or false. Then tune the values with the board inside the bear, and test a power cut and a Wi-Fi drop.</p></div></li>
+      <li><div class="when">Tue 1 Dec <small>11:00</small></div><div class="what"><p>Product day at school with the team.</p></div></li>
     </ol>
     <div class="two">
       <div>
-        <p>A fellow student gave me feedback on which models to use, and I plan to put it to use. I also asked my teammates to let me take on more of the embedded side.</p>
-        <p>My next technical step is to make the code run inside the bear on a Raspberry Pi. Two things I already know I have to solve: audio playback has to change, and I have to test whether speech to text and the language model run well on the board.</p>
+        <p>The bigger step is bringing the parts together on one board. The team's audio code for the ESP has to reach a branch, then my motion module can be merged into it, and the Kokoro voice can play through the bear's own speaker once we know how to handle its 24000 Hz audio.</p>
       </div>
       <div class="topline">
         <h4>What the team wants to try</h4>
         <ul>
-          <li>More play for the child, for example lights.</li>
+          <li>A bear that talks by itself when no visitors are around.</li>
+          <li>A darker character in stages, from friendly to stubborn.</li>
           <li>An interaction that needs no screen.</li>
           <li>Support for several languages.</li>
-          <li>A bear that starts talking by itself.</li>
         </ul>
       </div>
     </div>
@@ -589,5 +873,6 @@ If you don't know something, say so.</code></pre>
 </footer>
 
 <script src="js/site.js"></script>
+<script src="js/devlog-motion.js"></script>
 </body>
 </html>

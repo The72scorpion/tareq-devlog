@@ -54,7 +54,11 @@
   peek.innerHTML = bearSVG();
   document.body.appendChild(peek);
 
-  var bears = [bear, peek].map(function (el) {
+  // Teddy number three is already in the page: the big one on the Sprint 3 stage.
+  // js/landing.js moves him; here he gets the same eyes and moods as the other two.
+  var stage = document.querySelector("[data-scene='feel'] .teddy");
+
+  var bears = [bear, peek].concat(stage ? [stage] : []).map(function (el) {
     return {
       el: el, head: el.querySelector(".head"), looks: $$(".look", el), pupils: $$(".pupil", el),
       reds: $$(".pupil.red", el), smile: el.querySelector(".smile"), grin: el.querySelector(".grin"),
@@ -62,7 +66,8 @@
     };
   });
 
-  setTimeout(function () { bear.classList.add("up"); }, 900);   // he comes up a moment after the page opens
+  var entered = false;                    // he comes up a moment after the page opens
+  setTimeout(function () { entered = true; wake(); }, 900);
 
   // His mood follows the story
   // 0 = friendly, 1 = unsettling. It rises while the Emma sentence lights up,
@@ -78,15 +83,31 @@
     var calm = sprint2 ? span((window.innerHeight - sprint2.getBoundingClientRect().top) / window.innerHeight, 0, 1) : 0;
     return Math.max(forced, rise * (1 - calm));
   }
-  function showMood(m) {
-    bears.forEach(function (b) {
-      b.smile.style.opacity = 1 - m;                        // the small smile fades out
-      b.grin.style.opacity = m;                             // the wide grin fades in
-      b.head.style.transform = "rotate(" + (-5 * m) + "deg)"; // the head tilts a little
-      b.pupils.forEach(function (c) { c.style.transform = "scale(" + (1 + 0.3 * m) + ")"; });
-      b.reds.forEach(function (c) { c.style.opacity = span(m, 0.8, 1) * 0.9; }); // red only at the very end
-      b.el.classList.toggle("stare", m > 0.6);              // he stops blinking
-    });
+  // The stage Teddy has his own mood: friendly through the voice, the pick up and the hug,
+  // a little off while he is shaken and thrown, and fully unsettling at "Who gets to read it?"
+  var feelScene = document.querySelector("[data-scene='feel']");
+  function feelProgress() {
+    var r = feelScene.getBoundingClientRect();
+    var room = r.height - window.innerHeight;
+    return room > 0 ? clamp(-r.top / room, 0, 1) : 0;
+  }
+  function stageMood() {
+    if (!feelScene) return 0;
+    var p = feelProgress();
+    return 0.45 * ease(span(p, 0.58, 0.8)) + 0.55 * ease(span(p, 0.84, 0.92));
+  }
+  function onStage() {                    // is the Sprint 3 stage filling the screen?
+    if (!feelScene) return false;
+    var r = feelScene.getBoundingClientRect(), mid = window.innerHeight / 2;
+    return r.top < mid && r.bottom > mid;
+  }
+  function showMood(b, m) {
+    b.smile.style.opacity = 1 - m;                          // the small smile fades out
+    b.grin.style.opacity = m;                               // the wide grin fades in
+    b.head.style.transform = "rotate(" + (-5 * m) + "deg)"; // the head tilts a little
+    b.pupils.forEach(function (c) { c.style.transform = "scale(" + (1 + 0.3 * m) + ")"; });
+    b.reds.forEach(function (c) { c.style.opacity = span(m, 0.8, 1) * 0.9; }); // red only at the very end
+    b.el.classList.toggle("stare", m > 0.6);                // he stops blinking
   }
 
   // Where he looks
@@ -153,8 +174,10 @@
     if (f !== peekAt) {
       peekAt = f;
       peek.classList.toggle("up", !!f);
-      bear.classList.toggle("up", !f);                   // the dock bear ducks while the other one is out
     }
+    // the dock bear ducks while another Teddy is out: over a photo, or on the Sprint 3 stage
+    var up = entered && !peekAt && !onStage();
+    if (up !== bear.classList.contains("up")) bear.classList.toggle("up", up);
   }
 
   // The hidden surprise: click him five times and he starts talking
@@ -241,12 +264,13 @@
     if (!running) { running = true; requestAnimationFrame(tick); }
   }
   function tick(now) {
-    var m = storyMood();
-    showMood(m);
+    var story = storyMood(), staged = stageMood();
     placePeek();
     pullPills();
-    var quick = 0.12 + 0.4 * m;           // friendly eyes follow lazily, unsettling eyes lock on
     bears.forEach(function (b) {
+      var m = b.el === stage ? staged : story;
+      showMood(b, m);
+      var quick = 0.12 + 0.4 * m;         // friendly eyes follow lazily, unsettling eyes lock on
       var t = lookTarget(b, now);
       b.x += (t.x - b.x) * quick; b.y += (t.y - b.y) * quick;
       b.looks.forEach(function (g) { g.style.transform = "translate(" + b.x.toFixed(2) + "px," + b.y.toFixed(2) + "px)"; });

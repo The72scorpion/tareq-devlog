@@ -6,6 +6,7 @@
 <title>Tareq Fanari, dev log</title>
 <meta name="description" content="The dev log and portfolio of Tareq Fanari, HBO-ICT student at the Amsterdam University of Applied Sciences.">
 <meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/landing.css">
 </head>
@@ -144,7 +145,69 @@
   </div>
 </section>
 
-<!-- 6. Side project: the featured side project -->
+<!-- 6. Sprint 3: Teddy gets a new voice, then he is picked up, hugged, shaken and thrown,
+     and every moment lands in his diary. Only a short version here: the details are in the dev log. -->
+<section class="scene scene-feel" id="sprint-3" data-scene="feel" aria-label="Sprint 3">
+  <div class="pin">
+    <div class="feel">
+      <div class="feel-text">
+        <div class="feel-caps">
+          <div class="feel-cap"><span>Sprint 3</span><h2>It got a new voice.</h2><p>Piper's flat robot voice is out. Kokoro sounds like someone who cares, and it runs fully offline.</p></div>
+          <div class="feel-cap"><span>Sprint 3, my own part</span><h2>Then it started keeping a diary.</h2><p>A motion sensor inside the bear notices on its own. Nobody presses record.</p></div>
+          <div class="feel-cap"><span>Sprint 3</span><h2>Who gets to read it?</h2><p>A diary of a child's body, kept by a toy.</p><a class="pill" href="my-first-language-model.html#sprint-3">Read Sprint 3</a></div>
+        </div>
+        <!-- DIARY: an example, not recorded data. Each line appears when Teddy feels that moment (js/landing.js, feel.at). -->
+        <div class="diary">
+          <p class="diary-head">What Teddy felt <span>today</span></p>
+          <ol aria-label="An example of the bear's diary">
+            <li class="d-up"><time>15:41:02</time>Picked up</li>
+            <li class="d-hug"><time>15:41:09</time>Hug, estimated</li>
+            <li class="d-bad"><time>15:44:51</time>Shaken</li>
+            <li class="d-bad"><time>15:44:53</time>Thrown</li>
+          </ol>
+        </div>
+        <p class="note diary-note">An illustration. So far the detection has only been tested on made up movement, not yet inside the real bear.</p>
+      </div>
+      <div class="stage">
+        <div class="bubble" aria-hidden="true">
+          <div class="says">
+            <p class="say-robot">HEL-LO. WANT. A STO-RY.</p>
+            <p class="say-warm">Hey you. Want to hear a story?</p>
+            <p class="say-felt">I felt that.</p>
+          </div>
+          <svg class="wave" viewBox="0 0 200 20" preserveAspectRatio="none"><g class="wave-robot"><path d="M0 10 V4 H8 V15 H16 V7 H24 V16 H32 V10 H40 V3 H48 V13 H56 V6 H64 V16 H72 V9 H80 V4 H88 V12 H96 V17 H104 V7 H112 V10 H120 V4 H128 V14 H136 V8 H144 V15 H152 V10 H160 V5 H168 V13 H176 V10 H184 V16 H192 V10 H200 V4 H208 V15 H216 V7 H224 V16 H232 V10 H240 V3 H248 V13 H256 V6 H264 V16 H272 V9 H280 V4 H288 V12 H296 V17 H304 V7 H312 V10 H320 V4 H328 V14 H336 V8 H344 V15 H352 V10 H360 V5 H368 V13 H376 V10 H384 V16 H392 V10 H400"/></g><g class="wave-warm"><path d="M0 10 Q5 7 10 10 Q15 16 20 10 Q25 2 30 10 Q35 15 40 10 Q45 8 50 10 Q55 14 60 10 Q65 3 70 10 Q75 18 80 10 Q85 4 90 10 Q95 13 100 10 Q105 8 110 10 Q115 15 120 10 Q125 3 130 10 Q135 16 140 10 Q145 6 150 10 Q155 12 160 10 Q165 7 170 10 Q175 16 180 10 Q185 2 190 10 Q195 15 200 10 Q205 7 210 10 Q215 16 220 10 Q225 2 230 10 Q235 15 240 10 Q245 8 250 10 Q255 14 260 10 Q265 3 270 10 Q275 18 280 10 Q285 4 290 10 Q295 13 300 10 Q305 8 310 10 Q315 15 320 10 Q325 3 330 10 Q335 16 340 10 Q345 6 350 10 Q355 12 360 10 Q365 7 370 10 Q375 16 380 10 Q385 2 390 10 Q395 15 400 10"/></g></svg>
+        </div>
+        <!-- Teddy, with a body this time. The face is the same drawing as the Teddy in the dock. -->
+        <div class="teddy">
+          <svg viewBox="0 0 120 172" role="img" aria-label="A line drawing of Teddy, the bear."><g class="bear-art">
+            <g class="body">
+              <ellipse cx="25" cy="122" rx="11" ry="17" transform="rotate(28 25 122)"/><ellipse cx="95" cy="122" rx="11" ry="17" transform="rotate(-28 95 122)"/>
+              <ellipse cx="42" cy="158" rx="14" ry="10"/><ellipse cx="78" cy="158" rx="14" ry="10"/>
+              <ellipse cx="60" cy="128" rx="32" ry="33"/><ellipse cx="60" cy="135" rx="17" ry="18"/>
+            </g>
+            <g class="head">
+              <circle cx="28" cy="28" r="16"/><circle cx="92" cy="28" r="16"/>
+              <circle cx="28" cy="28" r="6"/><circle cx="92" cy="28" r="6"/>
+              <ellipse cx="60" cy="58" rx="43" ry="38"/>
+              <ellipse cx="60" cy="71" rx="18" ry="14"/>
+              <ellipse class="nose" cx="60" cy="64" rx="5.5" ry="3.8"/>
+              <path class="mouth smile" d="M53 74 Q60 80 67 74"/>
+              <path class="mouth grin" d="M47 72 Q60 86 73 72"/>
+              <g class="eye l"><g class="look"><circle class="pupil" cx="42" cy="49" r="4.2"/><circle class="pupil red" cx="42" cy="49" r="4.2"/></g></g>
+              <g class="eye r"><g class="look"><circle class="pupil" cx="78" cy="49" r="4.2"/><circle class="pupil red" cx="78" cy="49" r="4.2"/></g></g>
+            </g>
+            <g class="shake-lines"><path d="M2 38 Q-4 50 2 62"/><path d="M-8 32 Q-16 50 -8 68"/><path d="M118 38 Q124 50 118 62"/><path d="M128 32 Q136 50 128 68"/></g>
+            <g class="hug-arm l"><path class="arm-out" d="M-34 144 C-14 122 14 120 46 133"/><path class="arm-in" d="M-34 144 C-14 122 14 120 46 133"/></g>
+            <g class="hug-arm r"><path class="arm-out" d="M154 144 C134 122 106 120 74 133"/><path class="arm-in" d="M154 144 C134 122 106 120 74 133"/></g>
+          </g></svg>
+        </div>
+        <div class="floor" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Side project: the featured side project -->
 <section class="scene scene-rpm" data-scene="rpm" aria-label="Side project">
   <div class="pin">
     <p class="scene-label">Side project</p>
@@ -157,7 +220,7 @@
   </div>
 </section>
 
-<!-- 7. Projects -->
+<!-- 8. Projects -->
 <section class="block" id="projects" data-stop>
   <div class="wrap">
     <h2 class="huge reveal">The log.</h2>
@@ -166,17 +229,17 @@
     <ol class="meter reveal" aria-label="Sprints logged">
       <li class="done">Sprint 1</li>
       <li class="done">Sprint 2</li>
-      <li>Sprint 3</li>
+      <li class="done">Sprint 3</li>
       <li>Sprint 4</li>
     </ol>
-    <p class="note reveal">Two of four sprints logged for My First Language Model.</p>
+    <p class="note reveal">Three of four sprints logged for My First Language Model.</p>
 
     <ul class="rows">
       <li class="reveal">
         <a href="my-first-language-model.html">
           <span class="kind">Studio Dark Tech, team project, September 2026 to now</span>
           <h3>My First Language Model</h3>
-          <p>A talking teddy bear that starts friendly and slowly turns manipulative. My role is Creative Technology: the storyboard, part of the AI model, and getting the code to run inside the bear.</p>
+          <p>A talking teddy bear that starts friendly and slowly turns manipulative. My role is Creative Technology: the storyboard, the bear's offline voice, and a motion sensor that writes down how the bear is handled.</p>
         </a>
       </li>
       <li class="reveal">
@@ -225,13 +288,13 @@
 <!-- THE DOCK: each button glides to a chapter. "Next" plays the next step, "Back" the one before.
      The right and left arrow keys do the same.
      data-go is where the button goes: "top", "scene:NAME" (a scrolling scene) or "#id" (a section).
-     Sprint 3 is switched off until it exists: give its section an id, set data-go="#that-id" and remove "disabled". -->
+     To add Sprint 4: give its section an id, then copy a <li> below and set data-go="#that-id". -->
 <nav class="dock" aria-label="Chapters">
   <ol>
     <li><button type="button" data-go="top">Intro</button></li>
     <li><button type="button" data-go="scene:sketch">Sprint 1</button></li>
     <li><button type="button" data-go="#sprint-2">Sprint 2</button></li>
-    <li><button type="button" disabled title="Not logged yet">Sprint 3</button></li>
+    <li><button type="button" data-go="scene:feel">Sprint 3</button></li>
     <li><button type="button" data-go="scene:rpm">Side project</button></li>
     <li><button type="button" data-go="#projects">The log</button></li>
   </ol>
