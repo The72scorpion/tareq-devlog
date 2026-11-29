@@ -111,10 +111,12 @@
   // 4. Photos that drift sideways
   var drift = {
     el: $("[data-drift]"),
-    draw: function () {
+    progress: function () {
       var r = this.el.getBoundingClientRect();
       var vh = window.innerHeight;
-      var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+      return clamp((vh - r.top) / (vh + r.height), 0, 1);
+    },
+    draw: function (p) {
       var extra = Math.max(0, this.el.scrollWidth - window.innerWidth);
       this.el.style.transform = "translate3d(" + (-extra * p) + "px,0,0)";
     }
@@ -228,23 +230,41 @@
   feel.setup();
 
   // The loop
-  var scenes = [hero, words, sketch, feel, rpm].filter(function (s) { return s.el; });
+  // Every scene follows the scroll with a short, smooth catch up. One notch of the
+  // mouse wheel jumps about 100 pixels; this turns that jump into fluid motion.
+  var SMOOTH = 0.1;                              // seconds; 0 follows the scroll exactly
   function progress(el) {
     var r = el.getBoundingClientRect();
     var room = r.height - window.innerHeight;
     return room > 0 ? clamp(-r.top / room, 0, 1) : 0;
   }
-  var queued = false;
-  function frame() {
+  var scenes = [hero, words, sketch, feel, rpm].filter(function (s) { return s.el; }).map(function (s) {
+    s.goal = function () { return progress(s.el); };
+    return s;
+  });
+  if (drift.el) { drift.goal = function () { return drift.progress(); }; scenes.push(drift); }
+  var queued = false, last = null, snap = true;
+  function frame(now) {
     queued = false;
-    scenes.forEach(function (s) { s.draw(progress(s.el)); });
-    drift.draw();
+    var dt = last === null ? 1 / 60 : Math.min(0.1, (now - last) / 1000);
+    var k = snap ? 1 : 1 - Math.exp(-dt / SMOOTH);
+    var moving = false;
+    scenes.forEach(function (s) {
+      var goal = s.goal(), d = goal - (s.shown === undefined ? goal : s.shown);
+      if (Math.abs(d) < 0.0003 || k === 1) s.shown = goal;
+      else { s.shown += d * k; moving = true; }
+      s.draw(s.shown);
+    });
+    snap = false;
+    last = moving ? now : null;
+    if (moving) { queued = true; requestAnimationFrame(frame); }
   }
   function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+  function jump() { snap = true; sketch.measure(); ask(); }   // a new layout: no catching up
   window.addEventListener("scroll", ask, { passive: true });
-  window.addEventListener("resize", function () { sketch.measure(); ask(); });
-  window.addEventListener("load", function () { sketch.measure(); ask(); });
-  frame();
+  window.addEventListener("resize", jump);
+  window.addEventListener("load", jump);
+  frame(performance.now());
 
   // Gliding: a smooth, timed scroll that plays the animations like a film
   var glide = null;
@@ -256,7 +276,7 @@
     var to = clamp(Math.round(y), 0, max);
     var dist = Math.abs(to - from);
     if (dist < 2) return;
-    var time = clamp(dist * 0.9, 900, 2600);     // longer trips take longer, up to 2.6 seconds
+    var time = clamp(dist * 1.1, 1100, 3200);    // longer trips take longer, up to 3.2 seconds
     var start = performance.now();
     function inOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
     (function step(now) {

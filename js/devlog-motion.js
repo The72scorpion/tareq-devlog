@@ -12,7 +12,7 @@
     var start = null;
     function step(now) {
       if (start === null) start = now;
-      var t = Math.min(1, (now - start) / 900);
+      var t = Math.min(1, (now - start) / 1200);
       var eased = 1 - Math.pow(1 - t, 3);
       nums.forEach(function (n) { n.textContent = Math.round(eased * Number(n.getAttribute("data-count"))); });
       if (t < 1) requestAnimationFrame(step);

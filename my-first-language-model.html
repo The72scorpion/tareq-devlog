@@ -630,7 +630,7 @@ If you don't know something, say so.</code></pre>
             <div class="what">
               <h4>A new voice for Teddy</h4>
               <p class="tags">AI model, voice</p>
-              <p>The evening before, Harrison had the ESP speaking through a speaker, but the voice sounded bad. He suggested looking at lightweight text to speech models that sound human. I compared Kokoro, Chatterbox, MeloTTS, XTTS v2 and Piper on sound, speed, size and licence, then listened to several Kokoro voices next to Piper.</p>
+              <p>The evening before, Harrison had the ESP speaking through a speaker, but the voice sounded bad. He suggested looking at lightweight text to speech models that sound human. I compared Kokoro, Chatterbox, MeloTTS, XTTS v2 and Piper on sound, speed and size, then listened to several Kokoro voices next to Piper.</p>
               <ul>
                 <li>I picked Kokoro (the 82M model) with the voice <code>af_heart</code>, and slowed it to speed 0.8 so a five year old can follow it.</li>
                 <li>The model downloads once, about 330 MB, and after that it runs fully offline. I checked this with the internet blocked.</li>
@@ -663,7 +663,7 @@ If you don't know something, say so.</code></pre>
             <div class="what">
               <h4>The bear starts keeping a diary</h4>
               <p class="tags">Embedded, dashboard, my part</p>
-              <p>I wrote down what the sensor should do. The most important rule: the board sits inside a stuffed bear that visitors bump and squeeze, so it must not be too sensitive. A real moment should give exactly one event. From those requirements Claude Code wrote the firmware, the server and the page, and I made the design decisions along the way (see below).</p>
+              <p>I wrote down what the sensor should do. The most important rule: the board sits inside a stuffed bear that visitors bump and squeeze, so it must not be too sensitive. A real moment should give exactly one event. From those requirements Claude Code wrote the firmware, because that code is very complicated, and it helped me with the server. The page and the design decisions along the way (see below) are mine.</p>
               <div class="signal" data-signal>
                 <div class="sig-chips" aria-hidden="true">
                   <span class="sig-chip up" data-at=".15" style="left:15%">Picked up</span>
@@ -707,7 +707,11 @@ If you don't know something, say so.</code></pre>
               </ul>
               <p>Every moment gets a timestamp from the board's clock chip, in Amsterdam time. The clock keeps running when the board is off, and it is set from internet time or from the laptop. Moments are written to the SD card right away, so a power cut loses nothing, and they are sent to the laptop over the local Wi-Fi when it is reachable. If the Wi-Fi drops, they wait on the card and are sent later in the right order, and none of them are counted twice.</p>
               <p>On the laptop the page "What Teddy felt" shows hugs per day, shakes and throws, a timeline to the second and when the bear was last touched. Maaike's dashboard page stays as she made it, apart from one link to the teddy page.</p>
-              <p class="evidence"><span>Evidence</span> Branch tareq, folders esp/motion-sensor and Dashboard. Firmware build: 17.4% of RAM and 18.4% of flash. 42 of 42 detection checks and 35 of 35 server checks pass. Nothing has run on the real board yet.</p>
+              <figure class="shotwide tall">
+                <button type="button" data-zoom="My page &quot;What Teddy felt&quot;, filled with simulated test data."><img src="img/teddy-dashboard.png" alt="The page What Teddy felt, marked as simulated test data from the last 7 days. It shows 20 hugs (estimated), 9 shakes and 7 throws or drops, a bar chart of hugs per day, when Teddy was last touched, records like the longest hug, and a diary that lists every moment with its time, newest first. A drawn bear in the corner says I felt that." width="808" height="1203" loading="lazy"></button>
+                <figcaption>My page "What Teddy felt", filled with simulated test data.</figcaption>
+              </figure>
+              <p class="evidence"><span>Evidence</span> Branch tareq, folders esp/motion-sensor and Dashboard. Firmware build: 17.4% of RAM and 18.4% of flash. 42 of 42 detection checks and 35 of 35 server checks pass. Nothing ran on the real board this sprint.</p>
             </div>
           </li>
 
@@ -726,7 +730,7 @@ If you don't know something, say so.</code></pre>
             <div class="what">
               <h4>A review finds a privacy hole</h4>
               <p class="tags">Dashboard, my part</p>
-              <p>Before committing, I had the work checked in a fresh session that had not written it. It found these problems, and I am fixing them now:</p>
+              <p>Before committing, I had the work checked in a fresh session that had not written it. It found these problems, and I started fixing them:</p>
               <ul>
                 <li><strong>Anyone on the same Wi-Fi could read the bear's diary and add fake hugs.</strong> Only deleting was locked to the laptop, which is a bad mistake to make in a project about children's data. Fix: the pages and the data only answer the laptop itself, and only the two addresses the bear uses stay open.</li>
                 <li><strong>Events could vanish after the board is re-flashed,</strong> because a counter restarts and new events reuse old numbers. Fix: start the counter at a random number.</li>
@@ -747,7 +751,6 @@ If you don't know something, say so.</code></pre>
       <div class="part-body">
         <ul class="spaced">
           <li><strong>Offline voice.</strong> A cloud voice would sound great, but a child's words would leave the room. Kokoro runs on the laptop.</li>
-          <li><strong>The licence counts too.</strong> Kokoro is Apache 2.0. Chatterbox adds a hidden audio watermark, and XTTS v2 is non commercial, so both were out.</li>
           <li><strong>A calmer voice.</strong> Speed 0.8, chosen for a five year old listener.</li>
           <li><strong>The built in sensor.</strong> It needs no wiring and cannot come loose inside the bear.</li>
           <li><strong>Movement size only.</strong> Detection ignores direction, because nobody knows the board's position in the stuffing.</li>
@@ -779,7 +782,7 @@ If you don't know something, say so.</code></pre>
               <li>I first read the documentation of the wrong board and gave myself wrong pin numbers. Now I check the label and the schematic before anything else.</li>
               <li>Kokoro would not install on the laptop's Python version.</li>
               <li>The first dashboard was mixed into Maaike's page and the text overlapped. I split it into a separate page.</li>
-              <li>The motion sensor has not run on the real board yet.</li>
+              <li>The motion sensor did not run on the real board this sprint.</li>
               <li>The team's ESP code is not on a branch yet, so the new voice cannot reach the bear's speaker.</li>
             </ul>
           </div>
@@ -821,7 +824,6 @@ If you don't know something, say so.</code></pre>
           <li>Check the hardware first: the label, the schematic and the maker's example code, before writing a single pin number.</li>
           <li>Test the logic before the hardware. Made up signals found problems long before the board was even plugged in.</li>
           <li>The open dashboard taught me that a project about privacy needs privacy in its own tools too.</li>
-          <li>When I choose a model, I also have to check its licence.</li>
           <li>When I work from home, I have to keep the team updated more often.</li>
         </ul>
       </div>
@@ -830,12 +832,22 @@ If you don't know something, say so.</code></pre>
     <div class="part">
       <h3>End result so far</h3>
       <div class="part-body">
-        <p class="sprint-lede">On my branch the bear now speaks with a natural voice that runs offline. The motion sensor turns being picked up, hugged, shaken and thrown into a diary with times, and a page on the laptop shows it. It is built and tested on simulated data, and I am fixing the problems from the review. The next step is testing the real board inside the bear.</p>
+        <p class="sprint-lede">On my branch the bear now speaks with a natural voice that runs offline. The motion sensor turns being picked up, hugged, shaken and thrown into a diary with times, and a page on the laptop shows it. It is built and tested on simulated data, and after the review I started fixing the problems it found. The next step is testing the real board inside the bear.</p>
       </div>
     </div>
 
   </div>
 </section>
+
+<!--
+  To add Sprint 4:
+  1. Copy the whole Sprint 3 section above, from <section ... id="sprint-3"> to its </section>.
+  2. Paste it here and change id="sprint-3" to id="sprint-4", then replace the text.
+  3. Take "deep" off the new section (class="band") and add it to the Next section below
+     (class="band deep"), so the bands keep alternating.
+  4. In the navigation near the top, change <span>Sprint 4</span> to <a href="#sprint-4">Sprint 4</a>.
+  5. On index.html, follow the SPRINT STATUS note and the "To add Sprint 4" note above the dock.
+-->
 
 <!-- Next -->
 <section class="band" id="next">
@@ -868,7 +880,6 @@ If you don't know something, say so.</code></pre>
 <footer class="foot">
   <div class="wrap">
     <a class="mark" href="index.html">Tareq Fanari <span>dev log</span></a>
-    <p>Team members are named by first name. Project facts come from our GitLab project and from DLO.</p>
   </div>
 </footer>
 
