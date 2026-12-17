@@ -57,8 +57,10 @@
   // Teddy number three is already in the page: the big one on the Sprint 3 stage.
   // js/landing.js moves him; here he gets the same eyes and moods as the other two.
   var stage = document.querySelector("[data-scene='feel'] .teddy");
+  // Teddy number four sits at the top of the Sprint 4 path. He gets the same eyes.
+  var board = document.querySelector("[data-scene='board'] .r4-bear");
 
-  var bears = [bear, peek].concat(stage ? [stage] : []).map(function (el) {
+  var bears = [bear, peek].concat(stage ? [stage] : [], board ? [board] : []).map(function (el) {
     return {
       el: el, head: el.querySelector(".head"), looks: $$(".look", el), pupils: $$(".pupil", el),
       reds: $$(".pupil.red", el), smile: el.querySelector(".smile"), grin: el.querySelector(".grin"),
@@ -96,10 +98,13 @@
     var p = feelProgress();
     return 0.45 * ease(span(p, 0.58, 0.8)) + 0.55 * ease(span(p, 0.84, 0.92));
   }
-  function onStage() {                    // is the Sprint 3 stage filling the screen?
-    if (!feelScene) return false;
-    var r = feelScene.getBoundingClientRect(), mid = window.innerHeight / 2;
-    return r.top < mid && r.bottom > mid;
+  var boardScene = document.querySelector("[data-scene='board']");
+  function onStage() {                    // is the Sprint 3 or the Sprint 4 stage filling the screen?
+    return [feelScene, boardScene].some(function (s) {
+      if (!s) return false;
+      var r = s.getBoundingClientRect(), mid = window.innerHeight / 2;
+      return r.top < mid && r.bottom > mid;
+    });
   }
   function showMood(b, m) {
     b.smile.style.opacity = 1 - m;                          // the small smile fades out
@@ -175,7 +180,7 @@
       peekAt = f;
       peek.classList.toggle("up", !!f);
     }
-    // the dock bear ducks while another Teddy is out: over a photo, or on the Sprint 3 stage
+    // the dock bear ducks while another Teddy is out: over a photo, or on the Sprint 3 or 4 stage
     var up = entered && !peekAt && !onStage();
     if (up !== bear.classList.contains("up")) bear.classList.toggle("up", up);
   }

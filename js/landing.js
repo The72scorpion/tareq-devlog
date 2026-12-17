@@ -1,5 +1,5 @@
 // Scroll animations for the home page.
-// Everything here only changes transform and opacity, so it stays smooth.
+// Everything here only changes transform and opacity (plus one clip-path in Sprint 4), so it stays smooth.
 
 (function () {
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -173,6 +173,7 @@
       this.waveRobot = $(".wave-robot", el); this.waveWarm = $(".wave-warm", el);
       this.teddy = $(".teddy", el); this.body = $(".teddy svg", el); this.floor = $(".floor", el);
       this.arms = $$(".hug-arm", el); this.shakes = $(".shake-lines", el);
+      this.voice = $("[data-voice]", el); this.talking = false;
     },
     draw: function (p) {
       if (!this.el) return;
@@ -198,6 +199,11 @@
       this.warm.style.opacity = early ? warm : 0;
       this.felt.style.opacity = early ? 0 : felt;
       this.waveWarm.style.opacity = early ? warm : 1;
+
+      // once the new voice is in the bubble, the real recording plays (js/site.js plays it once)
+      var talking = p >= 0.14 && p < 0.22;
+      if (talking && !this.talking && this.voice) this.voice.dispatchEvent(new Event("voice:auto"));
+      this.talking = talking;
 
       // the diary comes in with the second caption, and each line the moment Teddy feels it
       var d = ease(span(p, 0.24, 0.3));
@@ -229,6 +235,86 @@
   };
   feel.setup();
 
+  // 7. Sprint 4: the path from the bear to the dashboard
+  // As you scroll: the path draws itself and each stop lights up when the line reaches
+  // it, the 11 real events from the USB test run down it while the dashboard counts
+  // them, then the USB and laptop part fades and the new approach draws around it.
+  var board = {
+    el: $("[data-scene='board']"),
+    events: 11,                                  // real events over USB on 1 December
+    setup: function () {
+      var el = this.el;
+      if (!el) return;
+      this.caps = $$(".feel-cap", el); this.path = $(".r4", el);
+      this.bear = $(".r4-bear", el); this.wires = $$(".r4-wire", el); this.nodes = $$(".r4-node", el);
+      this.dash = $(".r4-dash", el); this.count = $(".r4-count", el); this.tally = $(".r4-tally", el);
+      this.segs = $$(".r4-new i", el); this.label = $(".r4-new b", el);
+      this.dots = [];                            // one dot for each event
+      for (var k = 0; k < this.events; k++) {
+        var dot = document.createElement("i");
+        dot.className = "r4-dot";
+        this.path.appendChild(dot);
+        this.dots.push(dot);
+      }
+      this.arrived = -1;
+      this.measure();
+    },
+    // where a dot leaves the bear, and where it reaches the dashboard
+    measure: function () {
+      if (!this.el) return;
+      this.from = this.bear.offsetTop + this.bear.offsetHeight;
+      this.to = this.dash.offsetTop;
+    },
+    draw: function (p) {
+      if (!this.el) return;
+      // the three captions take turns: the board, the events, the change of direction
+      var at = span(p, 0.27, 0.33) + span(p, 0.63, 0.69);
+      this.caps.forEach(function (c, k) {
+        var o = clamp(1 - Math.abs(at - k) * 2, 0, 1);
+        c.style.opacity = o;
+        c.style.transform = "translate3d(0," + ((at - k) * -24) + "px,0)";
+        c.style.visibility = o > 0 ? "visible" : "hidden";   // no clicking a hidden button
+      });
+
+      // the path draws itself from the bear down, and each stop lights up when the line gets there
+      var line = span(p, 0.04, 0.24) * 3;                     // 0 to 3, one for each piece of wire
+      var dim = lerp(1, 0.22, ease(span(p, 0.7, 0.77)));      // later the USB and laptop part fades
+      this.wires.forEach(function (w, k) {
+        w.style.transform = "scaleY(" + clamp(line - k, 0, 1) + ")";
+        w.style.opacity = dim;
+      });
+      this.nodes.forEach(function (n, k) {
+        var o = ease(span(line, k + 0.8, k + 1));
+        n.style.opacity = o * dim;
+        n.style.transform = "scale(" + lerp(0.9, 1, o) + ")";
+      });
+      var d = ease(span(line, 2.8, 3));
+      this.dash.style.opacity = d;
+      this.dash.style.transform = "scale(" + lerp(0.94, 1, d) + ")";
+
+      // the events run down the path one after another; the dashboard counts each one that arrives
+      var run = span(p, 0.32, 0.6), from = this.from, to = this.to, n = this.dots.length, arrived = 0;
+      this.dots.forEach(function (dot, k) {
+        var leave = k / n * 0.82, f = span(run, leave, leave + 0.18);
+        if (f >= 1) arrived++;
+        var on = f > 0 && f < 1;
+        dot.style.opacity = on ? 1 : 0;
+        if (on) dot.style.transform = "translate3d(0," + lerp(from, to, f).toFixed(1) + "px,0)";
+      });
+      if (arrived !== this.arrived) { this.arrived = arrived; this.count.textContent = arrived; }
+      this.tally.classList.toggle("on", arrived === n);
+
+      // the new approach: across from the bear, down past the USB and laptop part, back to the dashboard
+      this.segs[0].style.transform = "scaleX(" + ease(span(p, 0.75, 0.8)) + ")";
+      this.segs[1].style.clipPath = "inset(0 0 " + (100 - 100 * span(p, 0.8, 0.87)).toFixed(2) + "% 0)";
+      this.segs[2].style.transform = "scaleX(" + ease(span(p, 0.87, 0.91)) + ")";
+      var l = ease(span(p, 0.88, 0.94));
+      this.label.style.opacity = l;
+      this.label.style.transform = "translate3d(" + lerp(-8, 0, l) + "px,0,0)";
+    }
+  };
+  board.setup();
+
   // The loop
   // Every scene follows the scroll with a short, smooth catch up. One notch of the
   // mouse wheel jumps about 100 pixels; this turns that jump into fluid motion.
@@ -238,7 +324,7 @@
     var room = r.height - window.innerHeight;
     return room > 0 ? clamp(-r.top / room, 0, 1) : 0;
   }
-  var scenes = [hero, words, sketch, feel, rpm].filter(function (s) { return s.el; }).map(function (s) {
+  var scenes = [hero, words, sketch, feel, board, rpm].filter(function (s) { return s.el; }).map(function (s) {
     s.goal = function () { return progress(s.el); };
     return s;
   });
@@ -260,7 +346,7 @@
     if (moving) { queued = true; requestAnimationFrame(frame); }
   }
   function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-  function jump() { snap = true; sketch.measure(); ask(); }   // a new layout: no catching up
+  function jump() { snap = true; sketch.measure(); board.measure(); ask(); }   // a new layout: no catching up
   window.addEventListener("scroll", ask, { passive: true });
   window.addEventListener("resize", jump);
   window.addEventListener("load", jump);
@@ -305,6 +391,8 @@
     $$("[data-stop]").forEach(function (el) { list.push(topOf(el) - 40); });
     // Sprint 3: the warm voice, picked up, the hug, then the shake and the throw play in one go
     if (feel.el) [0.15, 0.35, 0.48, 0.95].forEach(function (k) { list.push(inScene(feel, k)); });
+    // Sprint 4: the path drawn, all 11 events in, the new approach
+    if (board.el) [0.27, 0.6, 0.95].forEach(function (k) { list.push(inScene(board, k)); });
     list.push(inScene(rpm, 0.82));
     return list.sort(function (a, b) { return a - b; });
   }
@@ -331,7 +419,7 @@
   });
 
   // chapter buttons
-  var sceneByName = { hero: hero, words: words, sketch: sketch, feel: feel, rpm: rpm };
+  var sceneByName = { hero: hero, words: words, sketch: sketch, feel: feel, board: board, rpm: rpm };
   var chapters = $$(".dock [data-go]").map(function (b) {
     var go = b.getAttribute("data-go");
     function where() {
