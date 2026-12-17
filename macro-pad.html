@@ -7,6 +7,8 @@
 <meta name="description" content="My first hand wired macro pad: nine switches, nine diodes and a Pro Micro, and what a mistake in the wiring plan taught me.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/gate.css?v=9">
+<script src="js/gate.js?v=9"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -27,7 +29,7 @@
   <div class="wrap">
     <p class="crumb"><a href="index.html#projects">Projects</a> / Side project</p>
     <h1 style="max-width:12ch">A macro pad, wired by hand</h1>
-    <p class="lede">Nine keys, nine diodes and one small controller board. My first time building a dumbpad style macro pad, soldered wire by wire with no circuit board underneath.</p>
+    <p class="lede">Nine keys, nine diodes and one small controller board. This was my first dumbpad style macro pad, and I soldered it wire by wire with no circuit board underneath.</p>
     <dl class="facts">
       <dt>What it is</dt><dd>A 3 by 3 pad of extra keys that plugs in over USB</dd>
       <dt>Parts</dt><dd>9 key switches, 9 diodes, a Pro Micro board, copper wire, a 3D printed plate</dd>
@@ -48,7 +50,7 @@
     <div class="two">
       <div>
         <p>A macro pad is a tiny keyboard where every key does one job you pick yourself, like a shortcut or a whole line of text. The dumbpad is a well known open source design for one.</p>
-        <p>I wanted to build one without a ready made circuit board, so that I would have to understand every connection myself.</p>
+        <p>I wanted to build one without a ready made circuit board, because then I'd have to understand every connection myself.</p>
       </div>
       <div>
         <p>It also fits what I am doing in Studio Dark Tech. Getting hardware to work inside a teddy bear takes the same skills: read a plan, solder cleanly, and test before you trust it.</p>
@@ -65,7 +67,7 @@
         <div class="when">Plate</div>
         <div class="what">
           <h4>Nine switches in a printed plate</h4>
-          <p>The switches click into a 3D printed plate, three rows of three. The plate holds them still so the wiring on the back has something solid to hang on.</p>
+          <p>The switches click into a 3D printed plate, three rows of three. The plate keeps them in place, so the wiring on the back has something solid to hang on.</p>
         </div>
       </li>
       <li>
@@ -80,7 +82,7 @@
         <div class="when">Solder</div>
         <div class="what">
           <h4>Copper wire and heat shrink</h4>
-          <p>I used bare copper wire for the rows and columns. Where a column crosses a row I covered it with black heat shrink so the two cannot touch.</p>
+          <p>I used bare copper wire for the rows and columns. Where a column crosses a row I covered it with black heat shrink so the two can't touch.</p>
         </div>
       </li>
       <li>
@@ -101,7 +103,7 @@
         <div class="when">Fault</div>
         <div class="what">
           <h4>My wiring plan was wrong</h4>
-          <p>The first version did not work. I had made a mistake in my wiring plan, so what I soldered did not match how the pad was supposed to be read. I could not find it alone, and a friend helped me track it down.</p>
+          <p>The first version didn't work. I had made a mistake in my wiring plan, so what I soldered didn't match how the pad was supposed to be read. I couldn't find it on my own, so a friend helped me track it down.</p>
           <p class="result">After I corrected it, every key registered.</p>
         </div>
       </li>
@@ -161,7 +163,7 @@ void loop() {
   }
   delay(5);                            // a short pause so one press counts once
 }</code></pre>
-        <p>The <code>down</code> table is the part I did not expect to need. Without it, the loop runs so fast that holding a key for a moment sends the same key hundreds of times. The sketch has to remember what was already pressed and only react to a change.</p>
+        <p>The <code>down</code> table is the part I didn't expect to need. Without it, the loop runs so fast that holding a key for a moment sends the same key hundreds of times. The sketch has to remember what was already pressed and only react to a change.</p>
         <p>This is also where the diodes and the code meet. The scan only works if current can flow from a column to the row that is switched on, and not the other way round.</p>
       </div>
     </div>
@@ -174,19 +176,19 @@ void loop() {
     <p class="sprint-lede">This was my first time building a dumbpad style macro pad, and my first time wiring anything by hand. Almost every step was new.</p>
     <dl class="pairs" style="margin-top:2rem">
       <dt>How a key matrix works</dt>
-      <dd>Nine keys do not need nine wires. With rows and columns, six wires are enough, and the controller finds a key by checking which row and which column are connected. I had read about this, but soldering it made it stick.</dd>
+      <dd>Nine keys don't need nine wires. With rows and columns, six wires are enough, and the controller finds a key by checking which row and which column are connected. I had read about this before, but I only really got it once I soldered it.</dd>
       <dt>Why every switch needs a diode</dt>
       <dd>A diode lets current flow one way only. Without it, pressing several keys together can trick the controller into seeing a key nobody pressed. The direction of the diode matters too: all nine have to point the same way.</dd>
       <dt>How a small board becomes a keyboard</dt>
-      <dd>The Pro Micro can tell the computer "I am a keyboard". I learned to use the Arduino Keyboard library, to scan a matrix row by row in code, and to make the sketch remember which keys are already down so one press counts once. Seeing a key I soldered type a letter on screen was the moment it all connected.</dd>
+      <dd>The Pro Micro can tell the computer "I am a keyboard". I learned to use the Arduino Keyboard library, to scan a matrix row by row in code, and to make the sketch remember which keys are already down so one press counts once. It clicked for me when a key I had soldered myself typed a letter on the screen.</dd>
       <dt>The plan matters more than the soldering</dt>
-      <dd>My joints were fine. The mistake was in my wiring plan, and neat soldering copied it perfectly. Hardware does what you built, not what you meant.</dd>
+      <dd>My joints were fine. The mistake was in my wiring plan, and I had soldered that mistake in very neatly.</dd>
       <dt>Check before the iron is hot</dt>
       <dd>Next time I trace every row and column on the drawing first, and test with a multimeter as I go, so a fault shows up after one joint and not after thirty.</dd>
       <dt>Asking for help is part of the work</dt>
-      <dd>I could not find the mistake alone. A friend looked at it with fresh eyes and helped me track it down. I learned more from that fault than from the parts that worked the first time.</dd>
+      <dd>A friend looked at my wiring with fresh eyes and helped me find the mistake. I learned more from that fault than from everything that worked the first time.</dd>
     </dl>
-    <p style="margin-top:2rem">It is a small build, but it is the same kind of work the bear needs next: wiring real parts to a small controller, loading code onto it, and proving that it works.</p>
+    <p style="margin-top:2rem">It's a small build, but the bear needs the same kind of work next: wiring real parts to a small controller, loading code onto it and proving that it works.</p>
   </div>
 </section>
 

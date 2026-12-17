@@ -1,0 +1,109 @@
+/* The lock screen: Teddy asks for the password. Used by every page, together with js/gate.js.
+   The site is black and white. The only color here is the red eye and the light it throws. */
+
+html.locked{overflow:hidden !important; background:var(--bg)}
+html.locked body > *:not(.gate){visibility:hidden}
+
+.gate{
+  --red:#ff2d20;
+  --line-w:4.5;
+  position:fixed; inset:0 0 auto; z-index:100; height:100%; overflow:hidden;
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  background:var(--bg); color:var(--fg);
+}
+.gate-mark{margin:0; padding:1.1rem var(--gutter); max-width:none; font-family:var(--display); font-weight:700; letter-spacing:-.02em}
+.gate-mark span{color:var(--dim); font-weight:500}
+
+/* the stage: he peeks over the edge of a table */
+.gate-stage{position:relative; min-height:0; display:flex; justify-content:center; align-items:flex-end; border-bottom:1.5px solid var(--fg)}
+.gate-bear{display:block; width:min(88vw, 30rem); height:100%; max-height:27rem; overflow:visible}
+.gate-bear .ink{fill:var(--bg); stroke:var(--fg); stroke-width:var(--line-w); stroke-linecap:round; stroke-linejoin:round}
+.gate-bear .open{fill:none}
+.gate-bear .solid{fill:var(--fg); stroke:none}
+.gate-bear .lit .ink{stroke:url(#gate-near)}
+.gate-bear .lit .solid{fill:url(#gate-near)}
+.gate-bear g,.gate-bear circle,.gate-bear path{transform-box:view-box}
+
+/* at first there is only the eye. Then the rest of him shows up. */
+.gate-bear .face,.gate-bear .arm{opacity:0; transition:opacity 1.4s ease}
+.gate.seen .face,.gate.seen .arm{opacity:1}
+.gate-form,.gate-mark{opacity:0; transition:opacity .9s ease .5s}
+.gate.seen .gate-form,.gate.seen .gate-mark{opacity:1}
+.gate-stage{border-color:transparent; transition:border-color 1.2s ease .3s}
+.gate.seen .gate-stage{border-color:var(--fg)}
+
+/* the head: says no, or tilts when he gets curious */
+.gate-bear .head{transform-origin:200px 330px; transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.gate.peek .head{transform:rotate(-4deg)}
+.gate.no .head{animation:gate-no .5s ease}
+@keyframes gate-no{20%{transform:translateX(-13px) rotate(-2.5deg)} 45%{transform:translateX(12px) rotate(2.5deg)} 70%{transform:translateX(-7px) rotate(-1.2deg)}}
+.gate-bear .smile,.gate-bear .grin{transition:opacity .4s ease}
+.gate-bear .grin{opacity:0}
+.gate.peek .smile,.gate.no .smile,.gate.caught .smile{opacity:0}
+.gate.peek .grin,.gate.no .grin,.gate.caught .grin{opacity:1}
+
+/* the eyes */
+.gate-bear .lid{animation:gate-blink 6.4s infinite}
+.gate-bear .lid.l{transform-origin:140px 163px}
+.gate-bear .lid.r{transform-origin:260px 163px; animation-delay:.05s}
+.gate.peek .lid,.gate.caught .lid,.gate.no .lid,.gate.yes .lid{animation:none}   /* he stops blinking when he watches */
+@keyframes gate-blink{0%,94%,100%{transform:scaleY(1)} 96.5%{transform:scaleY(.06)}}
+.gate-bear .ticks{fill:none; stroke:var(--red); stroke-width:3; stroke-dasharray:2 9.3; opacity:.75; transform-origin:260px 163px; animation:gate-turn 26s linear infinite}
+@keyframes gate-turn{to{transform:rotate(360deg)}}
+.gate-bear .iris{transform-origin:260px 163px; transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.gate.peek .iris{transform:scale(1.18)}
+.gate.no .iris{transform:scale(.62)}
+.gate.yes .iris{transform:scale(1.5)}
+
+/* the light of the eye. It goes out for a moment when he blinks, and flickers a little. */
+.gate-bear .light{animation:gate-light 6.4s infinite .05s}
+.gate-bear .halo{transform-origin:260px 163px; transition:transform .5s ease, opacity .5s ease}
+.gate.no .halo{transform:scale(1.5)}
+.gate.cover .halo{opacity:.55}
+.gate.cover.peek .halo{opacity:1}
+.gate.peek .light,.gate.caught .light,.gate.no .light,.gate.yes .light{animation:none}
+@keyframes gate-light{0%,94%,100%{opacity:1} 96.5%{opacity:.12} 31%{opacity:1} 32%{opacity:.78} 33%{opacity:1} 34.5%{opacity:.86} 36%{opacity:1}}
+
+/* his paws: on the table, over his eyes, or a little lower so he can peek */
+.gate-bear .arm{transition:transform .55s cubic-bezier(.3,1.25,.5,1), opacity 1.4s ease}
+.gate-bear .arm.l{transform:translate(50px,287px) rotate(0deg)}
+.gate-bear .arm.r{transform:translate(350px,287px) rotate(0deg)}
+.gate.cover .arm.l{transform:translate(139px,118px) rotate(24deg)}
+.gate.cover .arm.r{transform:translate(261px,118px) rotate(-24deg); transition-delay:.06s, 0s}
+.gate.cover .arm.r .ink{stroke:color-mix(in oklab, var(--fg) 45%, var(--red)); transition:stroke .4s ease}
+.gate.peek.cover .arm.r{transform:translate(272px,181px) rotate(-29deg); transition:transform .9s cubic-bezier(.5,0,.2,1), opacity 1.4s ease}
+
+/* the question and the field */
+.gate-form{padding:clamp(1.4rem,4vh,2.6rem) var(--gutter) clamp(1.6rem,6vh,4rem); text-align:center}
+.gate-say{display:flex; align-items:center; justify-content:center; min-height:2.3em; margin:0 auto; max-width:24ch; font-family:var(--display); font-size:clamp(1.45rem,4.2vw,2.3rem); font-weight:700; letter-spacing:-.03em; line-height:1.12; text-wrap:balance; white-space:pre-line}
+.gate-field{display:flex; gap:.4rem; width:min(100%,25rem); margin:1.1rem auto 0; padding:.35rem; border:1.5px solid var(--mark); border-radius:var(--r-pill); transition:border-color .2s ease}
+.gate-field:hover{border-color:var(--dim)}
+.gate-field:focus-within{border-color:var(--fg)}
+.gate-field label{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.gate-field input{flex:1; min-width:0; padding:.6rem .4rem .6rem 1.1rem; background:none; border:0; outline:0; color:var(--fg); font:500 1.0625rem/1.4 var(--body)}
+.gate-field input::placeholder{color:var(--faint); opacity:1}
+.gate-field button{flex:none; padding:.6rem 1.3rem; border:0; border-radius:var(--r-pill); background:var(--fg); color:var(--on-fg); font:600 1rem/1.4 var(--body); letter-spacing:-.01em; cursor:pointer}
+.gate-field button:hover{background:var(--fg-hi)}
+.gate-field button:active{background:var(--fg-press)}
+.gate-field button:focus-visible{outline:2px solid var(--fg); outline-offset:3px}
+
+/* the way in: a hole opens in the red eye and the page is behind it. js/gate.js sets --x, --y and --r. */
+.gate-burn{position:absolute; inset:0; pointer-events:none; opacity:0}
+.gate.in{
+  -webkit-mask-image:radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) - 1px), #000 var(--r));
+  mask-image:radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) - 1px), #000 var(--r));
+  pointer-events:none;
+}
+.gate.in .gate-burn{opacity:1; background:radial-gradient(circle at var(--x) var(--y), var(--red) calc(var(--r) + 5px), rgb(255 45 32 / .42) calc(var(--r) + 7px), transparent calc(var(--r) + 120px))}
+
+/* short screens, and phones with the keyboard open */
+@media (max-height:34rem){ .gate-mark{padding-block:.6rem} .gate-form{padding-block:.8rem 1rem} .gate-field{margin-top:.6rem} }
+.gate.tight .gate-mark{display:none}
+.gate.tight .gate-form{padding-block:.8rem 1rem}
+.gate.tight .gate-say{min-height:1.2em; font-size:1.3rem}
+
+@media (prefers-reduced-motion:reduce){
+  .gate *{animation:none !important}
+  .gate-bear .face,.gate-bear .arm,.gate-form,.gate-mark{opacity:1}
+  .gate-stage{border-color:var(--fg)}
+}

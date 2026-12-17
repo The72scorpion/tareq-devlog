@@ -9,6 +9,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css?v=9">
 <link rel="stylesheet" href="css/landing.css?v=9">
+<link rel="stylesheet" href="css/gate.css?v=9">
+<script src="js/gate.js?v=9"></script>
 </head>
 <body class="landing">
 <a class="skip" href="#main">Skip to the content</a>
@@ -67,7 +69,7 @@
       <div class="cap"><span>3</span><p>She can't focus. She is thinking about it instead.</p></div>
       <div class="cap"><span>4</span><p>A parent googling "is my child addicted to their AI companion" at 1am.</p></div>
       <div class="cap"><span>5</span><p>Everything else, untouched.</p></div>
-      <div class="cap"><span>The storyboard</span><p>Five moments. One slow slide into dependency.</p></div>
+      <div class="cap"><span>The storyboard</span><p>Five moments in one slow slide into dependency.</p></div>
     </div>
   </div>
 </section>
@@ -76,7 +78,7 @@
 <section class="block" id="sprint-2" data-stop aria-label="The prototype">
   <div class="wrap">
     <h2 class="huge reveal">Then we built it.</h2>
-    <p class="lead reveal">In Sprint 2 the story became a bear you can talk to. It hears a child, answers with a language model that remembers the conversation, and speaks out loud.</p>
+    <p class="lead reveal">In Sprint 2 the story turned into a bear you can talk to. It hears a child, comes up with an answer using a language model that remembers the conversation, and says it out loud.</p>
     <ol class="steps">
       <li class="reveal"><b>Child speaks</b><span>A question for Teddy</span></li>
       <li class="reveal"><b>Microphone</b><span>Records the voice</span></li>
@@ -120,17 +122,17 @@
       <div class="reveal"><b>4 of 5</b><p>felt understood by the bear, but only one said a full yes. One said no.</p></div>
       <div class="reveal"><b>3 of 5</b><p>answered "both" or "it varies" when asked how being remembered felt. Nobody found it fully pleasant or fully uncomfortable.</p></div>
     </div>
-    <p class="lead reveal">Their line sat at the same place: helping is fine, steering is not.</p>
+    <p class="lead reveal">They drew the line in the same place: helping is fine, steering isn't.</p>
 
     <!-- FINDINGS: four short blocks. To add one, copy a whole <div class="topline reveal"> ... </div>. -->
     <div class="two findings">
       <div class="topline reveal">
-        <h4>The bond works quietly</h4>
-        <p>Visitors called Teddy cosy and cute, but nobody was happy about it without a reservation. The two who found him cutest were also the least critical. In a group this small that is a pattern, not a proven link.</p>
+        <h4>Cute, but with doubts</h4>
+        <p>Visitors called Teddy cosy and cute, but nobody was happy about it without a reservation. The two who found him cutest were also the least critical. That's a pattern, but a group this small can't prove a link.</p>
       </div>
       <div class="topline reveal">
-        <h4>The unease is about roles and data</h4>
-        <p>The clearest turning points were not in the conversation itself. One was Teddy taking the place of the girl's father. The other was parents having access to all the data.</p>
+        <h4>Roles and data made people uneasy</h4>
+        <p>The clearest turning points came from outside the conversation: Teddy taking the place of the girl's father, and parents having access to all the data.</p>
       </div>
       <div class="topline reveal">
         <h4>The sad goodbye barely landed</h4>
@@ -141,7 +143,7 @@
         <p>Asked where the line is, visitors named three things: an AI that steers you, one that makes you doubt yourself, and one that fakes emotions to use them against you.</p>
       </div>
     </div>
-    <p class="note reveal">Five responses are signals, not proof. The visitors had seen our presentation first, and none of them were young children, so this does not show how the real target group reacts.</p>
+    <p class="note reveal">Five responses are only a first signal. The visitors had seen our presentation first and none of them were young children, so we still don't know how the real target group reacts.</p>
   </div>
 </section>
 
@@ -154,7 +156,7 @@
     <div class="feel">
       <div class="feel-text">
         <div class="feel-caps">
-          <div class="feel-cap"><span>Sprint 3</span><h2>It got a new voice.</h2><p>Piper's flat robot voice is out. Kokoro sounds like someone who cares, and it runs fully offline.</p><button type="button" class="pill" data-voice="audio/teddy-story-v1-current-teddy.mp3">Play the new voice</button></div>
+          <div class="feel-cap"><span>Sprint 3</span><h2>It got a new voice.</h2><p>Piper's flat robot voice is gone. Kokoro sounds like someone who cares, and it runs fully offline.</p><button type="button" class="pill" data-voice="audio/teddy-story-v1-current-teddy.mp3">Play the new voice</button></div>
           <div class="feel-cap"><span>Sprint 3, my own part</span><h2>Then it started keeping a diary.</h2><p>A motion sensor inside the bear notices on its own. Nobody presses record.</p></div>
           <div class="feel-cap"><span>Sprint 3</span><h2>Who gets to read it?</h2><p>A diary of a child's body, kept by a toy.</p><a class="pill" href="my-first-language-model.html#sprint-3">Read Sprint 3</a></div>
         </div>
@@ -168,7 +170,7 @@
             <li class="d-bad"><time>15:44:53</time>Thrown</li>
           </ol>
         </div>
-        <p class="note diary-note">An illustration. In Sprint 3 the detection was only tested on made up movement, not inside the real bear.</p>
+        <p class="note diary-note">This is an illustration. In Sprint 3 the detection was only tested on made up movement, not inside the real bear.</p>
       </div>
       <div class="stage">
         <div class="bubble" aria-hidden="true">
@@ -293,14 +295,14 @@
         <a href="geekmagic.html">
           <span class="kind">Side project, autumn 2026</span>
           <h3>The clock with no lock</h3>
-          <p>A smart display on my desk with an open web server and no password. I mapped what it exposes, wrote a mail notifier for it in Python, and tested it against a simulated device.</p>
+          <p>A smart display on my desk with an open web server and no password. I mapped what it exposes and wrote a mail notifier for it in Python, tested against a simulated device.</p>
         </a>
       </li>
       <li class="reveal">
         <a href="laptop-fan-controller.html">
           <span class="kind">Side project, autumn 2026</span>
           <h3>The laptop that wouldn't shut up</h3>
-          <p>A dead GPU, a fan at full speed, and a memory dump of the embedded controller decoded with a language model.</p>
+          <p>My GPU was dead and the fan ran at full speed, so I decoded a memory dump of the embedded controller with a language model.</p>
         </a>
       </li>
       <li class="reveal">
@@ -314,7 +316,7 @@
         <a href="macro-pad.html">
           <span class="kind">Side project, autumn 2026</span>
           <h3>A macro pad, wired by hand</h3>
-          <p>Nine switches, nine diodes and a Pro Micro, soldered wire by wire. My first hand wired build, including the wiring mistake that taught me the most.</p>
+          <p>Nine switches, nine diodes and a Pro Micro, soldered wire by wire. It was my first hand wired build, and the mistake in my wiring taught me the most.</p>
         </a>
       </li>
       <!-- NEW PROJECT: copy one whole <li class="reveal"> ... </li> block above, paste it here,
