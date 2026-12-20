@@ -41,7 +41,7 @@
       '<path class="ink open" d="M-15 7 V24 M15 7 V24"/></g>';
   }
   var HTML =
-    '<p class="gate-mark">Tareq Fanari <span>dev log</span></p>' +
+    '<p class="gate-mark">Dev log</p>' +
     '<div class="gate-stage"><svg class="gate-bear" viewBox="0 0 400 330" preserveAspectRatio="xMidYMax meet" role="img" ' +
       'aria-label="A line drawing of Teddy, the bear, looking over the edge of a table. One of his eyes is a glowing red camera.">' +
       '<defs>' +

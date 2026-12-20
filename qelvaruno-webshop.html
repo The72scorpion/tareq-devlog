@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qelvaruno webshop, dev log by Tareq Fanari</title>
+<title>Qelvaruno webshop, dev log</title>
 <meta name="description" content="Qelvaruno, a Shopify webshop for bags and phone cases that I run as a side project.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/gate.css?v=9">
-<script src="js/gate.js?v=9"></script>
+<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/gate.css?v=10">
+<script src="js/gate.js?v=10"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -29,7 +29,7 @@
   <div class="wrap">
     <p class="crumb"><a href="index.html#projects">Projects</a> / Side project</p>
     <h1 style="max-width:13ch">Qelvaruno, a webshop</h1>
-    <p class="lede">An online store that runs on its own custom Shopify theme. I work on it as a side thing to improve my experience, and I decided that whatever I earn from it goes to Doctors Without Borders.</p>
+    <p class="lede">An online store that runs on its own custom Shopify theme. I work on it as a side thing to improve my experience, and whatever I earn from it goes to Doctors Without Borders.</p>
     <dl class="facts">
       <dt>What</dt><dd>A Shopify store with a custom theme, in Swedish with English as a second language</dd>
       <dt>My role</dt><dd>Everything. I am the only owner</dd>
@@ -52,8 +52,7 @@
         <p>A ready made theme would have been faster, but with a custom theme I'd get to work with the code a real store runs on.</p>
       </div>
       <div class="topline">
-        <h4>Where the money goes</h4>
-        <p>I decided that whatever I earn from the store goes to Doctors Without Borders.</p>
+        <h4>Why it isn't about profit</h4>
         <p>When I started, I honestly wasn't sure I could finish the site to the standards a product owner expects, so I took the pressure of making a profit out of it. Whatever comes out of the store is experience and a win for me, and it helps others a little too.</p>
       </div>
     </div>
@@ -69,17 +68,13 @@
       <div class="part-body">
         <dl class="pairs">
           <dt>Liquid</dt>
-          <dd>Shopify's template language. Every page of a Shopify theme is written in it, so you can't get around learning it. It mixes HTML with tags like <code>if</code>, <code>for</code>, <code>assign</code> and <code>render</code>, and with objects such as <code>product</code>, <code>cart</code> and <code>settings</code>.</dd>
+          <dd>Shopify's template language. Every page of a Shopify theme is written in it, so you can't get around learning it.</dd>
           <dt>JSON templates</dt>
-          <dd>Each page type (home, product, collection, cart, search) is a JSON file that lists which sections appear and in what order. Shopify's theme editor requires this format. It also lets me move blocks around without touching code.</dd>
-          <dt>CSS</dt>
-          <dd>One stylesheet for the whole store, with the layout for desktop and for phones.</dd>
+          <dd>Each page type (home, product, collection, cart, search) is a JSON file that lists which sections appear and in what order, so I can move blocks around without touching code.</dd>
           <dt>JavaScript</dt>
           <dd>Plain JavaScript, no framework. It runs the cart drawer, the search suggestions and the variant picker by talking to Shopify's own cart and search endpoints.</dd>
           <dt>Locale files</dt>
           <dd>All storefront text lives in translation files, Swedish first and English second, instead of being typed into the templates.</dd>
-          <dt>Theme Check</dt>
-          <dd>Shopify's official linter for themes. The theme passes it with zero errors.</dd>
         </dl>
       </div>
     </div>
@@ -87,7 +82,8 @@
     <div class="part">
       <h3>How a theme is put together</h3>
       <div class="part-body">
-        <p>Shopify expects a fixed folder structure. The first thing I had to learn was what belongs where.</p>
+        <details class="more">
+        <summary>The folder structure Shopify expects</summary>
 <pre><code>depot-theme/
   layout/      the outer page shell (theme.liquid)
   templates/   one JSON file per page type
@@ -96,6 +92,7 @@
   assets/      the stylesheet and theme.js
   config/      theme settings shown in the editor
   locales/     translations (sv, en)</code></pre>
+        </details>
         <p>This is one of the snippets. It decides which delivery line a product page shows, and it reads a custom metafield first so one product can override the store default.</p>
 <pre><code>{%- liquid
   if variant != blank
@@ -118,7 +115,6 @@
           <li><strong>Product page.</strong> A variant picker that switches the price, the stock line and the photo when a color is chosen.</li>
           <li><strong>Cart drawer.</strong> Adding a product opens a drawer and updates the cart without reloading the page.</li>
           <li><strong>Search.</strong> Suggestions appear while typing.</li>
-          <li><strong>The rest.</strong> Cart, search results, account, blog, contact, 404 and password pages.</li>
         </ul>
       </div>
     </div>
@@ -144,7 +140,7 @@
         <div class="when">Lint</div>
         <div class="what">
           <h4>Shopify Theme Check</h4>
-          <p>The whole theme was run through Theme Check until it reported zero errors.</p>
+          <p>The whole theme was run through Shopify's official linter until it reported zero errors.</p>
         </div>
       </li>
       <li>
@@ -184,8 +180,6 @@
       <dd>Nothing was broken. The store uses Shopify's newer customer accounts, where the login page lives on Shopify's side and not in the theme, so the editor can't preview it. On the live store the link works.</dd>
       <dt>The logo disappeared on the checkout and login pages.</dt>
       <dd>The logo was white, made for the dark green header, and those pages have a light background. A recolored version of the logo went onto those pages.</dd>
-      <dt>The first version of the theme was in Dutch.</dt>
-      <dd>The store sells in Sweden. Because the text lives in locale files, switching the storefront to Swedish didn't mean rewriting the templates.</dd>
     </dl>
   </div>
 </section>
@@ -195,12 +189,10 @@
     <div class="band-head"><h2>What I learned</h2></div>
     <div class="two">
       <ul class="spaced">
-        <li><strong>Liquid, because Shopify requires it.</strong> You can't write a theme in anything else, so you have to be able to read and change it.</li>
         <li><strong>Sections and JSON templates, because the theme editor requires them.</strong> If a block isn't a section with a schema, it can't be edited or moved from the admin.</li>
         <li><strong>Translations belong in locale files.</strong> Without that, switching from Dutch to Swedish and adding English would have meant rewriting the templates.</li>
       </ul>
       <ul class="spaced">
-        <li><strong>Lint before upload.</strong> Shopify uses Theme Check itself, and it finds mistakes before a customer does.</li>
         <li><strong>An upload can fail silently.</strong> After every upload I now check that all files actually arrived.</li>
         <li><strong>Not everything is in the theme.</strong> Checkout and login belong to Shopify, and are styled in a different place.</li>
       </ul>
@@ -218,6 +210,6 @@
   </div>
 </footer>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=10"></script>
 </body>
 </html>

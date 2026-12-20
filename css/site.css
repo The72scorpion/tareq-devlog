@@ -288,6 +288,16 @@ code,pre{font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0}
 .shotpair figcaption{margin-top:.6rem; color:var(--dim); font-size:.9rem}
 @media (max-width:700px){ .shotpair{grid-template-columns:minmax(0,1fr)} .shotpair .phone{max-width:15rem} }
 
+/* extra detail, folded away: the page reads fine without opening it */
+.more{margin:1.25rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.more summary{padding:.8rem 0; font-weight:600; cursor:pointer; max-width:68ch}
+.more summary::marker{color:var(--dim)}
+.more summary:hover{text-decoration:underline; text-decoration-color:var(--mark); text-decoration-thickness:1px; text-underline-offset:.22em}
+.more[open]{padding-bottom:1.1rem}
+.more[open] summary{margin-bottom:.4rem}
+.more > :last-child{margin-bottom:0}
+.more .panels{margin-top:.4rem}
+
 /* Sprint 3: the motion signal drawing (js/devlog-motion.js plays it, it is complete without the script) */
 .signal{margin:1.5rem 0 .4rem; padding:0 1rem 1rem; border:1px solid var(--line); border-radius:var(--r-media); background:var(--bg); max-width:46rem; overflow:hidden}
 .sig-chips{position:relative; height:3.9rem}
@@ -313,17 +323,8 @@ code,pre{font-variant-ligatures:none; font-feature-settings:"liga" 0, "calt" 0}
 /* Sprint 4. js/devlog-motion.js plays each part once. Without the script, or when the device
    asks for less motion, every part simply shows its final state. */
 
-/* five numbers: five across, then three, then one */
-.figures.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-.figures.five b{font-size:clamp(2rem,4vw,3rem)}
+/* a number with a unit next to it */
 .figures b span{color:inherit; font-size:inherit}
-@media (max-width:1000px){
-  .figures.five{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .figures.five div:nth-child(4){border-left:0; padding-left:0}
-  .figures.five div:nth-child(n+4){border-top:1px solid var(--line)}
-  .figures.five div:nth-child(3){border-bottom:1px solid var(--line); margin-bottom:-1px}
-}
-@media (max-width:560px){ .figures.five{grid-template-columns:minmax(0,1fr)} .figures.five div:nth-child(3){border-bottom:0; margin-bottom:0} }
 
 /* the timeline thread draws itself as you scroll, and each time ticks in when the thread reaches it */
 .log[data-thread]{position:relative}
